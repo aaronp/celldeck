@@ -1466,29 +1466,70 @@ document.addEventListener('fullscreenchange', () => { if (!document.fullscreenEl
 
 // ---------- UI binding ----------
 const iconSvg = (key) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[key][1]}"/></svg>`;
+/** A button showing icon k (null: "None"), tagged data-icon for the panel's pressed-state sync. */
+function iconButton(k, onClick) {
+  const b = document.createElement('button');
+  const name = k ? ICONS[k][0] : 'No icon';
+  b.type = 'button'; b.dataset.icon = k ?? ''; b.setAttribute('aria-label', name); b.title = name;
+  b.innerHTML = k ? iconSvg(k) : '<span class="none">None</span>';
+  b.addEventListener('click', onClick);
+  return b;
+}
+/** A colour swatch for hue h (null: the "auto" swatch), tagged data-hue for the pressed-state sync. */
+function swatchButton(h, label, onClick) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = h ? 'swatch' : 'swatch auto'; b.dataset.hue = h ?? '';
+  if (h) b.style.setProperty('--c', `var(--cell-${h})`);
+  b.setAttribute('aria-label', label); b.title = label;
+  b.addEventListener('click', onClick);
+  return b;
+}
+/**
+ * Drag item to a new place among rows (inside list) along axis 'x' or 'y'; calls onDrop(from, to) when it moved.
+ * With a threshold the drag starts only after the pointer travels that far (so a plain click still clicks), and
+ * item.dataset.dragged is set until the click that ends the drag has been swallowed.
+ */
+function dragReorder(ev, item, rows, list, axis, onDrop, threshold = 0) {
+  const pos = (e) => (axis === 'x' ? e.clientX : e.clientY);
+  const from = rows.indexOf(item);
+  const mids = rows.map((r) => { const b = r.getBoundingClientRect(); return axis === 'x' ? b.left + b.width / 2 : b.top + b.height / 2; });
+  const p0 = pos(ev);
+  let to = from, dragging = false;
+  const start = (e) => { dragging = true; item.dataset.dragged = '1'; item.classList.add('dragging'); item.setPointerCapture(e.pointerId); };
+  const move = (e) => {
+    if (!dragging) { if (Math.abs(pos(e) - p0) < threshold) return; start(e); }
+    item.style.transform = `translate${axis.toUpperCase()}(${pos(e) - p0}px)`;
+    to = mids.filter((m, k) => k !== from && pos(e) > m).length;
+    rows.forEach((r, k) => r.classList.toggle('drop-before', to !== from && k !== from && k === (to >= from ? to + 1 : to)));
+    list.classList.toggle('drop-end', to === rows.length - 1 && to !== from);
+  };
+  const up = () => {
+    item.removeEventListener('pointermove', move);
+    item.removeEventListener('pointerup', up);
+    item.removeEventListener('pointercancel', up);
+    if (!dragging) return;
+    item.classList.remove('dragging'); item.style.transform = '';
+    rows.forEach((r) => r.classList.remove('drop-before'));
+    list.classList.remove('drop-end');
+    setTimeout(() => delete item.dataset.dragged, 0); // swallow the click that ends the drag
+    if (to !== from) onDrop(from, to);
+  };
+  if (!threshold) start(ev);
+  item.addEventListener('pointermove', move);
+  item.addEventListener('pointerup', up);
+  item.addEventListener('pointercancel', up);
+}
+
 (function buildPickers() {
   const hues = $('bHues');
-  for (const h of HUES) {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'swatch'; b.style.setProperty('--c', `var(--cell-${h})`);
-    b.setAttribute('aria-label', h); b.dataset.hue = h;
-    b.addEventListener('click', () => app.selection && dispatch({ type: 'updateBubble', id: app.selection.id, patch: { hue: h } }));
-    hues.append(b);
-  }
+  hues.append(...HUES.map((h) => swatchButton(h, h, () => app.selection && dispatch({ type: 'updateBubble', id: app.selection.id, patch: { hue: h } }))));
   $('bColor').addEventListener('input', (ev) => app.selection && dispatch({ type: 'updateBubble', id: app.selection.id, patch: { hue: ev.target.value.toLowerCase() } }));
   $('bPinch').addEventListener('input', (ev) => app.selection && dispatch({ type: 'updateBubble', id: app.selection.id, patch: { pinch: Number(ev.target.value) } }));
   $('bSpace').addEventListener('input', (ev) => app.selection && dispatch({ type: 'updateBubble', id: app.selection.id, patch: { space: Number(ev.target.value) } }));
   const icons = $('eIcons');
-  const none = document.createElement('button');
-  none.type = 'button'; none.dataset.icon = ''; none.setAttribute('aria-label', 'No icon'); none.innerHTML = '<span class="none">None</span>';
-  none.addEventListener('click', () => { app.lastIcon = null; app.selection && dispatch({ type: 'updateElement', id: app.selection.id, patch: { icon: null } }); });
-  icons.append(none);
+  icons.append(iconButton(null, () => { app.lastIcon = null; app.selection && dispatch({ type: 'updateElement', id: app.selection.id, patch: { icon: null } }); }));
   for (const k of ICON_KEYS) {
-    const b = document.createElement('button');
-    b.type = 'button'; b.dataset.icon = k; b.setAttribute('aria-label', ICONS[k][0]); b.title = ICONS[k][0]; b.innerHTML = iconSvg(k);
-    // Keep focus (and the selection) in the label while the label is being edited, so clicking icons can retitle it.
-    b.addEventListener('mousedown', (ev) => { if (document.activeElement === $('eLabel')) ev.preventDefault(); });
-    b.addEventListener('click', () => {
+    const b = iconButton(k, () => {
       app.lastIcon = k;
       if (!app.selection) return;
       const e = indexOf(app.scene).elements.get(app.selection.id);
@@ -1500,6 +1541,8 @@ const iconSvg = (key) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentCo
       dispatch({ type: 'updateElement', id: app.selection.id, patch });
       if (allSelected) { input.value = patch.label; input.select(); }
     });
+    // Keep focus (and the selection) in the label while the label is being edited, so clicking icons can retitle it.
+    b.addEventListener('mousedown', (ev) => { if (document.activeElement === $('eLabel')) ev.preventDefault(); });
     icons.append(b);
   }
 })();
@@ -1602,7 +1645,10 @@ function renderViewChips() {
     const b = viewChip(v, i);
     b.title = 'Click to show · drag to reorder';
     b.dataset.i = String(i);
-    b.addEventListener('pointerdown', (ev) => startViewDrag(ev, b, v.id));
+    b.addEventListener('pointerdown', (ev) => {
+      if (ev.button !== 0 || app.mode !== 'edit') return;
+      dragReorder(ev, b, [...chips.querySelectorAll('.chip')], chips, 'x', (_, to) => storeWrite('reorder', () => app.store.moveViewTo(v.id, to)), 5);
+    });
     b.addEventListener('click', (ev) => { if (b.dataset.dragged) { ev.preventDefault(); return; } goToView(v.id); });
     chips.append(b);
   });
@@ -1944,14 +1990,7 @@ function iconPicker(value, labelId) {
   el.setAttribute('role', 'group');
   el.setAttribute('aria-labelledby', labelId);
   let cur = value;
-  const opts = [['', 'None'], ...ICON_KEYS.map((k) => [k, ICONS[k][0]])];
-  const btns = opts.map(([k, name]) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.dataset.icon = k; b.title = name; b.setAttribute('aria-label', k ? name : 'No icon');
-    b.innerHTML = k ? iconSvg(k) : '<span class="none">None</span>';
-    b.addEventListener('click', () => { cur = k || null; sync(); });
-    return b;
-  });
+  const btns = [null, ...ICON_KEYS].map((k) => iconButton(k, () => { cur = k; sync(); }));
   const sync = () => btns.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.icon || null) === cur)));
   sync();
   el.append(...btns);
@@ -1964,15 +2003,7 @@ function huePicker(value, labelId) {
   el.setAttribute('role', 'group');
   el.setAttribute('aria-labelledby', labelId);
   let cur = value;
-  const btns = [null, ...HUES].map((h) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.dataset.hue = h ?? '';
-    b.className = h ? 'swatch' : 'swatch auto';
-    if (h) b.style.setProperty('--c', `var(--cell-${h})`);
-    b.setAttribute('aria-label', h ?? 'Same as the bubble'); b.title = h ?? 'Same as the bubble';
-    b.addEventListener('click', () => { cur = h; sync(); });
-    return b;
-  });
+  const btns = [null, ...HUES].map((h) => swatchButton(h, h ?? 'Same as the bubble', () => { cur = h; sync(); }));
   const sync = () => btns.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.hue || null) === cur)));
   sync();
   el.append(...btns);
@@ -2211,7 +2242,7 @@ function renderSteps() {
     const handle = Object.assign(document.createElement('button'), { type: 'button', className: 'grip' });
     handle.setAttribute('aria-label', `Step ${i + 1}: drag, or use the up and down arrow keys, to reorder`);
     handle.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
-    handle.addEventListener('pointerdown', (ev) => startStepDrag(ev, li));
+    handle.addEventListener('pointerdown', (ev) => { ev.preventDefault(); dragReorder(ev, li, [...list.children], list, 'y', moveStep); });
     handle.addEventListener('keydown', (ev) => {
       if (ev.key !== 'ArrowUp' && ev.key !== 'ArrowDown') return;
       ev.preventDefault();
@@ -2243,73 +2274,6 @@ function moveStep(i, j) {
   app.msgDraft = { ...d, actions };
   renderSteps();
 }
-/** Pointer drag on a step's grip: the row follows the pointer and the list reorders where it is dropped. */
-/** Drag a view chip sideways to reorder; a press that moves less than a few pixels stays a click. */
-function startViewDrag(ev, chip, id) {
-  if (ev.button !== 0 || app.mode !== 'edit') return;
-  const list = $('chips');
-  const from = Number(chip.dataset.i);
-  const rows = [...list.querySelectorAll('.chip')];
-  const mids = rows.map((r) => { const b = r.getBoundingClientRect(); return b.left + b.width / 2; });
-  const x0 = ev.clientX;
-  let to = from, dragging = false;
-  const move = (e) => {
-    if (!dragging) {
-      if (Math.abs(e.clientX - x0) < 5) return;
-      dragging = true; chip.dataset.dragged = '1';
-      chip.classList.add('dragging'); chip.setPointerCapture(e.pointerId);
-    }
-    chip.style.transform = `translateX(${e.clientX - x0}px)`;
-    to = mids.filter((m, k) => k !== from && e.clientX > m).length;
-    rows.forEach((r, k) => r.classList.toggle('drop-before', to !== from && k !== from && k === (to >= from ? to + 1 : to)));
-    list.classList.toggle('drop-end', to === rows.length - 1 && to !== from);
-  };
-  const up = () => {
-    chip.removeEventListener('pointermove', move);
-    chip.removeEventListener('pointerup', up);
-    chip.removeEventListener('pointercancel', up);
-    if (!dragging) return;
-    chip.classList.remove('dragging'); chip.style.transform = '';
-    rows.forEach((r) => r.classList.remove('drop-before'));
-    list.classList.remove('drop-end');
-    setTimeout(() => delete chip.dataset.dragged, 0); // swallow the click that ends the drag
-    if (to !== from) storeWrite('reorder', () => app.store.moveViewTo(id, to));
-  };
-  chip.addEventListener('pointermove', move);
-  chip.addEventListener('pointerup', up);
-  chip.addEventListener('pointercancel', up);
-}
-
-function startStepDrag(ev, li) {
-  ev.preventDefault();
-  const list = $('mActs');
-  const from = Number(li.dataset.i);
-  const rows = [...list.children];
-  const mids = rows.map((r) => { const b = r.getBoundingClientRect(); return b.top + b.height / 2; });
-  const y0 = ev.clientY;
-  let to = from;
-  li.classList.add('dragging');
-  li.setPointerCapture(ev.pointerId);
-  const move = (e) => {
-    li.style.transform = `translateY(${e.clientY - y0}px)`;
-    to = mids.filter((m, k) => k !== from && e.clientY > m).length;
-    rows.forEach((r, k) => r.classList.toggle('drop-before', k !== from && k === (to >= from ? to + 1 : to)));
-    list.classList.toggle('drop-end', to === rows.length - 1 && to !== from);
-  };
-  const up = () => {
-    li.removeEventListener('pointermove', move);
-    li.removeEventListener('pointerup', up);
-    li.removeEventListener('pointercancel', up);
-    li.classList.remove('dragging'); li.style.transform = '';
-    rows.forEach((r) => r.classList.remove('drop-before'));
-    list.classList.remove('drop-end');
-    if (to !== from) moveStep(from, to);
-  };
-  li.addEventListener('pointermove', move);
-  li.addEventListener('pointerup', up);
-  li.addEventListener('pointercancel', up);
-}
-
 let stepEdit = null; // { index | null (new), kind, body, original, quick }
 /** quick: a brand-new message in one go: its label sits at the top and Save adds the message too. */
 function openStepDialog(index, quick = false) {
@@ -2557,19 +2521,10 @@ function renderMessages() {
 
 (function buildElementHues() {
   const box = $('eHues');
-  const auto = document.createElement('button');
-  auto.type = 'button'; auto.className = 'swatch auto'; auto.dataset.hue = ''; auto.setAttribute('aria-label', 'Same as the bubble'); auto.title = 'Same as the bubble';
-  auto.addEventListener('click', () => app.selection && dispatch({ type: 'updateElement', id: app.selection.id, patch: { hue: null } }));
   const fill = document.createElement('button');
   fill.type = 'button'; fill.className = 'btn'; fill.id = 'eFill'; fill.textContent = 'Fill'; fill.title = 'Fill the chip with its colour';
   fill.addEventListener('click', () => app.selection && dispatch({ type: 'updateElement', id: app.selection.id, patch: { fill: !indexOf(app.scene).elements.get(app.selection.id)?.fill } }));
-  box.append(fill, auto);
-  for (const h of HUES) {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'swatch'; b.style.setProperty('--c', `var(--cell-${h})`); b.dataset.hue = h; b.setAttribute('aria-label', h);
-    b.addEventListener('click', () => app.selection && dispatch({ type: 'updateElement', id: app.selection.id, patch: { hue: h } }));
-    box.append(b);
-  }
+  box.append(fill, ...[null, ...HUES].map((h) => swatchButton(h, h ?? 'Same as the bubble', () => app.selection && dispatch({ type: 'updateElement', id: app.selection.id, patch: { hue: h } }))));
 })();
 
 (function buildLabelStyle() {
@@ -2579,16 +2534,7 @@ function renderMessages() {
   strike.type = 'button'; strike.className = 'btn icon'; strike.id = 'eStrike'; strike.title = 'Strikethrough'; strike.setAttribute('aria-label', 'Strikethrough');
   strike.innerHTML = '<s aria-hidden="true">S</s>';
   strike.addEventListener('click', () => set({ strike: !indexOf(app.scene).elements.get(app.selection.id)?.strike }));
-  const auto = document.createElement('button');
-  auto.type = 'button'; auto.className = 'swatch auto'; auto.dataset.hue = ''; auto.setAttribute('aria-label', 'Default text colour'); auto.title = 'Default text colour';
-  auto.addEventListener('click', () => set({ textHue: null }));
-  box.append(strike, auto);
-  for (const h of HUES) {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'swatch'; b.style.setProperty('--c', `var(--cell-${h})`); b.dataset.hue = h; b.setAttribute('aria-label', `${h} text`); b.title = `${h} text`;
-    b.addEventListener('click', () => set({ textHue: h }));
-    box.append(b);
-  }
+  box.append(strike, ...[null, ...HUES].map((h) => swatchButton(h, h ? `${h} text` : 'Default text colour', () => set({ textHue: h }))));
 })();
 
 // ---------- background ----------
@@ -2667,14 +2613,7 @@ function setNewLook(patch) {
 }
 (function buildAddMenu() {
   const grid = $('nbIcons');
-  for (const k of [null, ...ICON_KEYS]) {
-    const b = document.createElement('button');
-    b.type = 'button'; b.dataset.icon = k ?? '';
-    b.setAttribute('aria-label', k ? ICONS[k][0] : 'No icon'); b.title = k ? ICONS[k][0] : 'No icon';
-    b.innerHTML = k ? iconSvg(k) : '<span class="none">None</span>';
-    b.addEventListener('click', () => setNewLook({ icon: k }));
-    grid.append(b);
-  }
+  grid.append(...[null, ...ICON_KEYS].map((k) => iconButton(k, () => setNewLook({ icon: k }))));
   $('nbLabel').value = app.newLook.label;
   $('nbLabel').addEventListener('input', (ev) => setNewLook({ label: ev.target.value }));
   $('nbLabel').addEventListener('keydown', (ev) => { if (ev.key === 'Enter') $('nbAdd').click(); });
