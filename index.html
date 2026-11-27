@@ -607,7 +607,7 @@ body.cmd-held .mn { text-decoration: underline; text-underline-offset: 3px; text
 </script>
 <script type="module">
 import {
-  HUES, ICONS, ICON_KEYS, LIMITS, TAG_PATTERN, normalizeTag, ElementSchema, BubbleSchema, SelectorSchema, ActionSchema,  MessageSchema, LinkSchema, StageSchema, DEFAULT_STAGE, stageTarget, presentedScene, ownedScene, hexRgb, SceneSchema, migrateScene, EMPTY_FILTER, filterActive, filterMatch, litAlpha, tagsInScene, iconsInScene, CameraSchema, ViewSchema, DeckSchema, EMPTY_DECK, parseDeck, parseOrThrow, UserError, K, slotLayout, indexOf, bubbleRadius, slotOffset, ringRadius, checkScene, applyCommand, hashPhase, createRuntime, syncRuntime, orbitTargets, gapAngle, freezeScene, buildSteps, detachGap, clamp, FIELD_PATTERN, TEMPLATE_TAG_PATTERN, fieldRefs, linkLanes, step, linkGeometry, resolveSelector, describeAction, describeMessage, describeSelector, whichOf, parseTags, parseFields, actionTexts, sendableMessages, messageCommand, pointAlong, hitTest, elementAt, bubbleAt, bubbleLayout, cellAt, nextCell, cellWalls, powerHalf, membraneBlend, lobeField,
+  HUES, ICONS, ICON_KEYS, LIMITS, normalizeTag, ActionSchema,  MessageSchema, presentedScene, ownedScene, hexRgb, EMPTY_FILTER, filterActive, filterMatch, litAlpha, tagsInScene, iconsInScene, EMPTY_DECK, parseDeck, parseOrThrow, UserError, K, slotLayout, indexOf, bubbleRadius, ringRadius, applyCommand, createRuntime, syncRuntime, gapAngle, freezeScene, buildSteps, detachGap, clamp, fieldRefs, step, linkGeometry, resolveSelector, describeAction, describeMessage, describeSelector, whichOf, parseTags, parseFields, actionTexts, sendableMessages, messageCommand, pointAlong, hitTest, elementAt, bubbleAt, bubbleLayout, cellAt, nextCell, cellWalls, powerHalf, membraneBlend, lobeField,
   encodeDeckLink, decodeDeckLink, backdropLook, nextHue, newElement, newLink, cellOf, pinchOf, spaceOf, opacityOf,
 } from './lib/core.js';
 import { createDeckStore, memoryStorage } from './lib/store.js';
@@ -626,20 +626,11 @@ const $ = (id) => {
 const newId = (prefix) => `${prefix}-${[...crypto.getRandomValues(new Uint8Array(6))].map((b) => b.toString(16).padStart(2, '0')).join('')}`;
 
 // ---------- theme ----------
-function hexToRgb(hex) {
-  const m = /^#([0-9a-f]{6})$/i.exec(hex.trim());
-  if (!m) throw new Error(`bug: theme token is not #rrggbb: "${hex}"`);
-  const n = parseInt(m[1], 16);
-  return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
-}
 function readTheme() {
   const cs = getComputedStyle(document.documentElement);
   const tok = (n) => cs.getPropertyValue(n).trim();
-  return {
-    bg: hexToRgb(tok('--bg')), grid: hexToRgb(tok('--grid')), gridA: parseFloat(tok('--grid-a')), dark: parseFloat(tok('--dark')),
-    css: { fg: tok('--fg'), muted: tok('--muted'), surface: tok('--surface'), accent: tok('--accent'), cells: Object.fromEntries(HUES.map((h) => [h, tok(`--cell-${h}`)])) },
-    cells: Object.fromEntries(HUES.map((h) => [h, hexToRgb(tok(`--cell-${h}`))])),
-  };
+  // Only what the frame loop does not recompute from the backdrop: the theme background and the inspector's swatch colours.
+  return { bg: hexRgb(tok('--bg')), css: { cells: Object.fromEntries(HUES.map((h) => [h, tok(`--cell-${h}`)])) } };
 }
 
 // ---------- WebGL membrane renderer ----------
@@ -846,7 +837,7 @@ function imageFor(id) {
 }
 
 function drawOverlay(ctx, rt, scene, ui) {
-  const { W, H, dpr, theme, mode, selection, dropTargetId, dropCell, dragElementId, pickMode } = ui;
+  const { W, H, dpr, theme, mode, selection, dropTargetId, dropCell, pickMode } = ui;
   const cam = rt.camera;
   const z = cam.zoom;
   const sx = (x) => (x - cam.x) * z + W / 2;
@@ -3308,7 +3299,7 @@ function frame(now) {
     paintPresentChrome(app.mode === 'present' && st.a > 0.001 ? { bg, ink } : null);
     renderSaveState();
     if (renderer) renderer.draw(buildFrame(app.rt, app.scene, { ...size, theme: { ...app.theme, cells: Object.fromEntries(Object.entries(cellInk).map(([h, v]) => [h, hexRgb(v)])) }, dragBubbleId: input.drag?.kind === 'bubble' ? input.drag.id : null }), backdrop);
-    drawOverlay(ctx, app.rt, app.scene, { ...size, theme: { ...app.theme, css: { ...app.theme.css, ...ink, cells: cellInk } }, mode: app.mode, selection: app.selection, selectedIds: selIds(), marquee: app.drag?.kind === 'marquee' && app.drag.moved ? app.drag : null, dropTargetId: app.dropTargetId, dropCell: app.dropCell, dragElementId: app.drag?.kind === 'element' ? app.drag.id : null, pickMode: app.pick === 'orbit', packets: app.packets, pendingLink: app.drag?.kind === 'link' && app.drag.moved ? { fromId: app.drag.fromId, x: app.drag.x, y: app.drag.y, targetId: app.drag.targetId } : null });
+    drawOverlay(ctx, app.rt, app.scene, { ...size, theme: { ...app.theme, css: { ...app.theme.css, ...ink, cells: cellInk } }, mode: app.mode, selection: app.selection, selectedIds: selIds(), marquee: app.drag?.kind === 'marquee' && app.drag.moved ? app.drag : null, dropTargetId: app.dropTargetId, dropCell: app.dropCell, pickMode: app.pick === 'orbit', packets: app.packets, pendingLink: app.drag?.kind === 'link' && app.drag.moved ? { fromId: app.drag.fromId, x: app.drag.x, y: app.drag.y, targetId: app.drag.targetId } : null });
   } catch (err) {
     loopFailed = true;
     showError(err);
