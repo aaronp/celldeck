@@ -32,7 +32,10 @@ schedule, delivery) on one dashboard.
 
 | Path | What |
 |---|---|
-| `index.html` | The page: styles, markup, rendering and input (the "edge"). No build step. |
+| `index.html` | The page's markup, the TypeBox import map and the boot-failure banner. No build step. |
+| `lib/app.css` | The page's styles. |
+| `lib/main.js` | Page entry: composes the UI render, runs the frame loop, boots the deck. |
+| `lib/ui/` | The "edge", as plain ES modules: `state.js` (the one mutable `app`, `dispatch`, undo, render/scene hooks), rendering (`membrane.js`, `overlay.js`, `stage.js`), panels (`inspector.js`, `messages.js`, `steps.js`, `views.js`, `present.js`, …) and `input.js`. Imports run one way (checked by `test/modules.test.js`). |
 | `lib/core.js` | Pure core: data model (TypeBox schemas, incl. the `deck.json` format), scene reducers, physics. |
 | `lib/store.js` | `createDeckStore(storage, key)`: CRUD over a deck (stage + views), validated on every write, backed by `localStorage` (or `memoryStorage()`). |
 | `examples/` | Data-only repos that open in this viewer. Copy one with `make clone` from its folder. |

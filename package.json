@@ -21,7 +21,8 @@
     "test": "node --test"
   },
   "devDependencies": {
-    "@sinclair/typebox": "0.32.35"
+    "@sinclair/typebox": "0.32.35",
+    "typescript": "^5.9.3"
   },
   "publishConfig": {
     "access": "public"
