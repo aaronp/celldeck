@@ -3173,7 +3173,7 @@ document.addEventListener('keydown', (ev) => {
     else if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === 'y') { ev.preventDefault(); redo(); }
     else if ((ev.key === 'Delete' || ev.key === 'Backspace') && app.selection?.kind === 'element') {
       ev.preventDefault();
-      if (dispatch({ type: 'deleteElement', id: app.selection.id })) { app.selection = null; renderUI(); }
+      deleteSelectedElements(); // the whole shift-click group, as in edit mode
     }
     return;
   }
