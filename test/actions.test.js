@@ -46,3 +46,75 @@ test('actionTexts lists every templated string of a step', () => {
   assert.deepEqual(actionTexts({ kind: 'connect', from: { kind: 'source' }, to: query('$q', ['$t']), label: 'L' }), ['L', '$q', '$t']);
   assert.deepEqual(actionTexts({ kind: 'clone' }), []);
 });
+
+// ---- move ----
+// Device bubble with key + wallet; chain bubble with accounts. key → accounts carries one message whose only step is the move.
+import { createRuntime, messageCommand, describeAction as describe } from '../lib/core.js';
+const el = (id, bubbleId) => ({ id, bubbleId, label: id, icon: 'lock', imageId: null, tags: [], hue: null });
+const base = {
+  stage: { grid: true, color: null, opacity: 1 },
+  bubbles: [{ id: 'dev', title: 'Device', hue: 'teal', x: -250, y: 0, orbit: null, tags: [] }, { id: 'chain', title: 'Chain', hue: 'violet', x: 250, y: 0, orbit: null, tags: [] }],
+  elements: [el('key', 'dev'), el('wallet', 'dev'), el('accounts', 'chain')],
+  links: [],
+};
+/** Send one message carrying `move` along key → accounts; returns the scene after and the hints. */
+function sendMove(move, values = {}) {
+  const msg = { id: 'm', label: 'publish', fields: Object.keys(values), actions: [move] };
+  const s = applyCommand(base, { type: 'addLink', link: { id: 'k2a', from: 'key', to: 'accounts', label: '', head: 'end', dash: 'solid', elasticity: 0, tags: [], messages: [msg] } });
+  const r = messageCommand(s, createRuntime(s, { x: 0, y: 0, zoom: 1 }), 'k2a', 'm', 's', values);
+  return { before: s, after: applyCommand(s, r.cmd), hints: r.hints };
+}
+const byId = (s, id) => s.elements.find((e) => e.id === id);
+const mv = (over) => ({ kind: 'move', which: { kind: 'source' }, into: 'target', leave: 'nothing', trail: false, ...over });
+
+test('move, leaving nothing: the element itself moves and keeps its connections', () => {
+  const { before, after } = sendMove(mv());
+  assert.equal(byId(after, 'key').bubbleId, 'chain');
+  assert.equal(after.elements.length, before.elements.length);
+  assert.ok(after.links.some((l) => l.id === 'k2a'));
+});
+
+test('move, leaving a copy: a twin buds off and lands in the destination', () => {
+  const { after, hints } = sendMove(mv({ leave: 'copy' }));
+  assert.equal(byId(after, 'key').bubbleId, 'dev');
+  assert.equal(byId(after, 'key').ghost, undefined);
+  const twin = after.elements.find((e) => e.label === 'key' && e.id !== 'key');
+  assert.equal(twin.bubbleId, 'chain');
+  assert.equal(hints.spawnFrom[twin.id], 'key');
+});
+
+test('move, leaving a ghost: as copy, and the original is ghosted', () => {
+  const { after } = sendMove(mv({ leave: 'ghost' }));
+  assert.equal(byId(after, 'key').ghost, true);
+  assert.equal(after.elements.filter((e) => e.label === 'key').length, 2);
+});
+
+test('a trail joins what stays to what moved, only when something stays', () => {
+  const copy = sendMove(mv({ leave: 'copy', trail: true }));
+  const trails = copy.after.links.filter((l) => l.id !== 'k2a');
+  assert.equal(trails.length, 1);
+  assert.equal(trails[0].from, 'key');
+  assert.equal(trails[0].dash, 'dashed');
+  assert.equal(trails[0].opacity, 0.35);
+  assert.equal(sendMove(mv({ trail: true })).after.links.length, 1);
+});
+
+test('move into the source\'s bubble', () => {
+  const { after } = sendMove(mv({ which: { kind: 'target' }, into: 'source' }));
+  assert.equal(byId(after, 'accounts').bubbleId, 'dev');
+});
+
+test('an element already in the destination is skipped, and a step with nothing to move says so', () => {
+  assert.throws(() => sendMove(mv({ which: { kind: 'query', q: 'wallet', tags: [], icons: [] }, into: 'source' })), (e) => e instanceof UserError && /already in that bubble/.test(e.message));
+});
+
+test('move query text takes $fields', () => {
+  const { after } = sendMove(mv({ which: { kind: 'query', q: '$k', tags: [], icons: [] } }), { k: 'wallet' });
+  assert.equal(byId(after, 'wallet').bubbleId, 'chain');
+});
+
+test('describeAction names what moves, where, and what stays', () => {
+  assert.equal(describe(mv({ leave: 'ghost', trail: true })), 'Move source → target\'s bubble, leave ghost + trail');
+  assert.equal(describe(mv({ trail: true })), 'Move source → target\'s bubble');
+  assert.equal(describe({ kind: 'move', into: 'source', leave: 'copy', trail: false }), 'Move target → source\'s bubble, leave copy');
+});
