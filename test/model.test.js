@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   EMPTY_DECK, INK, LIMITS, UserError, applyCommand, assertRoom, backdropLook, createRuntime, decodeDeckLink, elementLook,
-  encodeDeckLink, newElement, newLink, parseDeck, syncRuntime,
+  buildSteps, encodeDeckLink, newElement, newLink, parseDeck, syncRuntime,
 } from '../lib/core.js';
 
 const scene = EMPTY_DECK.scene;
@@ -22,7 +22,7 @@ test('runtime bodies follow every look field after an edit', () => {
   const body = syncRuntime(rt, s0, s1).elements['el-ui'];
   assert.equal(body.label, 'Front');
   assert.equal(body.strike, true);
-  assert.deepEqual(elementLook(s1.elements[0]), { label: 'Front', icon: 'ui', imageId: null, hue: null, textHue: null, strike: true, fill: false });
+  assert.deepEqual(elementLook(s1.elements[0]), { label: 'Front', icon: 'ui', imageId: null, hue: null, textHue: null, strike: true, fill: false, ghost: false });
 });
 
 test('updateElement rejects a patch that breaks the schema', () => {
@@ -58,4 +58,22 @@ test('deck errors shown to the user are UserErrors', () => {
 test('share links round-trip', async () => {
   assert.deepEqual(await decodeDeckLink(await encodeDeckLink(EMPTY_DECK)), EMPTY_DECK);
   await assert.rejects(decodeDeckLink('not-a-deck'), UserError);
+});
+
+test('ghost is an optional element style and decks without it still load', () => {
+  const s = applyCommand(scene, { type: 'updateElement', id: 'el-ui', patch: { ghost: true } });
+  parseDeck({ ...EMPTY_DECK, scene: s });
+  assert.equal(elementLook(s.elements[0]).ghost, true);
+  assert.equal(elementLook(scene.elements[0]).ghost, false);
+});
+
+test('ghost reaches the runtime body', () => {
+  const rt = createRuntime(scene, EMPTY_DECK.camera);
+  const s1 = applyCommand(scene, { type: 'updateElement', id: 'el-ui', patch: { ghost: true } });
+  assert.equal(syncRuntime(rt, scene, s1).elements['el-ui'].ghost, true);
+});
+
+test('a view that only ghosts an element is a build step', () => {
+  const s1 = applyCommand(scene, { type: 'updateElement', id: 'el-ui', patch: { ghost: true } });
+  assert.ok(buildSteps(scene, s1).length > 0);
 });
