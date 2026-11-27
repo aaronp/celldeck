@@ -480,14 +480,10 @@ body.cmd-held .mn { text-decoration: underline; text-underline-offset: 3px; text
         <div class="field"><div class="iconhead"><span class="lbl" id="eIconLbl">Icon</span><input type="search" id="eIconQ" placeholder="Filter icons" aria-label="Filter icons" autocomplete="off" hidden><button class="btn icon" type="button" id="eIconFind" aria-label="Filter icons" title="Filter icons" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M16 16l5 5"/></svg></button></div><div class="icons" id="eIcons" role="group" aria-labelledby="eIconLbl"></div></div>
         <div class="field"><span class="lbl" id="eHueLbl">Chip colour</span><div class="swatches" id="eHues" role="group" aria-labelledby="eHueLbl"></div></div>
         <div class="field"><span class="lbl" id="eTextLbl">Label style</span><div class="swatches" id="eText" role="group" aria-labelledby="eTextLbl"></div></div>
-        <div class="field">
+        <div class="field" id="eImgField" hidden>
           <span class="lbl">Image</span>
-          <div class="actions">
-            <label class="btn" id="eUploadLbl" for="eUpload">Upload image</label>
-            <input type="file" id="eUpload" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" hidden>
-            <button class="btn" type="button" id="eNoImg">Remove image</button>
-          </div>
-          <span class="status" id="eImgNote"></span>
+          <div class="actions"><button class="btn" type="button" id="eNoImg">Remove image</button></div>
+          <span class="status">This element has an uploaded image, which this page cannot show; its icon is drawn instead.</span>
         </div>
       </div>
     </section>
@@ -829,12 +825,6 @@ function buildFrame(rt, scene, opts) {
 
 // ---------- overlay (icons, labels, selection) ----------
 const iconPaths = Object.fromEntries(ICON_KEYS.map((k) => [k, new Path2D(ICONS[k][1])]));
-const imgCache = new Map();
-function imageFor(id) {
-  let im = imgCache.get(id);
-  if (!im) { im = new Image(); im.src = `/_blob/${id}`; imgCache.set(id, im); }
-  return im;
-}
 
 function drawOverlay(ctx, rt, scene, ui) {
   const { W, H, dpr, theme, mode, selection, dropTargetId, dropCell, pickMode } = ui;
@@ -996,15 +986,8 @@ function drawOverlay(ctx, rt, scene, ui) {
     if (hasChip) {
       ctx.beginPath(); ctx.arc(0, -8, K.ELEM_R, 0, Math.PI * 2);
       ctx.fillStyle = e.fill ? hue : c.surface; ctx.fill();
-      if (e.imageId) {
-        const im = imageFor(e.imageId);
-        if (im.complete && im.naturalWidth) {
-          ctx.save(); ctx.clip();
-          const s = Math.max((K.ELEM_R * 2) / im.naturalWidth, (K.ELEM_R * 2) / im.naturalHeight);
-          ctx.drawImage(im, -im.naturalWidth * s / 2, -8 - im.naturalHeight * s / 2, im.naturalWidth * s, im.naturalHeight * s);
-          ctx.restore();
-        }
-      } else {
+      // ponytail: uploaded images (imageId) are not served by this static page; their chip shows the icon, if any. Restore drawing when assets exist.
+      if (e.icon) {
         ctx.save();
         ctx.translate(-12 * 1.1, -8 - 12 * 1.1); ctx.scale(1.1, 1.1);
         ctx.strokeStyle = e.fill ? c.surface : c.fg; ctx.lineWidth = 1.7; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -1135,7 +1118,7 @@ const app = {
   msgDraft: null, // { linkId, messageId | null } while the message editor is open
   filterOpen: false,
   presentStash: null,
-  store: null, persist: false, unsaved: false, unsub: null, assets: null,
+  store: null, persist: false, unsaved: false, unsub: null,
   saveState: 'saved',
   theme: readTheme(),
 };
@@ -1556,10 +1539,7 @@ function renderUI() {
     if (document.activeElement !== $('eLabel')) $('eLabel').value = selE.label;
     syncRich('eDesc', selE.id, selE);
     for (const b of $('eIcons').children) b.setAttribute('aria-pressed', String((b.dataset.icon || null) === selE.icon));
-    const canUpload = !!app.assets;
-    $('eUploadLbl').hidden = !canUpload;
-    $('eNoImg').hidden = !selE.imageId;
-    $('eImgNote').textContent = canUpload ? '' : 'Image upload is not supported yet.';
+    $('eImgField').hidden = !selE.imageId;
     $('ePull').disabled = ix.members.get(selE.bubbleId).length < 2 && !ix.bubbles.get(selE.bubbleId).title;
   }
   $('undo').disabled = !app.past.length;
@@ -2942,27 +2922,6 @@ $('ePull').addEventListener('click', () => {
   const u = d < 1 ? { x: 1, y: 0 } : { x: dx / d, y: dy / d };
   const dist = bubbleRadius(app.scene, e.bubbleId) + K.SINGLE_R + 90;
   dispatch({ type: 'detachElement', id, newBubbleId: newId('bb'), x: Math.round(b.x + u.x * dist), y: Math.round(b.y + u.y * dist), hue: nextHue(app.scene) });
-});
-async function uploadImage(file) {
-  if (!app.assets) { showError('Image upload is not supported yet.'); return; }
-  const target = app.selection;
-  if (target?.kind !== 'element') return;
-  $('eImgNote').textContent = 'Uploading…';
-  try {
-    const res = await app.assets.upload(file);
-    dispatch({ type: 'updateElement', id: target.id, patch: { imageId: res.id } });
-    $('eImgNote').textContent = '';
-  } catch (err) {
-    $('eImgNote').textContent = '';
-    const why = { too_large: 'The image is over the size limit (20 MB, or 2 MB for SVG).', unsupported_type: 'Use a PNG, JPEG, WebP, GIF or SVG image.', rate_limited: 'Too many uploads at once. Wait a moment and try again.' }[err?.code];
-    showError(why ?? `Upload failed (${err?.code ?? err}).`);
-  }
-}
-$('eUpload').addEventListener('change', (ev) => { const f = ev.target.files?.[0]; ev.target.value = ''; if (f) uploadImage(f); });
-document.addEventListener('paste', (ev) => {
-  if (app.selection?.kind !== 'element') return;
-  const f = [...(ev.clipboardData?.files ?? [])].find((x) => x.type.startsWith('image/'));
-  if (f) { ev.preventDefault(); uploadImage(f); }
 });
 
 // ---------- pointer input ----------
