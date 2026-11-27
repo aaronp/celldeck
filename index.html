@@ -1504,6 +1504,7 @@ const iconSvg = (key) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentCo
   }
 })();
 
+/** The whole UI from app state; every part re-renders, cheaply, on each change. */
 function renderUI() {
   const ix = indexOf(app.scene);
   const sel = app.selection;
@@ -1511,52 +1512,72 @@ function renderUI() {
   const selE = sel?.kind === 'element' ? ix.elements.get(sel.id) : null;
   const selL = sel?.kind === 'link' ? ix.links.get(sel.id) : null;
   $('inspNone').hidden = !!(selB || selE || selL);
-  $('inspBubble').hidden = !selB;
-  $('inspElement').hidden = !selE;
-  if (selE) { const n = selIds().length; $('eHead').textContent = n > 1 ? `${n} elements` : 'Element'; $('eDel').title = n > 1 ? `Delete ${n} elements (⌫)` : 'Delete element (⌫)'; }
-  $('inspLink').hidden = !selL;
-  if (selL) {
-    if (document.activeElement !== $('lLabel')) $('lLabel').value = selL.label;
-    for (const b of $('lHead').children) b.setAttribute('aria-pressed', String(b.dataset.v === selL.head));
-    for (const b of $('lDash').children) b.setAttribute('aria-pressed', String(b.dataset.v === selL.dash));
-    $('lElastic').checked = selL.elasticity > 0;
-    $('lElasticity').disabled = selL.elasticity <= 0;
-    if (selL.elasticity > 0) $('lElasticity').value = String(selL.elasticity);
-    $('lElasticOut').textContent = selL.elasticity > 0 ? selL.elasticity.toFixed(2) : 'off';
-    const op = Math.round(opacityOf(selL) * 100);
-    if (document.activeElement !== $('lOpacity')) $('lOpacity').value = String(op);
-    $('lOpacityOut').textContent = `${op}%`;
-  }
-  $('connect').setAttribute('aria-pressed', String(app.pick === 'connect'));
-  if (selB) renderTagChips($('bTags'), selB.tags, (t) => dispatch({ type: 'updateBubble', id: selB.id, patch: { tags: selB.tags.filter((x) => x !== t) } }));
-  if (selL) renderTagChips($('lTags'), selL.tags, (t) => dispatch({ type: 'updateLink', id: selL.id, patch: { tags: selL.tags.filter((x) => x !== t) } }));
-  if (selE) renderTagChips($('eTags'), selE.tags, (t) => dispatch({ type: 'updateElement', id: selE.id, patch: { tags: selE.tags.filter((x) => x !== t) } }));
+  renderLinkInspector(selL);
+  renderBubbleInspector(selB);
+  renderElementInspector(selE, ix);
   renderCrumbs(selB, selE);
   renderFilter();
   renderStageControls();
   renderPresentStrip();
   renderMessages();
-  if (selB) {
-    if (document.activeElement !== $('bTitle')) $('bTitle').value = selB.title;
-    for (const b of $('bHues').children) b.setAttribute('aria-pressed', String(b.dataset.hue === selB.hue));
-    if (document.activeElement !== $('bColor')) $('bColor').value = selB.hue.startsWith('#') ? selB.hue : (app.theme.css.cells[selB.hue] ?? '#000000').toLowerCase();
-    const sp = spaceOf(selB);
-    if (document.activeElement !== $('bSpace')) $('bSpace').value = String(sp);
-    $('bSpaceOut').value = `${Math.round(sp * 100)}%`;
-    const pinch = pinchOf(selB);
-    $('bPinchField').hidden = !bubbleLayout(app.scene, selB.id).cells.length; // only cells pinch
-    if (document.activeElement !== $('bPinch')) $('bPinch').value = String(pinch);
-    $('bPinchOut').value = `${Math.round(pinch * 100)}%`;
-    $('bOrbit').hidden = !!selB.orbit;
-    $('bUnorbit').hidden = !selB.orbit;
-  }
-  if (selE) {
-    if (document.activeElement !== $('eLabel')) $('eLabel').value = selE.label;
-    syncRich('eDesc', selE.id, selE);
-    for (const b of $('eIcons').children) b.setAttribute('aria-pressed', String((b.dataset.icon || null) === selE.icon));
-    $('eImgField').hidden = !selE.imageId;
-    $('ePull').disabled = ix.members.get(selE.bubbleId).length < 2 && !ix.bubbles.get(selE.bubbleId).title;
-  }
+  renderToolbar();
+  renderViewChips();
+  renderPresenterChrome(ix);
+}
+
+function renderLinkInspector(selL) {
+  $('inspLink').hidden = !selL;
+  if (!selL) return;
+  if (document.activeElement !== $('lLabel')) $('lLabel').value = selL.label;
+  for (const b of $('lHead').children) b.setAttribute('aria-pressed', String(b.dataset.v === selL.head));
+  for (const b of $('lDash').children) b.setAttribute('aria-pressed', String(b.dataset.v === selL.dash));
+  $('lElastic').checked = selL.elasticity > 0;
+  $('lElasticity').disabled = selL.elasticity <= 0;
+  if (selL.elasticity > 0) $('lElasticity').value = String(selL.elasticity);
+  $('lElasticOut').textContent = selL.elasticity > 0 ? selL.elasticity.toFixed(2) : 'off';
+  const op = Math.round(opacityOf(selL) * 100);
+  if (document.activeElement !== $('lOpacity')) $('lOpacity').value = String(op);
+  $('lOpacityOut').textContent = `${op}%`;
+  renderTagChips($('lTags'), selL.tags, (t) => dispatch({ type: 'updateLink', id: selL.id, patch: { tags: selL.tags.filter((x) => x !== t) } }));
+}
+
+function renderBubbleInspector(selB) {
+  $('inspBubble').hidden = !selB;
+  if (!selB) return;
+  renderTagChips($('bTags'), selB.tags, (t) => dispatch({ type: 'updateBubble', id: selB.id, patch: { tags: selB.tags.filter((x) => x !== t) } }));
+  if (document.activeElement !== $('bTitle')) $('bTitle').value = selB.title;
+  for (const b of $('bHues').children) b.setAttribute('aria-pressed', String(b.dataset.hue === selB.hue));
+  if (document.activeElement !== $('bColor')) $('bColor').value = selB.hue.startsWith('#') ? selB.hue : (app.theme.css.cells[selB.hue] ?? '#000000').toLowerCase();
+  const sp = spaceOf(selB);
+  if (document.activeElement !== $('bSpace')) $('bSpace').value = String(sp);
+  $('bSpaceOut').value = `${Math.round(sp * 100)}%`;
+  const pinch = pinchOf(selB);
+  $('bPinchField').hidden = !bubbleLayout(app.scene, selB.id).cells.length; // only cells pinch
+  if (document.activeElement !== $('bPinch')) $('bPinch').value = String(pinch);
+  $('bPinchOut').value = `${Math.round(pinch * 100)}%`;
+  $('bOrbit').hidden = !!selB.orbit;
+  $('bUnorbit').hidden = !selB.orbit;
+}
+
+function renderElementInspector(selE, ix) {
+  $('inspElement').hidden = !selE;
+  if (!selE) return;
+  const n = selIds().length;
+  $('eHead').textContent = n > 1 ? `${n} elements` : 'Element';
+  $('eDel').title = n > 1 ? `Delete ${n} elements (⌫)` : 'Delete element (⌫)';
+  renderTagChips($('eTags'), selE.tags, (t) => dispatch({ type: 'updateElement', id: selE.id, patch: { tags: selE.tags.filter((x) => x !== t) } }));
+  if (document.activeElement !== $('eLabel')) $('eLabel').value = selE.label;
+  syncRich('eDesc', selE.id, selE);
+  for (const b of $('eIcons').children) b.setAttribute('aria-pressed', String((b.dataset.icon || null) === selE.icon));
+  for (const b of $('eHues').children) b.setAttribute('aria-pressed', String(b.id === 'eFill' ? !!selE.fill : (b.dataset.hue || null) === selE.hue));
+  for (const b of $('eText').children) b.setAttribute('aria-pressed', String(b.id === 'eStrike' ? !!selE.strike : (b.dataset.hue || null) === (selE.textHue ?? null)));
+  $('eImgField').hidden = !selE.imageId;
+  $('ePull').disabled = ix.members.get(selE.bubbleId).length < 2 && !ix.bubbles.get(selE.bubbleId).title;
+}
+
+/** Undo/redo, the connect toggle and the pick-mode hint bar. */
+function renderToolbar() {
+  $('connect').setAttribute('aria-pressed', String(app.pick === 'connect'));
   $('undo').disabled = !app.past.length;
   $('redo').disabled = !app.future.length;
   $('pickbar').hidden = !app.pick;
@@ -1565,7 +1586,10 @@ function renderUI() {
     if (!txt) throw new Error(`bug: unknown pick mode ${app.pick}`);
     $('pickbar').textContent = txt;
   }
+}
 
+/** The footer's view chips and the active view's name box. */
+function renderViewChips() {
   const chips = $('chips');
   chips.replaceChildren();
   if (!app.views.length) {
@@ -1575,12 +1599,7 @@ function renderUI() {
     chips.append(p);
   }
   app.views.forEach((v, i) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'chip';
-    b.setAttribute('aria-current', String(v.id === app.activeViewId));
-    const n = document.createElement('span'); n.className = 'n'; n.textContent = String(i + 1);
-    const t = document.createElement('span'); t.textContent = v.name;
-    b.append(n, t);
+    const b = viewChip(v, i);
     b.title = 'Click to show · drag to reorder';
     b.dataset.i = String(i);
     b.addEventListener('pointerdown', (ev) => startViewDrag(ev, b, v.id));
@@ -1590,28 +1609,41 @@ function renderUI() {
   const active = app.views.find((v) => v.id === app.activeViewId);
   $('vedit').hidden = !active;
   if (active && document.activeElement !== $('vName')) $('vName').value = active.name;
+}
+/** A numbered chip button for view v at index i. */
+function viewChip(v, i) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'chip';
+  b.setAttribute('aria-current', String(v.id === app.activeViewId));
+  const n = document.createElement('span'); n.className = 'n'; n.textContent = String(i + 1);
+  const t = document.createElement('span'); t.textContent = v.name;
+  b.append(n, t);
+  return b;
+}
 
+/** Present mode's HUD, top bar and footer notes. */
+function renderPresenterChrome(ix) {
   const hudOn = app.mode === 'present';
   $('hud').hidden = !hudOn; $('ptop').hidden = !hudOn;
   // Footer notes: the clicked element's; otherwise (nothing clicked, or it has no shown notes) the slide's.
   const shown = (x) => (x?.showDescription && x.description ? x : null);
-  const clicked = hudOn && app.selection?.kind === 'element' ? shown(indexOf(app.scene).elements.get(app.selection.id)) : null;
+  const clicked = hudOn && app.selection?.kind === 'element' ? shown(ix.elements.get(app.selection.id)) : null;
   const note = hudOn ? clicked ?? shown(app.scene.stage) : null;
   $('pdesc').hidden = !note;
   $('pdesc').replaceChildren(...(clicked?.label ? [Object.assign(document.createElement('h3'), { textContent: clicked.label })] : []), ...(note ? [safeHtml(note.description)] : []));
-  if (hudOn) {
-    const i = app.views.findIndex((v) => v.id === app.activeViewId);
-    const b = app.build, to = b && app.views.find((v) => v.id === b.toId);
-    $('hudPos').textContent = !app.views.length ? 'No saved views'
-      : b ? `${i + 1} → ${i + 2} / ${app.views.length} · ${to.name} · step ${b.i + 1} of ${b.steps.length}`
-      : `${i + 1} / ${app.views.length} · ${active?.name ?? ''}`;
-    $('prev').disabled = i <= 0 && !b;
-    $('next').disabled = !b && (i < 0 ? !app.views.length : i >= app.views.length - 1);
-    const step = app.navMode === 'step';
-    $('navMode').textContent = step ? 'Step' : 'Jump';
-    $('navMode').title = step ? '→ adds one element at a time. Click to jump straight to each view.' : '→ jumps straight to the next view. Click to add one element at a time.';
-    $('navMode').setAttribute('aria-label', `Navigation: ${step ? 'step through each element' : 'jump between views'}. Click to switch.`);
-  }
+  if (!hudOn) return;
+  const active = app.views.find((v) => v.id === app.activeViewId);
+  const i = app.views.findIndex((v) => v.id === app.activeViewId);
+  const b = app.build, to = b && app.views.find((v) => v.id === b.toId);
+  $('hudPos').textContent = !app.views.length ? 'No saved views'
+    : b ? `${i + 1} → ${i + 2} / ${app.views.length} · ${to.name} · step ${b.i + 1} of ${b.steps.length}`
+    : `${i + 1} / ${app.views.length} · ${active?.name ?? ''}`;
+  $('prev').disabled = i <= 0 && !b;
+  $('next').disabled = !b && (i < 0 ? !app.views.length : i >= app.views.length - 1);
+  const step = app.navMode === 'step';
+  $('navMode').textContent = step ? 'Step' : 'Jump';
+  $('navMode').title = step ? '→ adds one element at a time. Click to jump straight to each view.' : '→ jumps straight to the next view. Click to add one element at a time.';
+  $('navMode').setAttribute('aria-label', `Navigation: ${step ? 'step through each element' : 'jump between views'}. Click to switch.`);
 }
 
 function renderTagChips(box, tags, onRemove, locked = new Set()) {
@@ -2500,13 +2532,6 @@ function renderMessages() {
     }));
   }
 
-  // Element panel: chip colour.
-  if (sel?.kind === 'element') {
-    const e = indexOf(app.scene).elements.get(sel.id);
-    if (e) for (const b of $('eHues').children) b.setAttribute('aria-pressed', String(b.id === 'eFill' ? !!e.fill : (b.dataset.hue || null) === e.hue));
-    if (e) for (const b of $('eText').children) b.setAttribute('aria-pressed', String(b.id === 'eStrike' ? !!e.strike : (b.dataset.hue || null) === (e.textHue ?? null)));
-  }
-
   // Message bar for the selected element (edit and present).
   const avail = availableMessages();
   const bar = $('msgbar');
@@ -2624,12 +2649,7 @@ function renderPresentStrip() {
   $('pstrip').hidden = !on;
   if (!on) return;
   $('pstrip').replaceChildren(...app.views.map((v, i) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'chip';
-    b.setAttribute('aria-current', String(v.id === app.activeViewId));
-    const n = document.createElement('span'); n.className = 'n'; n.textContent = String(i + 1);
-    const t = document.createElement('span'); t.textContent = v.name;
-    b.append(n, t);
+    const b = viewChip(v, i);
     b.addEventListener('click', () => goToView(v.id));
     return b;
   }));
@@ -2638,7 +2658,6 @@ function renderPresentStrip() {
 
 // Label and icon that new bubbles start with; set from the Add bubble drop-down. Only the icon is remembered in this browser.
 app.newLook = (() => { try { const v = JSON.parse(localStorage.getItem('celldeck.newLook')); if (v && (v.icon === null || ICON_KEYS.includes(v.icon))) return { label: '', icon: v.icon }; } catch {} return { label: '', icon: null }; })();
-// Icon last picked in the element panel; Add element (⌘L) starts new elements with it.
 const iconLabel = (icon) => icon ? ICONS[icon][0] : 'New';
 const newElementLook = () => ({ label: app.newLook.label.trim() || iconLabel(app.newLook.icon), icon: app.newLook.icon });
 function setNewLook(patch) {
