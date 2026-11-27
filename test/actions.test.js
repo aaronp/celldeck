@@ -118,3 +118,12 @@ test('describeAction names what moves, where, and what stays', () => {
   assert.equal(describe(mv({ trail: true })), 'Move source → target\'s bubble');
   assert.equal(describe({ kind: 'move', into: 'source', leave: 'copy', trail: false }), 'Move target → source\'s bubble, leave copy');
 });
+
+test('resending a ghost move: the twin never arrives ghosted', () => {
+  const { after } = sendMove(mv({ leave: 'ghost' }));
+  const r = messageCommand(after, createRuntime(after, { x: 0, y: 0, zoom: 1 }), 'k2a', 'm', 's2', {});
+  const again = applyCommand(after, r.cmd);
+  const twins = again.elements.filter((e) => e.label === 'key' && e.id !== 'key');
+  assert.equal(twins.length, 2);
+  assert.ok(twins.every((e) => !e.ghost), JSON.stringify(twins));
+});
