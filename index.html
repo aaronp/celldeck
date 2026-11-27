@@ -1120,8 +1120,21 @@ const app = {
   presentStash: null,
   store: null, persist: false, unsaved: false, unsub: null,
   saveState: 'saved',
+  cleanViews: '[]', // JSON of the views as last opened or downloaded, for the unsaved-changes check
+  newLook: null, // { label, icon } new bubbles start with (set from the Add bubble menu)
+  lastIcon: null, // icon last picked in the element panel; Add element starts with it
   theme: readTheme(),
 };
+
+// Hooks that let other parts react to scene changes and re-render without importing each other.
+const sceneListeners = [];
+/** Call fn(next, prev) after every scene change. */
+const onSceneChange = (fn) => { sceneListeners.push(fn); };
+let renderFn = () => {};
+/** Register the whole-UI render; render() runs it (synchronously, so callers can focus what it shows). */
+const setRender = (fn) => { renderFn = fn; };
+const render = () => renderFn();
+setRender(renderUI);
 
 function showError(err) {
   const msg = err instanceof Error ? err.message : String(err);
@@ -1135,6 +1148,7 @@ $('bannerClose').addEventListener('click', () => { $('banner').hidden = true; })
 
 function setScene(next, { history, hints = {} }) {
   if (next === app.scene) return;
+  const prev = app.scene;
   app.rt = syncRuntime(app.rt, app.scene, next, hints);
   if (history) {
     app.past = [...app.past.slice(-99), app.scene];
@@ -1144,8 +1158,8 @@ function setScene(next, { history, hints = {} }) {
   const ix = indexOf(next);
   if (app.selection && !({ bubble: ix.bubbles, element: ix.elements, link: ix.links }[app.selection.kind]).has(app.selection.id)) app.selection = null;
   app.multi = app.multi.filter((id) => ix.elements.has(id));
-  scheduleSave();
-  renderUI();
+  for (const fn of sceneListeners) fn(next, prev);
+  render();
 }
 
 function dispatch(cmd, hints = {}) {
@@ -1188,6 +1202,7 @@ function setStatus() {
     : app.persist ? (app.saveState === 'dirty' ? 'Unsaved changes' : 'Saved in this browser')
     : app.unsaved ? 'Changed · Download to keep' : 'Not saved in this browser';
 }
+onSceneChange(() => scheduleSave());
 function scheduleSave() {
   if (!app.store || app.mode !== 'edit') return;
   app.saveState = 'dirty'; setStatus();
@@ -1229,9 +1244,9 @@ function useStore(store, persist) {
     // ponytail: only view edits count as unsaved; clicking through views also moves the stage, and that shouldn't nag on leave.
     app.unsaved = !app.persist && JSON.stringify(d.views) !== app.cleanViews;
     if (app.activeViewId && !d.views.some((v) => v.id === app.activeViewId)) app.activeViewId = null;
-    renderUI();
+    render();
   });
-  renderUI(); setStatus();
+  render(); setStatus();
 }
 /** Fetches and parses a deck; `writable` when the server (the `celldeck` CLI) accepts a PUT back to the same URL. */
 async function fetchDeck(raw) {
@@ -1379,7 +1394,7 @@ function goToView(id) {
   if (app.mode === 'present') { app.past = []; app.future = []; } // undo in present stays within the current slide
   app.cam = { ...v.camera };
   setParams({ view: id });
-  renderUI();
+  render();
 }
 function stepView(dir) {
   if (!app.views.length) return;
@@ -1411,13 +1426,13 @@ function showBuildStep() {
   app.selection = null;
   setScene(app.build.steps[app.build.i], { history: false });
   app.past = []; app.future = [];
-  renderUI();
+  render();
 }
 function toggleNavMode() {
   app.navMode = app.navMode === 'step' ? 'jump' : 'step';
   try { localStorage.setItem('celldeck.nav', app.navMode); } catch {}
   if (app.build) goToView(app.build.toId); // switching mid-build finishes it
-  else renderUI();
+  else render();
 }
 
 // ---------- present mode ----------
@@ -1429,7 +1444,7 @@ function enterPresent() {
   setParams({ present: '' });
   document.documentElement.requestFullscreen?.().catch(() => {});
   if (app.views.length) goToView((app.views.find((v) => v.id === app.activeViewId) ?? app.views[0]).id);
-  renderUI();
+  render();
   resize();
 }
 function exitPresent() {
@@ -1444,7 +1459,7 @@ function exitPresent() {
   setScene(st.scene, { history: false });
   app.past = st.past; app.future = st.future; // present-mode deletions and messages never reach the edit history
   app.cam = st.cam;
-  renderUI();
+  render();
   resize();
 }
 document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && app.mode === 'present') exitPresent(); });
@@ -1466,7 +1481,7 @@ const iconSvg = (key) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentCo
   const icons = $('eIcons');
   const none = document.createElement('button');
   none.type = 'button'; none.dataset.icon = ''; none.setAttribute('aria-label', 'No icon'); none.innerHTML = '<span class="none">None</span>';
-  none.addEventListener('click', () => { lastIcon = null; app.selection && dispatch({ type: 'updateElement', id: app.selection.id, patch: { icon: null } }); });
+  none.addEventListener('click', () => { app.lastIcon = null; app.selection && dispatch({ type: 'updateElement', id: app.selection.id, patch: { icon: null } }); });
   icons.append(none);
   for (const k of ICON_KEYS) {
     const b = document.createElement('button');
@@ -1474,7 +1489,7 @@ const iconSvg = (key) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentCo
     // Keep focus (and the selection) in the label while the label is being edited, so clicking icons can retitle it.
     b.addEventListener('mousedown', (ev) => { if (document.activeElement === $('eLabel')) ev.preventDefault(); });
     b.addEventListener('click', () => {
-      lastIcon = k;
+      app.lastIcon = k;
       if (!app.selection) return;
       const e = indexOf(app.scene).elements.get(app.selection.id);
       const input = $('eLabel');
@@ -2418,11 +2433,11 @@ function openMessageEditor(linkId, messageId) {
   $('mLabel').value = existing?.label ?? '';
   $('mFields').value = (existing?.fields ?? []).join(', ');
   $('mFieldIn').value = '';
-  renderUI();
+  render();
   if (existing) $('mLabel').focus();
   else openStepDialog(null, true);
 }
-function closeMessageEditor() { app.msgDraft = null; renderUI(); }
+function closeMessageEditor() { app.msgDraft = null; render(); }
 
 $('msgEd').addEventListener('submit', (ev) => {
   ev.preventDefault();
@@ -2622,15 +2637,14 @@ function renderPresentStrip() {
 }
 
 // Label and icon that new bubbles start with; set from the Add bubble drop-down. Only the icon is remembered in this browser.
-let newLook = (() => { try { const v = JSON.parse(localStorage.getItem('celldeck.newLook')); if (v && (v.icon === null || ICON_KEYS.includes(v.icon))) return { label: '', icon: v.icon }; } catch {} return { label: '', icon: null }; })();
+app.newLook = (() => { try { const v = JSON.parse(localStorage.getItem('celldeck.newLook')); if (v && (v.icon === null || ICON_KEYS.includes(v.icon))) return { label: '', icon: v.icon }; } catch {} return { label: '', icon: null }; })();
 // Icon last picked in the element panel; Add element (⌘L) starts new elements with it.
-let lastIcon = null;
 const iconLabel = (icon) => icon ? ICONS[icon][0] : 'New';
-const newElementLook = () => ({ label: newLook.label.trim() || iconLabel(newLook.icon), icon: newLook.icon });
+const newElementLook = () => ({ label: app.newLook.label.trim() || iconLabel(app.newLook.icon), icon: app.newLook.icon });
 function setNewLook(patch) {
-  newLook = { ...newLook, ...patch };
-  try { localStorage.setItem('celldeck.newLook', JSON.stringify({ icon: newLook.icon })); } catch {}
-  for (const b of $('nbIcons').children) b.setAttribute('aria-pressed', String((b.dataset.icon || null) === newLook.icon));
+  app.newLook = { ...app.newLook, ...patch };
+  try { localStorage.setItem('celldeck.newLook', JSON.stringify({ icon: app.newLook.icon })); } catch {}
+  for (const b of $('nbIcons').children) b.setAttribute('aria-pressed', String((b.dataset.icon || null) === app.newLook.icon));
 }
 (function buildAddMenu() {
   const grid = $('nbIcons');
@@ -2642,7 +2656,7 @@ function setNewLook(patch) {
     b.addEventListener('click', () => setNewLook({ icon: k }));
     grid.append(b);
   }
-  $('nbLabel').value = newLook.label;
+  $('nbLabel').value = app.newLook.label;
   $('nbLabel').addEventListener('input', (ev) => setNewLook({ label: ev.target.value }));
   $('nbLabel').addEventListener('keydown', (ev) => { if (ev.key === 'Enter') $('nbAdd').click(); });
   setNewLook({});
@@ -2660,7 +2674,7 @@ function addBubbleAt(x, y) {
   const bid = newId('bb'), eid = newId('el');
   if (dispatch({ type: 'addBubble', bubble: { id: bid, title: '', hue: nextHue(app.scene), x: Math.round(x), y: Math.round(y), orbit: null, tags: [] }, elements: [newElement({ id: eid, ...newElementLook() })] })) {
     app.selection = { kind: 'element', id: eid };
-    renderUI();
+    render();
     $('eLabel').focus(); $('eLabel').select();
   }
 }
@@ -2671,7 +2685,7 @@ function addAround(hubId) {
   const bid = newId('bb'), eid = newId('el');
   if (dispatch({ type: 'addBubble', bubble: { id: bid, title: '', hue: nextHue(app.scene), x: Math.round(hub.x + ring * Math.cos(th)), y: Math.round(hub.y + ring * Math.sin(th)), orbit: { hubId }, tags: [] }, elements: [newElement({ id: eid, ...newElementLook() })] })) {
     app.selection = { kind: 'element', id: eid };
-    renderUI();
+    render();
     $('eLabel').focus(); $('eLabel').select();
   }
 }
@@ -2725,12 +2739,12 @@ $('vName').addEventListener('change', (ev) => updateView({ name: ev.target.value
 $('bTitle').addEventListener('input', (ev) => app.selection && dispatch({ type: 'updateBubble', id: app.selection.id, patch: { title: ev.target.value.slice(0, 40) } }));
 $('bAddEl').addEventListener('click', () => {
   const eid = newId('el');
-  if (dispatch({ type: 'addElement', bubbleId: app.selection.id, element: newElement({ id: eid, label: iconLabel(lastIcon), icon: lastIcon }) })) {
-    app.selection = { kind: 'element', id: eid }; renderUI(); $('eLabel').focus(); $('eLabel').select();
+  if (dispatch({ type: 'addElement', bubbleId: app.selection.id, element: newElement({ id: eid, label: iconLabel(app.lastIcon), icon: app.lastIcon }) })) {
+    app.selection = { kind: 'element', id: eid }; render(); $('eLabel').focus(); $('eLabel').select();
   }
 });
 $('bAround').addEventListener('click', () => addAround(app.selection.id));
-$('bOrbit').addEventListener('click', () => { app.pick = 'orbit'; renderUI(); });
+$('bOrbit').addEventListener('click', () => { app.pick = 'orbit'; render(); });
 $('bUnorbit').addEventListener('click', () => dispatch({ type: 'setOrbit', id: app.selection.id, hubId: null }));
 $('bDel').addEventListener('click', () => dispatch({ type: 'deleteBubble', id: app.selection.id }));
 // ---------- rich-text description ----------
@@ -2824,7 +2838,7 @@ $('eIconQ').addEventListener('keydown', (ev) => {
 $('eLabel').addEventListener('keydown', (ev) => {
   if (ev.key !== 'Enter' || ev.isComposing || app.selection?.kind !== 'element') return;
   ev.preventDefault(); ev.target.blur();
-  app.selection = { kind: 'bubble', id: app.rt.elements[app.selection.id].bubbleId }; renderUI();
+  app.selection = { kind: 'bubble', id: app.rt.elements[app.selection.id].bubbleId }; render();
 });
 $('eDel').addEventListener('click', deleteSelectedElements);
 function deleteSelectedElements() { dispatch({ type: 'batch', cmds: selIds().map((id) => ({ type: 'deleteElement', id })) }); app.multi = []; }
@@ -2834,7 +2848,7 @@ function duplicateSelected() {
   const id = newId('el');
   if (dispatch({ type: 'duplicateElement', id: src, newId: id }, { spawnFrom: { [id]: src } })) {
     app.selection = { kind: 'element', id };
-    renderUI();
+    render();
   }
 }
 $('eDup').addEventListener('click', duplicateSelected);
@@ -2848,7 +2862,7 @@ function duplicateBubble() {
   const cmd = { type: 'addBubble', bubble: { ...b, id: bid, x: Math.round(b.x + dx), y: b.y }, elements: els.map(([id, e]) => ({ ...e, id })) };
   if (dispatch(cmd, { spawnFrom: Object.fromEntries(els.map(([id, e]) => [id, e.id])) })) {
     app.selection = { kind: 'bubble', id: bid };
-    renderUI();
+    render();
   }
 }
 $('bDup').addEventListener('click', duplicateBubble);
@@ -2858,7 +2872,7 @@ const QA_ICON = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColo
 const BUBBLE_ACTIONS = [
   ['Add element', 'M12 5v14M5 12h14', (id) => $('bAddEl').click(), () => true],
   ['Add around', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 8v8M8 12h8', (id) => addAround(id), () => true],
-  ['Orbit…', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 12h.01', () => { app.pick = 'orbit'; renderUI(); }, (b) => !b.orbit],
+  ['Orbit…', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 12h.01', () => { app.pick = 'orbit'; render(); }, (b) => !b.orbit],
   ['Duplicate', 'M9 9h11v11H9z M5 15H4V4h11v1', () => duplicateBubble(), () => true],
 ];
 function renderCrumbs(selB, selE) {
@@ -2883,7 +2897,7 @@ function renderCrumbs(selB, selE) {
         if (!show(bubble)) continue;
         const b = document.createElement('button');
         b.type = 'button'; b.title = label; b.setAttribute('aria-label', `${label}: ${text}`); b.innerHTML = QA_ICON(d);
-        b.addEventListener('click', () => { app.selection = { kind: 'bubble', id: bubble.id }; run(bubble.id); renderUI(); });
+        b.addEventListener('click', () => { app.selection = { kind: 'bubble', id: bubble.id }; run(bubble.id); render(); });
         row.append(b);
       }
       qa.append(row); c.append(qa);
@@ -2891,12 +2905,12 @@ function renderCrumbs(selB, selE) {
     return c;
   };
   const sep = () => Object.assign(document.createElement('span'), { className: 'sep', textContent: '/' });
-  const parts = chain.map((b) => crumb(b.title || 'Untitled bubble', !selE && b === leaf, () => { app.selection = { kind: 'bubble', id: b.id }; renderUI(); }, b));
+  const parts = chain.map((b) => crumb(b.title || 'Untitled bubble', !selE && b === leaf, () => { app.selection = { kind: 'bubble', id: b.id }; render(); }, b));
   if (selE) parts.push(crumb(selE.label || 'Element', true, () => {}, null));
   nav.replaceChildren(...parts.flatMap((p, i) => (i ? [sep(), p] : [p])));
 }
 
-const toggleConnect = () => { app.pick = app.pick === 'connect' ? null : 'connect'; renderUI(); };
+const toggleConnect = () => { app.pick = app.pick === 'connect' ? null : 'connect'; render(); };
 $('connect').addEventListener('click', toggleConnect);
 const selectedLinkId = () => {
   if (app.selection?.kind !== 'link') throw new Error('bug: connection control used without a selected connection');
@@ -2928,13 +2942,13 @@ $('ePull').addEventListener('click', () => {
 const ov = $('ov');
 const glc = $('gl');
 const ctx = ov.getContext('2d');
-let renderer = null;
-try { renderer = createMembraneRenderer(glc); } catch (err) { showError(err); }
-let size = { W: 1, H: 1, dpr: 1 };
+const renderer = (() => { try { return createMembraneRenderer(glc); } catch (err) { showError(err); return null; } })();
+/** Stage size in CSS px and the device pixel ratio; mutated in place by resize(). */
+const size = { W: 1, H: 1, dpr: 1 };
 function resize() {
   const r = $('stage').getBoundingClientRect();
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  size = { W: Math.max(1, r.width), H: Math.max(1, r.height), dpr };
+  Object.assign(size, { W: Math.max(1, r.width), H: Math.max(1, r.height), dpr });
   for (const c of [ov, glc]) { c.width = Math.round(size.W * dpr); c.height = Math.round(size.H * dpr); }
 }
 new ResizeObserver(resize).observe($('stage'));
@@ -2956,7 +2970,7 @@ ov.addEventListener('pointerdown', (ev) => {
     const target = hit?.kind === 'element' ? { kind: 'bubble', id: ix.elements.get(hit.id).bubbleId } : hit;
     app.pick = null;
     if (target && app.selection?.kind === 'bubble' && target.id !== app.selection.id) dispatch({ type: 'setOrbit', id: app.selection.id, hubId: target.id });
-    renderUI();
+    render();
     return;
   }
   const base = { startX: ev.clientX, startY: ev.clientY, moved: false, hit };
@@ -2968,7 +2982,7 @@ ov.addEventListener('pointerdown', (ev) => {
     const ids = selIds();
     app.multi = ids.includes(hit.id) ? ids.filter((id) => id !== hit.id) : [...ids, hit.id];
     app.selection = app.multi.length ? { kind: 'element', id: app.multi.includes(hit.id) ? hit.id : app.multi.at(-1) } : null;
-    renderUI();
+    render();
     return;
   }
   if (ev.shiftKey && app.mode === 'edit' && !app.pick) {
@@ -3071,14 +3085,14 @@ function endDrag(ev) {
     const inside = Object.values(app.rt.elements).filter((e) => !e.dying && e.x >= x0 && e.x <= x1 && e.y >= y0 && e.y <= y1).map((e) => e.id);
     const ids = [...new Set([...selIds(), ...inside])];
     if (ids.length) { app.multi = ids; app.selection = { kind: 'element', id: app.selection?.kind === 'element' && ids.includes(app.selection.id) ? app.selection.id : ids.at(-1) }; }
-    renderUI();
+    render();
     return;
   }
   if (!d.moved) {
     app.multi = [];
     if (d.kind === 'pan') app.selection = null;
     else app.selection = app.mode === 'edit' ? d.hit : d.hit?.kind === 'element' ? d.hit : null;
-    renderUI();
+    render();
     return;
   }
   if (d.kind === 'pan') { scheduleSave(); return; }
@@ -3091,7 +3105,7 @@ function endDrag(ev) {
     const cmds = ids.filter((bid) => !ix.bubbles.get(bid).orbit).map((bid) => ({ type: 'setHome', id: bid, x: Math.round(app.rt.bubbles[bid].x), y: Math.round(app.rt.bubbles[bid].y) }));
     if (app.mode === 'edit') app.selection = { kind: 'link', id: d.id };
     if (cmds.length) dispatch({ type: 'batch', cmds });
-    renderUI();
+    render();
     return;
   }
   if (d.kind === 'link') {
@@ -3099,7 +3113,7 @@ function endDrag(ev) {
     const id = newId('ln');
     if (dispatch({ type: 'addLink', link: newLink({ id, from: d.fromId, to: d.targetId }) })) {
       app.selection = { kind: 'link', id };
-      renderUI();
+      render();
     }
     return;
   }
@@ -3144,9 +3158,9 @@ ov.addEventListener('dblclick', (ev) => {
   const w = toWorld(ev);
   const hit = hitTest(app.rt, app.scene, w.x, w.y);
   if (!hit) addBubbleAt(w.x, w.y);
-  else if (hit.kind === 'element') { app.selection = hit; renderUI(); $('eLabel').focus(); $('eLabel').select(); }
-  else if (hit.kind === 'link') { app.selection = hit; renderUI(); $('lLabel').focus(); }
-  else { app.selection = hit; renderUI(); $('bTitle').focus(); }
+  else if (hit.kind === 'element') { app.selection = hit; render(); $('eLabel').focus(); $('eLabel').select(); }
+  else if (hit.kind === 'link') { app.selection = hit; render(); $('lLabel').focus(); }
+  else { app.selection = hit; render(); $('bTitle').focus(); }
 });
 ov.addEventListener('wheel', (ev) => {
   ev.preventDefault();
@@ -3203,7 +3217,7 @@ document.addEventListener('keydown', (ev) => {
   else if (mod && ev.key.toLowerCase() === 'p' && app.selection?.kind === 'element') { ev.preventDefault(); if (!$('ePull').disabled) $('ePull').click(); }
   else if (mod && ev.key.toLowerCase() === 'l' && app.selection?.kind === 'bubble') { ev.preventDefault(); $('bAddEl').click(); }
   else if (mod && ev.key.toLowerCase() === 'u' && app.selection?.kind === 'bubble') { ev.preventDefault(); addAround(app.selection.id); }
-  else if (ev.key === 'Escape') { app.pick = null; app.selection = null; app.multi = []; renderUI(); }
+  else if (ev.key === 'Escape') { app.pick = null; app.selection = null; app.multi = []; render(); }
   else if ((ev.key === 'Delete' || ev.key === 'Backspace') && app.selection) {
     ev.preventDefault();
     if (app.selection.kind === 'element') { deleteSelectedElements(); return; }
@@ -3266,7 +3280,7 @@ function frame(now) {
   }
   requestAnimationFrame(frame);
 }
-renderUI();
+render();
 setStatus();
 requestAnimationFrame(frame);
 boot().catch(showError);
