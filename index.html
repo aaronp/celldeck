@@ -607,8 +607,8 @@ body.cmd-held .mn { text-decoration: underline; text-underline-offset: 3px; text
 </script>
 <script type="module">
 import {
-  HUES, ICONS, ICON_KEYS, LIMITS, TAG_PATTERN, normalizeTag, ElementSchema, BubbleSchema, SelectorSchema, ActionSchema, LIMIT_ACTIONS, LIMIT_CHAIN, MessageSchema, LIMIT_MESSAGES, LinkSchema, LIMIT_LINKS, StageSchema, DEFAULT_STAGE, stageTarget, presentedScene, ownedScene, hexRgb, SceneSchema, migrateScene, EMPTY_FILTER, filterActive, filterMatch, litAlpha, tagsInScene, iconsInScene, CameraSchema, ViewSchema, LIMIT_VIEWS, DeckSchema, EMPTY_DECK, parseDeck, parseOrThrow, UserError, K, slotLayout, indexOf, bubbleRadius, slotOffset, ringRadius, checkScene, applyCommand, hashPhase, createRuntime, syncRuntime, orbitTargets, gapAngle, freezeScene, buildSteps, detachGap, clamp, FIELD_PATTERN, TEMPLATE_TAG_PATTERN, fieldRefs, linkLanes, step, linkGeometry, resolveSelector, describeAction, describeMessage, describeSelector, whichOf, parseTags, parseFields, actionTexts, sendableMessages, messageCommand, pointAlong, hitTest, elementAt, bubbleAt, bubbleLayout, cellAt, nextCell, cellWalls, powerHalf, membraneBlend, lobeField,
-  encodeDeckLink, decodeDeckLink, LIMIT_LINK,
+  HUES, ICONS, ICON_KEYS, LIMITS, TAG_PATTERN, normalizeTag, ElementSchema, BubbleSchema, SelectorSchema, ActionSchema,  MessageSchema, LinkSchema, StageSchema, DEFAULT_STAGE, stageTarget, presentedScene, ownedScene, hexRgb, SceneSchema, migrateScene, EMPTY_FILTER, filterActive, filterMatch, litAlpha, tagsInScene, iconsInScene, CameraSchema, ViewSchema, DeckSchema, EMPTY_DECK, parseDeck, parseOrThrow, UserError, K, slotLayout, indexOf, bubbleRadius, slotOffset, ringRadius, checkScene, applyCommand, hashPhase, createRuntime, syncRuntime, orbitTargets, gapAngle, freezeScene, buildSteps, detachGap, clamp, FIELD_PATTERN, TEMPLATE_TAG_PATTERN, fieldRefs, linkLanes, step, linkGeometry, resolveSelector, describeAction, describeMessage, describeSelector, whichOf, parseTags, parseFields, actionTexts, sendableMessages, messageCommand, pointAlong, hitTest, elementAt, bubbleAt, bubbleLayout, cellAt, nextCell, cellWalls, powerHalf, membraneBlend, lobeField,
+  encodeDeckLink, decodeDeckLink, backdropLook, nextHue, newElement, newLink, cellOf, pinchOf, spaceOf, opacityOf,
 } from './lib/core.js';
 import { createDeckStore, memoryStorage } from './lib/store.js';
 
@@ -1184,7 +1184,6 @@ function dispatch(cmd, hints = {}) {
     return false;
   }
 }
-const nextHue = (scene) => HUES[scene.bubbles.length % HUES.length];
 /** Every selected element: the shift-click group, or just the selected element. */
 const selIds = () => app.selection?.kind !== 'element' ? [] : app.multi.includes(app.selection.id) ? app.multi : [app.selection.id];
 
@@ -1535,7 +1534,7 @@ function renderUI() {
     $('lElasticity').disabled = selL.elasticity <= 0;
     if (selL.elasticity > 0) $('lElasticity').value = String(selL.elasticity);
     $('lElasticOut').textContent = selL.elasticity > 0 ? selL.elasticity.toFixed(2) : 'off';
-    const op = Math.round((selL.opacity ?? 1) * 100);
+    const op = Math.round(opacityOf(selL) * 100);
     if (document.activeElement !== $('lOpacity')) $('lOpacity').value = String(op);
     $('lOpacityOut').textContent = `${op}%`;
   }
@@ -1552,10 +1551,10 @@ function renderUI() {
     if (document.activeElement !== $('bTitle')) $('bTitle').value = selB.title;
     for (const b of $('bHues').children) b.setAttribute('aria-pressed', String(b.dataset.hue === selB.hue));
     if (document.activeElement !== $('bColor')) $('bColor').value = selB.hue.startsWith('#') ? selB.hue : (app.theme.css.cells[selB.hue] ?? '#000000').toLowerCase();
-    const sp = selB.space ?? 1;
+    const sp = spaceOf(selB);
     if (document.activeElement !== $('bSpace')) $('bSpace').value = String(sp);
     $('bSpaceOut').value = `${Math.round(sp * 100)}%`;
-    const pinch = selB.pinch ?? 0.6;
+    const pinch = pinchOf(selB);
     $('bPinchField').hidden = !bubbleLayout(app.scene, selB.id).cells.length; // only cells pinch
     if (document.activeElement !== $('bPinch')) $('bPinch').value = String(pinch);
     $('bPinchOut').value = `${Math.round(pinch * 100)}%`;
@@ -1690,7 +1689,7 @@ function addTag(input, kind) {
   const cur = map[0].get(app.selection.id);
   input.value = '';
   if (cur.tags.includes(tag)) return;
-  if (cur.tags.length >= 12) { showError('Each bubble, element or connection can have up to 12 tags.'); return; }
+  if (cur.tags.length >= LIMITS.tags) { showError(new UserError(`Each bubble, element or connection can have up to ${LIMITS.tags} tags.`)); return; }
   dispatch({ type: map[1], id: cur.id, patch: { tags: [...cur.tags, tag] } });
 }
 for (const [id, kind] of [['bTagIn', 'bubble'], ['eTagIn', 'element'], ['lTagIn', 'link']]) {
@@ -1785,7 +1784,7 @@ function deliverArrivedPackets() {
       const { cmd, hints, sends, notes } = messageCommand(app.scene, app.rt, pk.linkId, pk.messageId, newId('m'), pk.values);
       if (cmd.cmds.length && !dispatch(cmd, hints)) continue;
       if (notes.length) showError(new UserError(notes.join(' ')));
-      if (sends.length && pk.depth + 1 >= LIMIT_CHAIN) { showError(new UserError(`Stopped a chain of messages after ${LIMIT_CHAIN} hops, so a loop cannot run forever.`)); continue; }
+      if (sends.length && pk.depth + 1 >= LIMITS.chain) { showError(new UserError(`Stopped a chain of messages after ${LIMITS.chain} hops, so a loop cannot run forever.`)); continue; }
       for (const sd of sends) sendMessage(sd.linkId, sd.messageId, pk.depth + 1, sd.values);
     } catch (err) { showError(err); }
   }
@@ -1813,7 +1812,7 @@ function tagEditor(initial, onChange = () => {}, label = '') {
     let t;
     try { [t] = parseTags(raw); } catch (err) { if (report) showError(err); return false; }
     if (!tags.includes(t)) {
-      if (tags.length >= 12) { if (report) showError(new UserError('A step can use up to 12 tags.')); return false; }
+      if (tags.length >= LIMITS.tags) { if (report) showError(new UserError(`A step can use up to ${LIMITS.tags} tags.`)); return false; }
       tags = [...tags, t];
     }
     input.value = '';
@@ -2216,7 +2215,7 @@ function renderSteps() {
     li.append(handle, open, del);
     return li;
   }));
-  $('mActAdd').disabled = d.actions.length >= LIMIT_ACTIONS;
+  $('mActAdd').disabled = d.actions.length >= LIMITS.actions;
 }
 function moveStep(i, j) {
   const d = app.msgDraft;
@@ -2394,7 +2393,7 @@ async function prepareLink() {
   deckLink = null; $('linkBtn').disabled = $('linkPresentBtn').disabled = true; $('linkTxt').textContent = 'Copy edit link';
   if (app.mode === 'edit') saveWorking();
   const hash = `#deck=${await encodeDeckLink(app.store.get())}`;
-  const ok = location.origin.length + location.pathname.length + '?present'.length + hash.length <= LIMIT_LINK;
+  const ok = location.origin.length + location.pathname.length + '?present'.length + hash.length <= LIMITS.link;
   deckLink = ok ? hash : null; $('linkBtn').disabled = $('linkPresentBtn').disabled = !ok;
   if (!ok) $('linkTxt').textContent = `Too big for a link (${Math.ceil(hash.length / 1000)}k) · Download instead`;
 }
@@ -2442,7 +2441,7 @@ function openMessageEditor(linkId, messageId) {
   if (!l) throw new Error(`bug: editor for missing connection ${linkId}`);
   const existing = messageId === null ? null : l.messages.find((m) => m.id === messageId);
   if (messageId !== null && !existing) throw new Error(`bug: editor for missing message ${messageId}`);
-  if (!existing && l.messages.length >= LIMIT_MESSAGES) { showError(`A connection holds up to ${LIMIT_MESSAGES} messages.`); return; }
+  if (!existing && l.messages.length >= LIMITS.messages) { showError(new UserError(`A connection holds up to ${LIMITS.messages} messages.`)); return; }
   app.msgDraft = { linkId, messageId, actions: existing ? existing.actions : [] };
   $('msgEdTitle').textContent = existing ? `Edit “${existing.label}”` : 'New message';
   $('mLabel').value = existing?.label ?? '';
@@ -2597,13 +2596,6 @@ const themeBg = () => getComputedStyle(document.documentElement).getPropertyValu
 $('stColor').addEventListener('input', (ev) => { const c = ev.target.value.toLowerCase(); dispatch({ type: 'setStage', patch: { color: c === themeBg() ? null : c } }); });
 $('stOpacity').addEventListener('input', (ev) => dispatch({ type: 'setStage', patch: { opacity: Number(ev.target.value) / 100 } }));
 
-// Overlay ink for light and dark backdrops; the same values as the page's light and dark theme tokens.
-const INK = Object.freeze({
-  onLight: { fg: '#17202a', muted: '#566170', surface: '#ffffff', accent: '#2550b8' },
-  onDark: { fg: '#e6ecf2', muted: '#98a5b3', surface: '#151c24', accent: '#7fa5ff' },
-  cellsOnLight: { teal: '#0e9f8e', violet: '#6d4df2', amber: '#d98a0b', rose: '#db3a62', blue: '#2672e8', green: '#2f9a41', orange: '#e8590c', pink: '#d6409f', cyan: '#0b8fb8', lime: '#5f9a0a', slate: '#5c6b7a' },
-  cellsOnDark: { teal: '#2cd3bd', violet: '#a48dff', amber: '#f4b23f', rose: '#ff6e92', blue: '#5e9dff', green: '#5fcb6c', orange: '#ff8a4c', pink: '#f783c7', cyan: '#3bc9ee', lime: '#a9e34b', slate: '#a3b1bf' },
-});
 
 // In present mode on a custom-coloured slide, the floating controls (notes, HUD, view strip, share/exit, messages)
 // take the slide's backdrop and matching ink instead of the theme's panel colours.
@@ -2695,7 +2687,7 @@ function setNewLook(patch) {
 function centreWorld() { return { x: app.cam.x, y: app.cam.y }; }
 function addBubbleAt(x, y) {
   const bid = newId('bb'), eid = newId('el');
-  if (dispatch({ type: 'addBubble', bubble: { id: bid, title: '', hue: nextHue(app.scene), x: Math.round(x), y: Math.round(y), orbit: null, tags: [] }, elements: [{ id: eid, ...newElementLook(), imageId: null, tags: [], hue: null }] })) {
+  if (dispatch({ type: 'addBubble', bubble: { id: bid, title: '', hue: nextHue(app.scene), x: Math.round(x), y: Math.round(y), orbit: null, tags: [] }, elements: [newElement({ id: eid, ...newElementLook() })] })) {
     app.selection = { kind: 'element', id: eid };
     renderUI();
     $('eLabel').focus(); $('eLabel').select();
@@ -2706,7 +2698,7 @@ function addAround(hubId) {
   const hub = app.rt.bubbles[hubId];
   const ring = ringRadius(app.scene, hubId);
   const bid = newId('bb'), eid = newId('el');
-  if (dispatch({ type: 'addBubble', bubble: { id: bid, title: '', hue: nextHue(app.scene), x: Math.round(hub.x + ring * Math.cos(th)), y: Math.round(hub.y + ring * Math.sin(th)), orbit: { hubId }, tags: [] }, elements: [{ id: eid, ...newElementLook(), imageId: null, tags: [], hue: null }] })) {
+  if (dispatch({ type: 'addBubble', bubble: { id: bid, title: '', hue: nextHue(app.scene), x: Math.round(hub.x + ring * Math.cos(th)), y: Math.round(hub.y + ring * Math.sin(th)), orbit: { hubId }, tags: [] }, elements: [newElement({ id: eid, ...newElementLook() })] })) {
     app.selection = { kind: 'element', id: eid };
     renderUI();
     $('eLabel').focus(); $('eLabel').select();
@@ -2762,7 +2754,7 @@ $('vName').addEventListener('change', (ev) => updateView({ name: ev.target.value
 $('bTitle').addEventListener('input', (ev) => app.selection && dispatch({ type: 'updateBubble', id: app.selection.id, patch: { title: ev.target.value.slice(0, 40) } }));
 $('bAddEl').addEventListener('click', () => {
   const eid = newId('el');
-  if (dispatch({ type: 'addElement', bubbleId: app.selection.id, element: { id: eid, label: iconLabel(lastIcon), icon: lastIcon, imageId: null, tags: [], hue: null } })) {
+  if (dispatch({ type: 'addElement', bubbleId: app.selection.id, element: newElement({ id: eid, label: iconLabel(lastIcon), icon: lastIcon }) })) {
     app.selection = { kind: 'element', id: eid }; renderUI(); $('eLabel').focus(); $('eLabel').select();
   }
 });
@@ -3155,7 +3147,7 @@ function endDrag(ev) {
   if (d.kind === 'link') {
     if (!d.targetId) return;
     const id = newId('ln');
-    if (dispatch({ type: 'addLink', link: { id, from: d.fromId, to: d.targetId, label: '', head: 'end', dash: 'solid', elasticity: 0, tags: [], messages: [] } })) {
+    if (dispatch({ type: 'addLink', link: newLink({ id, from: d.fromId, to: d.targetId }) })) {
       app.selection = { kind: 'link', id };
       renderUI();
     }
@@ -3178,7 +3170,7 @@ function endDrag(ev) {
   }
   if (d.kind === 'element') {
     const e = indexOf(app.scene).elements.get(d.id);
-    if (target && !(target === e.bubbleId && (e.cell ?? 0) === cell)) dispatch({ type: 'moveElement', id: d.id, toBubbleId: target, cell });
+    if (target && !(target === e.bubbleId && cellOf(e) === cell)) dispatch({ type: 'moveElement', id: d.id, toBubbleId: target, cell });
     return;
   }
   if (d.kind === 'bubble') {
@@ -3309,13 +3301,10 @@ function frame(now) {
     }
     deliverArrivedPackets();
     const st = app.rt.stage;
-    const bg = app.theme.bg.map((v, i) => v + (st.rgb[i] - v) * st.a);
-    const darkBg = 0.2126 * bg[0] + 0.7152 * bg[1] + 0.0722 * bg[2] < 0.45;
-    // Ink follows the actual backdrop, not the theme, so a dark custom colour in light mode (or the reverse) stays readable.
-    const ink = darkBg ? INK.onDark : INK.onLight;
+    const { bg, dark: darkBg, ink, cells, gridA } = backdropLook(app.theme.bg, st);
     // Named hues follow the backdrop; custom #rrggbb membranes (including fading ones) are used as is.
-    const cellInk = { ...(darkBg ? INK.cellsOnDark : INK.cellsOnLight), ...Object.fromEntries(Object.values(app.rt.bubbles).filter((b) => b.hue.startsWith('#')).map((b) => [b.hue, b.hue])) };
-    const backdrop = { ...app.theme, bg, grid: hexRgb(ink.fg), gridA: (darkBg ? 0.09 : 0.13) * st.grid, dark: darkBg ? 1 : 0 };
+    const cellInk = { ...cells, ...Object.fromEntries(Object.values(app.rt.bubbles).filter((b) => b.hue.startsWith('#')).map((b) => [b.hue, b.hue])) };
+    const backdrop = { ...app.theme, bg, grid: hexRgb(ink.fg), gridA, dark: darkBg ? 1 : 0 };
     paintPresentChrome(app.mode === 'present' && st.a > 0.001 ? { bg, ink } : null);
     renderSaveState();
     if (renderer) renderer.draw(buildFrame(app.rt, app.scene, { ...size, theme: { ...app.theme, cells: Object.fromEntries(Object.entries(cellInk).map(([h, v]) => [h, hexRgb(v)])) }, dragBubbleId: input.drag?.kind === 'bubble' ? input.drag.id : null }), backdrop);
