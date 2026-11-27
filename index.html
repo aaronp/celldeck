@@ -698,7 +698,7 @@ void main() {
 
 function createMembraneRenderer(canvas) {
   const gl = canvas.getContext('webgl2', { antialias: false, premultipliedAlpha: false });
-  if (!gl) throw new Error('This browser has no WebGL2, which the bubble stage needs. Try a current Chrome, Edge, Firefox or Safari.');
+  if (!gl) throw new UserError('This browser has no WebGL2, which the bubble stage needs. Try a current Chrome, Edge, Firefox or Safari.');
   const compile = (type, src) => {
     const s = gl.createShader(type);
     gl.shaderSource(s, src); gl.compileShader(s);
@@ -1217,7 +1217,7 @@ function saveWorking() {
 /** Run one store write; failures (quota, invalid data) are shown, never swallowed. */
 function storeWrite(what, f) {
   try { f(); app.saveState = 'saved'; }
-  catch (err) { app.saveState = 'error'; showError(new Error(`Could not ${what}: ${err?.message ?? err}`)); }
+  catch (err) { app.saveState = 'error'; showError(new UserError(`Could not ${what}: ${err?.message ?? err}`)); }
   setStatus();
 }
 const roundCam = (c) => ({ x: Math.round(c.x), y: Math.round(c.y), zoom: Math.round(c.zoom * 1000) / 1000 });
@@ -1225,7 +1225,7 @@ const roundCam = (c) => ({ x: Math.round(c.x), y: Math.round(c.y), zoom: Math.ro
 /** The browser's deck store, or null (with the reason shown) when storage is unavailable or holds a broken deck. */
 function localStore() {
   try { return createDeckStore(localStorage, STORAGE_KEY); }
-  catch (err) { showError(new Error(`${err?.message ?? err} Working in memory only; Download to keep changes.`)); return null; }
+  catch (err) { showError(new UserError(`${err?.message ?? err} Working in memory only; Download to keep changes.`)); return null; }
 }
 function useStore(store, persist) {
   app.unsub?.();
@@ -1252,10 +1252,10 @@ function useStore(store, persist) {
 async function fetchDeck(raw) {
   const url = new URL(raw, location.href);
   let res;
-  try { res = await fetch(url); } catch (err) { throw new Error(`Could not fetch ${url.href} (${err.message}). A deck on another site must allow CORS.`); }
-  if (!res.ok) throw new Error(`Could not fetch ${url.href}: HTTP ${res.status}`);
+  try { res = await fetch(url); } catch (err) { throw new UserError(`Could not fetch ${url.href} (${err.message}). A deck on another site must allow CORS.`); }
+  if (!res.ok) throw new UserError(`Could not fetch ${url.href}: HTTP ${res.status}`);
   let json;
-  try { json = await res.json(); } catch { throw new Error(`${url.href} is not JSON.`); }
+  try { json = await res.json(); } catch { throw new UserError(`${url.href} is not JSON.`); }
   return { deck: parseDeck(json, url.pathname.split('/').pop() || url.href), writable: res.headers.get('x-celldeck-writable') === '1' };
 }
 /**
@@ -1281,7 +1281,7 @@ function putHandle(url) {
 function openDeck(deck) {
   if (app.persist && !confirm('Replace the deck saved in this browser? Download it first to keep a copy.')) return false;
   let store = null;
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(deck)); store = localStore(); } catch (err) { showError(new Error(`Could not save to this browser (${err.message}). Working in memory only.`)); }
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(deck)); store = localStore(); } catch (err) { showError(new UserError(`Could not save to this browser (${err.message}). Working in memory only.`)); }
   useStore(store ?? createDeckStore(memoryStorage(), 'deck', deck), !!store);
   setParams({ src: null, view: null, present: null });
   if (location.hash.startsWith('#deck=')) history.replaceState(null, '', location.pathname + location.search);
@@ -1307,7 +1307,7 @@ async function downloadDeck(saveAs = false) {
       app.downloadName = /\.json$/i.test(name) ? name : `${name}.json`;
     }
     if (app.fileHandle) {
-      if ((await app.fileHandle.requestPermission?.({ mode: 'readwrite' })) === 'denied') throw new Error(`No permission to write ${app.fileHandle.name}. Use Save as.`);
+      if ((await app.fileHandle.requestPermission?.({ mode: 'readwrite' })) === 'denied') throw new UserError(`No permission to write ${app.fileHandle.name}. Use Save as.`);
       const w = await app.fileHandle.createWritable();
       await w.write(text); await w.close();
     } else {
@@ -1317,7 +1317,7 @@ async function downloadDeck(saveAs = false) {
       setTimeout(() => URL.revokeObjectURL(url), 0);
     }
   } catch (err) {
-    if (err?.name !== 'AbortError') showError(new Error(`Could not save: ${err?.message ?? err}`));
+    if (err?.name !== 'AbortError') showError(new UserError(`Could not save: ${err?.message ?? err}`));
     return;
   }
   app.cleanViews = JSON.stringify(app.store.get().views); app.unsaved = false; setStatus();
@@ -1353,7 +1353,7 @@ async function boot() {
   const want = params.get('view');
   if (want !== null) {
     const v = app.store.findView(want);
-    if (v) goToView(v.id); else showError(`This deck has no view "${want}".`);
+    if (v) goToView(v.id); else showError(new UserError(`This deck has no view "${want}".`));
   }
   if (params.has('present')) enterPresent();
 }
@@ -1864,8 +1864,7 @@ function tagEditor(initial, onChange = () => {}, label = '') {
   let tags = [...initial];
   const chips = Object.assign(document.createElement('div'), { className: 'tags' });
   const list = Object.assign(document.createElement('datalist'), { id: uid('dl') });
-  let fields = [];
-  try { fields = parseFields($('mFields').value); } catch { /* reported when the message is saved */ }
+  const fields = draftFields(); // a bad list is reported when the message is saved
   list.append(...[...fields.map((f) => `$${f}`), ...[...$('tagList').options].map((o) => o.value)].map((value) => Object.assign(document.createElement('option'), { value })));
   const input = textInput('', fields.length ? `Add a tag or $${fields[0]}, press Enter` : 'Add a tag and press Enter', 24, list.id);
   const render = () => renderTagChips(chips, tags, (t) => { tags = tags.filter((x) => x !== t); render(); onChange(); });
@@ -2305,8 +2304,7 @@ function setStepKind(kind, link) {
   for (const b of $('stepKinds').children) b.setAttribute('aria-pressed', String(b.dataset.kind === kind));
   const seed = kind === stepEdit.original.kind ? stepEdit.original : DEFAULT_ACTION[kind]();
   stepEdit.body = actionBody(seed, link);
-  let fields = [];
-  try { fields = parseFields($('mFields').value); } catch { /* reported when the message is saved */ }
+  const fields = draftFields(); // a bad list is reported when the message is saved
   const hint = fields.length && ['add', 'connect', 'send'].includes(kind)
     ? [Object.assign(document.createElement('p'), { className: 'note', textContent: `This message's fields: ${fields.map((f) => `$${f}`).join(', ')}. Use them in the text boxes and tags below.` })] : [];
   $('stepBody').replaceChildren(...hint, stepEdit.body.el);
@@ -2345,9 +2343,9 @@ async function openFrom(load, handle = null) {
   catch (err) { openError(err?.message ?? String(err)); }
 }
 const openFileDeck = (file, handle = null) => openFrom(async () => {
-  if (!file) throw new Error('Drop or choose a .json deck file.');
+  if (!file) throw new UserError('Drop or choose a .json deck file.');
   let json;
-  try { json = JSON.parse(await file.text()); } catch { throw new Error(`"${file.name}" is not JSON.`); }
+  try { json = JSON.parse(await file.text()); } catch { throw new UserError(`"${file.name}" is not JSON.`); }
   return parseDeck(json, `"${file.name}"`);
 }, handle);
 // Choose file… goes through the picker where it exists, so the deck can be saved back to the same file.
@@ -2628,24 +2626,24 @@ function setNewLook(patch) {
 })();
 
 function centreWorld() { return { x: app.cam.x, y: app.cam.y }; }
-function addBubbleAt(x, y) {
-  const bid = newId('bb'), eid = newId('el');
-  if (dispatch({ type: 'addBubble', bubble: { id: bid, title: '', hue: nextHue(app.scene), x: Math.round(x), y: Math.round(y), orbit: null, tags: [] }, elements: [newElement({ id: eid, ...newElementLook() })] })) {
-    app.selection = { kind: 'element', id: eid };
-    render();
-    $('eLabel').focus(); $('eLabel').select();
-  }
+/** Select a just-added element and put the cursor in its label, ready to retype. */
+function focusNewElement(eid) {
+  app.selection = { kind: 'element', id: eid };
+  render();
+  $('eLabel').focus(); $('eLabel').select();
 }
+/** A new one-element bubble at (x, y), free or orbiting hubId; its element is selected for naming. */
+function addBubble(x, y, hubId = null) {
+  const bid = newId('bb'), eid = newId('el');
+  const bubble = { id: bid, title: '', hue: nextHue(app.scene), x: Math.round(x), y: Math.round(y), orbit: hubId ? { hubId } : null, tags: [] };
+  if (dispatch({ type: 'addBubble', bubble, elements: [newElement({ id: eid, ...newElementLook() })] })) focusNewElement(eid);
+}
+/** A new bubble on hubId's ring, in the widest gap. */
 function addAround(hubId) {
   const th = gapAngle(app.scene, app.rt, hubId);
   const hub = app.rt.bubbles[hubId];
   const ring = ringRadius(app.scene, hubId);
-  const bid = newId('bb'), eid = newId('el');
-  if (dispatch({ type: 'addBubble', bubble: { id: bid, title: '', hue: nextHue(app.scene), x: Math.round(hub.x + ring * Math.cos(th)), y: Math.round(hub.y + ring * Math.sin(th)), orbit: { hubId }, tags: [] }, elements: [newElement({ id: eid, ...newElementLook() })] })) {
-    app.selection = { kind: 'element', id: eid };
-    render();
-    $('eLabel').focus(); $('eLabel').select();
-  }
+  addBubble(hub.x + ring * Math.cos(th), hub.y + ring * Math.sin(th), hubId);
 }
 
 /** Nearest spot to (x, y), spiralling out, where a one-element bubble clears every bubble on the stage. */
@@ -2659,7 +2657,7 @@ function freeSpot(x, y) {
   }
   return { x, y };
 }
-$('addBubble').addEventListener('click', () => { const c = centreWorld(), p = freeSpot(c.x, c.y); addBubbleAt(p.x, p.y); });
+$('addBubble').addEventListener('click', () => { const c = centreWorld(), p = freeSpot(c.x, c.y); addBubble(p.x, p.y); });
 // Inspector drawer: hide it to give the stage the room (remembered per browser). The stage canvas follows via its ResizeObserver.
 function setInspector(on) {
   $('app').classList.toggle('insp-off', !on);
@@ -2697,9 +2695,7 @@ $('vName').addEventListener('change', (ev) => updateView({ name: ev.target.value
 $('bTitle').addEventListener('input', (ev) => app.selection && dispatch({ type: 'updateBubble', id: app.selection.id, patch: { title: ev.target.value.slice(0, 40) } }));
 $('bAddEl').addEventListener('click', () => {
   const eid = newId('el');
-  if (dispatch({ type: 'addElement', bubbleId: app.selection.id, element: newElement({ id: eid, label: iconLabel(app.lastIcon), icon: app.lastIcon }) })) {
-    app.selection = { kind: 'element', id: eid }; render(); $('eLabel').focus(); $('eLabel').select();
-  }
+  if (dispatch({ type: 'addElement', bubbleId: app.selection.id, element: newElement({ id: eid, label: iconLabel(app.lastIcon), icon: app.lastIcon }) })) focusNewElement(eid);
 });
 $('bAround').addEventListener('click', () => addAround(app.selection.id));
 $('bOrbit').addEventListener('click', () => { app.pick = 'orbit'; render(); });
@@ -3115,7 +3111,7 @@ ov.addEventListener('dblclick', (ev) => {
   if (app.mode !== 'edit') return;
   const w = toWorld(ev);
   const hit = hitTest(app.rt, app.scene, w.x, w.y);
-  if (!hit) addBubbleAt(w.x, w.y);
+  if (!hit) addBubble(w.x, w.y);
   else if (hit.kind === 'element') { app.selection = hit; render(); $('eLabel').focus(); $('eLabel').select(); }
   else if (hit.kind === 'link') { app.selection = hit; render(); $('lLabel').focus(); }
   else { app.selection = hit; render(); $('bTitle').focus(); }
