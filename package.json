@@ -18,7 +18,8 @@
     "deck.schema.json"
   ],
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "typecheck": "tsc -p ."
   },
   "devDependencies": {
     "@sinclair/typebox": "0.32.35",
