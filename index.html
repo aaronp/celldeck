@@ -607,7 +607,7 @@ body.cmd-held .mn { text-decoration: underline; text-underline-offset: 3px; text
 </script>
 <script type="module">
 import {
-  HUES, ICONS, ICON_KEYS, LIMITS, TAG_PATTERN, normalizeTag, ElementSchema, BubbleSchema, SelectorSchema, ActionSchema, LIMIT_ACTIONS, LIMIT_CHAIN, MessageSchema, LIMIT_MESSAGES, LinkSchema, LIMIT_LINKS, StageSchema, DEFAULT_STAGE, stageTarget, presentedScene, ownedScene, hexRgb, SceneSchema, migrateScene, EMPTY_FILTER, filterActive, filterMatch, litAlpha, tagsInScene, iconsInScene, CameraSchema, ViewSchema, LIMIT_VIEWS, DeckSchema, EMPTY_DECK, parseDeck, parseOrThrow, UserError, K, slotLayout, indexOf, bubbleRadius, slotOffset, ringRadius, checkScene, applyCommand, hashPhase, createRuntime, syncRuntime, orbitTargets, gapAngle, freezeScene, buildSteps, detachGap, clamp, FIELD_PATTERN, TEMPLATE_TAG_PATTERN, fieldRefs, linkLanes, step, linkGeometry, resolveSelector, describeAction, describeMessage, sendableMessages, messageCommand, pointAlong, hitTest, elementAt, bubbleAt, bubbleLayout, cellAt, nextCell, cellWalls, powerHalf, membraneBlend, lobeField,
+  HUES, ICONS, ICON_KEYS, LIMITS, TAG_PATTERN, normalizeTag, ElementSchema, BubbleSchema, SelectorSchema, ActionSchema, LIMIT_ACTIONS, LIMIT_CHAIN, MessageSchema, LIMIT_MESSAGES, LinkSchema, LIMIT_LINKS, StageSchema, DEFAULT_STAGE, stageTarget, presentedScene, ownedScene, hexRgb, SceneSchema, migrateScene, EMPTY_FILTER, filterActive, filterMatch, litAlpha, tagsInScene, iconsInScene, CameraSchema, ViewSchema, LIMIT_VIEWS, DeckSchema, EMPTY_DECK, parseDeck, parseOrThrow, UserError, K, slotLayout, indexOf, bubbleRadius, slotOffset, ringRadius, checkScene, applyCommand, hashPhase, createRuntime, syncRuntime, orbitTargets, gapAngle, freezeScene, buildSteps, detachGap, clamp, FIELD_PATTERN, TEMPLATE_TAG_PATTERN, fieldRefs, linkLanes, step, linkGeometry, resolveSelector, describeAction, describeMessage, describeSelector, whichOf, parseTags, parseFields, actionTexts, sendableMessages, messageCommand, pointAlong, hitTest, elementAt, bubbleAt, bubbleLayout, cellAt, nextCell, cellWalls, powerHalf, membraneBlend, lobeField,
   encodeDeckLink, decodeDeckLink, LIMIT_LINK,
 } from './lib/core.js';
 import { createDeckStore, memoryStorage } from './lib/store.js';
@@ -1159,7 +1159,7 @@ function showError(err) {
 }
 $('bannerClose').addEventListener('click', () => { $('banner').hidden = true; });
 
-function setScene(next, { history, hints = { spawnFrom: {} } }) {
+function setScene(next, { history, hints = {} }) {
   if (next === app.scene) return;
   app.rt = syncRuntime(app.rt, app.scene, next, hints);
   if (history) {
@@ -1174,7 +1174,7 @@ function setScene(next, { history, hints = { spawnFrom: {} } }) {
   renderUI();
 }
 
-function dispatch(cmd, hints = { spawnFrom: {} }) {
+function dispatch(cmd, hints = {}) {
   try {
     const frozen = freezeScene(app.scene, app.rt);
     setScene(applyCommand(frozen, cmd), { history: true, hints }); // present mode has its own short-lived history
@@ -1793,13 +1793,6 @@ function deliverArrivedPackets() {
 
 let uidN = 0;
 const uid = (p) => `${p}${++uidN}`;
-// Tags typed into message steps: plain tags, or ones with $field placeholders that are checked once filled in.
-const parseTags = (raw) => [...new Set(raw.split(',').map((t) => t.trim()).filter(Boolean).map((t) => {
-  if (!t.includes('$')) return normalizeTag(t);
-  const x = t.toLowerCase().replace(/\s+/g, ' ');
-  if (!new RegExp(TEMPLATE_TAG_PATTERN).test(x)) throw new UserError(`“${t}”: a tag with $fields is still up to 24 letters, digits, spaces, - and _.`);
-  return x;
-}))];
 /**
  * Tag chips plus an "Add a tag" box, as in the element panel, for message steps. A tag starting with $ uses a
  * message field ($env); the suggestions list the stage's tags and the message's fields.
@@ -1838,24 +1831,6 @@ function tagEditor(initial, onChange = () => {}, label = '') {
     },
   };
 }
-/** Field names typed as "name, env": lowercase identifiers, at most 8. */
-function parseFields(raw) {
-  const names = [...new Set(raw.split(',').map((f) => f.trim().replace(/^\$/, '')).filter(Boolean))];
-  for (const f of names) if (!new RegExp(FIELD_PATTERN).test(f)) throw new UserError(`“${f}” can't be a field name: use lowercase letters, digits and _, starting with a letter.`);
-  if (names.length > 8) throw new UserError('A message can ask for up to 8 fields.');
-  return names;
-}
-/** Every piece of text in a step that may hold $fields. */
-function actionTexts(a) {
-  const sel = (x) => (x?.kind === 'query' ? [x.q, ...x.tags] : []);
-  switch (a.kind) {
-    case 'add': return [a.label, ...a.tags];
-    case 'connect': return [a.label, ...sel(a.from), ...sel(a.to)];
-    case 'send': return [a.message, ...Object.values(a.args ?? {}), ...sel(a.from)];
-    case 'remove': case 'split': case 'clone': return sel(a.which);
-    default: return [];
-  }
-}
 const field = (labelText, control, hint) => {
   const f = document.createElement('div');
   f.className = 'field';
@@ -1881,8 +1856,7 @@ const textInput = (value, placeholder, maxLength, list) => {
 
 // ---- small controls: button groups, icon picker, colour picker ----
 /** One-line description of a selector, for stepper summaries. */
-const selSummary = (s) => (s.kind === 'source' ? 'Source' : s.kind === 'target' ? 'Target'
-  : [s.q && `“${s.q}”`, ...s.tags.map((t) => `#${t}`), ...s.icons.map((k) => ICONS[k][0])].filter(Boolean).join(' + ') || 'Query: nothing yet');
+const selSummary = (s) => { const d = describeSelector(s); return d === 'nothing' ? 'Query: nothing yet' : d[0].toUpperCase() + d.slice(1); };
 /**
  * Horizontal stepper: numbered headers (title + live summary) above one visible panel, with Back / Next.
  * Headers are clickable, so steps can be visited in any order; hidden panels keep their state.
@@ -2081,7 +2055,7 @@ function actionBody(a, link) {
         split: ['Split out', 'The target, or every element the query matches, leaves its bubble, carried on away from the sender.'],
         clone: ['Clone', 'A copy of the target, or of every element the query matches (label, icon, image, tags, colour), appears beside it in the same bubble. Connections are not copied.'],
       }[a.kind];
-      const which = selectorControl(legend, a.which ?? { kind: 'target' }, [['target', 'Target'], ['query', 'Query']]);
+      const which = selectorControl(legend, whichOf(a), [['target', 'Target'], ['query', 'Query']]);
       el.append(Object.assign(document.createElement('p'), { className: 'note', textContent: note }), which.el);
       return { el, focus: null, read: () => { const w = which.read(); return w.kind === 'target' ? { kind: a.kind } : { kind: a.kind, which: w }; } };
     }
@@ -2231,8 +2205,8 @@ function renderSteps() {
     });
     const open = Object.assign(document.createElement('button'), { type: 'button', className: 'sopen' });
     open.innerHTML = glyph(a.kind);
-    open.append(Object.assign(document.createElement('span'), { textContent: describeAction(a, app.scene) }));
-    open.setAttribute('aria-label', `Edit step ${i + 1}: ${describeAction(a, app.scene)}`);
+    open.append(Object.assign(document.createElement('span'), { textContent: describeAction(a) }));
+    open.setAttribute('aria-label', `Edit step ${i + 1}: ${describeAction(a)}`);
     open.addEventListener('click', () => openStepDialog(i));
     const del = Object.assign(document.createElement('button'), { type: 'button', className: 'sdel', textContent: '✕' });
     del.setAttribute('aria-label', `Delete step ${i + 1}`);
@@ -2519,7 +2493,7 @@ function renderMessages() {
     $('lMsgs').replaceChildren(...l.messages.map((m) => {
       const li = document.createElement('li');
       const txt = document.createElement('div'); txt.className = 'mtxt';
-      txt.append(Object.assign(document.createElement('b'), { textContent: m.label }), Object.assign(document.createElement('span'), { textContent: `${describeMessage(m, app.scene)} · ${from.label || 'start'} → ${to.label || 'end'}` }));
+      txt.append(Object.assign(document.createElement('b'), { textContent: m.label }), Object.assign(document.createElement('span'), { textContent: `${describeMessage(m)} · ${from.label || 'start'} → ${to.label || 'end'}` }));
       const send = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Send' });
       send.addEventListener('click', () => requestSend(l.id, m.id));
       const edit = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Edit' });
@@ -2561,7 +2535,7 @@ function renderMessages() {
   bar.replaceChildren(head, ...avail.map(({ link, msg, target }, i) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'mbtn';
-    b.title = `${describeMessage(msg, app.scene)}${i < 9 ? ` (key ${i + 1})` : ''}`;
+    b.title = `${describeMessage(msg)}${i < 9 ? ` (key ${i + 1})` : ''}`;
     if (i < 9) b.append(Object.assign(document.createElement('span'), { className: 'k', textContent: String(i + 1) }));
     b.insertAdjacentHTML('beforeend', glyph(msg.actions[0].kind));
     b.append(Object.assign(document.createElement('span'), { textContent: msg.label }), Object.assign(document.createElement('span'), { className: 'to', textContent: `→ ${target.label || 'target'}` }));
