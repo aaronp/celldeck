@@ -218,3 +218,19 @@ test('a fan-out loop is bounded in total work, with one note', () => {
   assert.ok(deliveries <= LIMITS.chainSends + 1, String(deliveries));
   assert.equal(notes.length, 1);
 });
+
+// ---- newest first; ghosts never match a query ----
+test('newest first picks the most recently created match', () => {
+  let s = applyCommand(scene, { type: 'addElement', bubbleId: 'bb-app', element: newElement({ id: 'n1', label: 'coin' }) });
+  s = applyCommand(s, { type: 'addElement', bubbleId: 'bb-app', element: newElement({ id: 'n2', label: 'coin' }) });
+  assert.deepEqual(resolveSelector(s, { ...query('coin'), count: 1, order: 'newest' }, link), ['n2']);
+  assert.deepEqual(resolveSelector(s, { ...query('coin'), count: 1 }, link), ['n1']);
+  assert.equal(describeSelector({ ...query('coin'), count: 1, order: 'newest' }), 'newest “coin”');
+  assert.equal(describeSelector({ ...query('coin'), count: 3, order: 'newest' }), 'newest 3 “coin”');
+  assert.throws(() => parseOrThrow(SelectorSchema, { ...query('coin'), order: 'oldest' }, 'Selector'));
+});
+test('queries skip ghosts; source and target still name a ghost', () => {
+  const s = applyCommand(scene, { type: 'updateElement', id: 'el-identity', patch: { ghost: true } });
+  assert.deepEqual(resolveSelector(s, query('identity'), link), []);
+  assert.deepEqual(resolveSelector(s, { kind: 'target' }, link), ['el-identity']);
+});
