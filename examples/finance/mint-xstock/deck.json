@@ -4,7 +4,9 @@
     "stage": {
       "grid": true,
       "color": null,
-      "opacity": 1
+      "opacity": 1,
+      "description": "Select <b>Market maker</b>, press <b>subscribe</b>.",
+      "showDescription": true
     },
     "bubbles": [
       {
@@ -198,6 +200,9 @@
         "dash": "solid",
         "elasticity": 0,
         "tags": [],
+        "id": "ln-backed-alpaca",
+        "from": "el-backed",
+        "to": "el-alpaca",
         "messages": [
           {
             "id": "msg-fund-purchase",
@@ -228,10 +233,7 @@
               }
             ]
           }
-        ],
-        "id": "ln-backed-alpaca",
-        "from": "el-backed",
-        "to": "el-alpaca"
+        ]
       },
       {
         "label": "subscribes with",
@@ -239,6 +241,9 @@
         "dash": "solid",
         "elasticity": 0,
         "tags": [],
+        "id": "ln-mm-backed",
+        "from": "el-mm",
+        "to": "el-backed",
         "messages": [
           {
             "id": "msg-pay-for-shares",
@@ -269,10 +274,7 @@
               }
             ]
           }
-        ],
-        "id": "ln-mm-backed",
-        "from": "el-mm",
-        "to": "el-backed"
+        ]
       },
       {
         "label": "buys shares into",
@@ -280,6 +282,9 @@
         "dash": "solid",
         "elasticity": 0,
         "tags": [],
+        "id": "ln-backed-custody",
+        "from": "el-backed",
+        "to": "el-custody-acct",
         "messages": [
           {
             "id": "msg-buy-share",
@@ -303,10 +308,7 @@
               }
             ]
           }
-        ],
-        "id": "ln-backed-custody",
-        "from": "el-backed",
-        "to": "el-custody-acct"
+        ]
       },
       {
         "label": "mints to",
@@ -314,6 +316,9 @@
         "dash": "solid",
         "elasticity": 0,
         "tags": [],
+        "id": "ln-backed-mmaddr",
+        "from": "el-backed",
+        "to": "el-sol-mm-addr",
         "messages": [
           {
             "id": "msg-mint",
@@ -359,10 +364,7 @@
               }
             ]
           }
-        ],
-        "id": "ln-backed-mmaddr",
-        "from": "el-backed",
-        "to": "el-sol-mm-addr"
+        ]
       },
       {
         "label": "mints AAPLx on",
@@ -370,10 +372,10 @@
         "dash": "solid",
         "elasticity": 0,
         "tags": [],
-        "messages": [],
         "id": "ln-backed-solana",
         "from": "el-backed",
-        "to": "el-solana"
+        "to": "el-solana",
+        "messages": []
       },
       {
         "label": "owns",
@@ -381,10 +383,10 @@
         "dash": "solid",
         "elasticity": 0,
         "tags": [],
-        "messages": [],
         "id": "ln-mm-addr",
         "from": "el-mm",
-        "to": "el-sol-mm-addr"
+        "to": "el-sol-mm-addr",
+        "messages": []
       }
     ]
   },
@@ -499,6 +501,9 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
+            "id": "ln-mm-backed",
+            "from": "el-mm",
+            "to": "el-backed",
             "messages": [
               {
                 "id": "msg-pay-for-shares",
@@ -529,10 +534,7 @@
                   }
                 ]
               }
-            ],
-            "id": "ln-mm-backed",
-            "from": "el-mm",
-            "to": "el-backed"
+            ]
           }
         ]
       },
@@ -695,6 +697,9 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
+            "id": "ln-backed-alpaca",
+            "from": "el-backed",
+            "to": "el-alpaca",
             "messages": [
               {
                 "id": "msg-fund-purchase",
@@ -725,10 +730,7 @@
                   }
                 ]
               }
-            ],
-            "id": "ln-backed-alpaca",
-            "from": "el-backed",
-            "to": "el-alpaca"
+            ]
           },
           {
             "label": "subscribes with",
@@ -736,6 +738,9 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
+            "id": "ln-mm-backed",
+            "from": "el-mm",
+            "to": "el-backed",
             "messages": [
               {
                 "id": "msg-pay-for-shares",
@@ -766,10 +771,7 @@
                   }
                 ]
               }
-            ],
-            "id": "ln-mm-backed",
-            "from": "el-mm",
-            "to": "el-backed"
+            ]
           },
           {
             "label": "buys shares into",
@@ -777,6 +779,9 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
+            "id": "ln-backed-custody",
+            "from": "el-backed",
+            "to": "el-custody-acct",
             "messages": [
               {
                 "id": "msg-buy-share",
@@ -800,10 +805,7 @@
                   }
                 ]
               }
-            ],
-            "id": "ln-backed-custody",
-            "from": "el-backed",
-            "to": "el-custody-acct"
+            ]
           }
         ]
       },
@@ -1014,6 +1016,9 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
+            "id": "ln-backed-alpaca",
+            "from": "el-backed",
+            "to": "el-alpaca",
             "messages": [
               {
                 "id": "msg-fund-purchase",
@@ -1044,10 +1049,7 @@
                   }
                 ]
               }
-            ],
-            "id": "ln-backed-alpaca",
-            "from": "el-backed",
-            "to": "el-alpaca"
+            ]
           },
           {
             "label": "subscribes with",
@@ -1055,6 +1057,9 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
+            "id": "ln-mm-backed",
+            "from": "el-mm",
+            "to": "el-backed",
             "messages": [
               {
                 "id": "msg-pay-for-shares",
@@ -1085,10 +1090,7 @@
                   }
                 ]
               }
-            ],
-            "id": "ln-mm-backed",
-            "from": "el-mm",
-            "to": "el-backed"
+            ]
           },
           {
             "label": "buys shares into",
@@ -1096,6 +1098,9 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
+            "id": "ln-backed-custody",
+            "from": "el-backed",
+            "to": "el-custody-acct",
             "messages": [
               {
                 "id": "msg-buy-share",
@@ -1119,10 +1124,7 @@
                   }
                 ]
               }
-            ],
-            "id": "ln-backed-custody",
-            "from": "el-backed",
-            "to": "el-custody-acct"
+            ]
           },
           {
             "label": "mints to",
@@ -1130,6 +1132,9 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
+            "id": "ln-backed-mmaddr",
+            "from": "el-backed",
+            "to": "el-sol-mm-addr",
             "messages": [
               {
                 "id": "msg-mint",
@@ -1175,10 +1180,7 @@
                   }
                 ]
               }
-            ],
-            "id": "ln-backed-mmaddr",
-            "from": "el-backed",
-            "to": "el-sol-mm-addr"
+            ]
           },
           {
             "label": "mints AAPLx on",
@@ -1186,10 +1188,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-backed-solana",
             "from": "el-backed",
-            "to": "el-solana"
+            "to": "el-solana",
+            "messages": []
           },
           {
             "label": "owns",
@@ -1197,10 +1199,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-mm-addr",
             "from": "el-mm",
-            "to": "el-sol-mm-addr"
+            "to": "el-sol-mm-addr",
+            "messages": []
           }
         ]
       },
@@ -1217,7 +1219,9 @@
         "stage": {
           "grid": true,
           "color": null,
-          "opacity": 1
+          "opacity": 1,
+          "description": "Select <b>Market maker</b>, press <b>subscribe</b>.",
+          "showDescription": true
         },
         "bubbles": [
           {
@@ -1411,6 +1415,9 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
+            "id": "ln-backed-alpaca",
+            "from": "el-backed",
+            "to": "el-alpaca",
             "messages": [
               {
                 "id": "msg-fund-purchase",
@@ -1441,10 +1448,7 @@
                   }
                 ]
               }
-            ],
-            "id": "ln-backed-alpaca",
-            "from": "el-backed",
-            "to": "el-alpaca"
+            ]
           },
           {
             "label": "subscribes with",
@@ -1452,6 +1456,9 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
+            "id": "ln-mm-backed",
+            "from": "el-mm",
+            "to": "el-backed",
             "messages": [
               {
                 "id": "msg-pay-for-shares",
@@ -1482,10 +1489,7 @@
                   }
                 ]
               }
-            ],
-            "id": "ln-mm-backed",
-            "from": "el-mm",
-            "to": "el-backed"
+            ]
           },
           {
             "label": "buys shares into",
@@ -1493,6 +1497,9 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
+            "id": "ln-backed-custody",
+            "from": "el-backed",
+            "to": "el-custody-acct",
             "messages": [
               {
                 "id": "msg-buy-share",
@@ -1516,10 +1523,7 @@
                   }
                 ]
               }
-            ],
-            "id": "ln-backed-custody",
-            "from": "el-backed",
-            "to": "el-custody-acct"
+            ]
           },
           {
             "label": "mints to",
@@ -1527,6 +1531,9 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
+            "id": "ln-backed-mmaddr",
+            "from": "el-backed",
+            "to": "el-sol-mm-addr",
             "messages": [
               {
                 "id": "msg-mint",
@@ -1572,10 +1579,7 @@
                   }
                 ]
               }
-            ],
-            "id": "ln-backed-mmaddr",
-            "from": "el-backed",
-            "to": "el-sol-mm-addr"
+            ]
           },
           {
             "label": "mints AAPLx on",
@@ -1583,10 +1587,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-backed-solana",
             "from": "el-backed",
-            "to": "el-solana"
+            "to": "el-solana",
+            "messages": []
           },
           {
             "label": "owns",
@@ -1594,10 +1598,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-mm-addr",
             "from": "el-mm",
-            "to": "el-sol-mm-addr"
+            "to": "el-sol-mm-addr",
+            "messages": []
           }
         ]
       },

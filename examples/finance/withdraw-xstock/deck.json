@@ -4,7 +4,9 @@
     "stage": {
       "grid": true,
       "color": null,
-      "opacity": 1
+      "opacity": 1,
+      "description": "Select <b>Your account</b>, press <b>withdraw</b>.",
+      "showDescription": true
     },
     "bubbles": [
       {
@@ -207,6 +209,9 @@
         "dash": "solid",
         "elasticity": 0,
         "tags": [],
+        "id": "ln-acct-withdraw",
+        "from": "el-kraken-you-acct",
+        "to": "el-sol-you-addr",
         "messages": [
           {
             "id": "msg-withdraw-to-wallet",
@@ -271,10 +276,7 @@
               }
             ]
           }
-        ],
-        "id": "ln-acct-withdraw",
-        "from": "el-kraken-you-acct",
-        "to": "el-sol-you-addr"
+        ]
       },
       {
         "label": "controls",
@@ -282,10 +284,10 @@
         "dash": "solid",
         "elasticity": 0,
         "tags": [],
-        "messages": [],
         "id": "ln-kraken-wallet",
         "from": "el-kraken",
-        "to": "el-sol-kraken-addr"
+        "to": "el-sol-kraken-addr",
+        "messages": []
       }
     ]
   },
@@ -576,10 +578,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-kraken-wallet",
             "from": "el-kraken",
-            "to": "el-sol-kraken-addr"
+            "to": "el-sol-kraken-addr",
+            "messages": []
           }
         ]
       },
@@ -799,6 +801,9 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
+            "id": "ln-acct-withdraw",
+            "from": "el-kraken-you-acct",
+            "to": "el-sol-you-addr",
             "messages": [
               {
                 "id": "msg-withdraw-to-wallet",
@@ -863,10 +868,7 @@
                   }
                 ]
               }
-            ],
-            "id": "ln-acct-withdraw",
-            "from": "el-kraken-you-acct",
-            "to": "el-sol-you-addr"
+            ]
           },
           {
             "label": "controls",
@@ -874,10 +876,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-kraken-wallet",
             "from": "el-kraken",
-            "to": "el-sol-kraken-addr"
+            "to": "el-sol-kraken-addr",
+            "messages": []
           }
         ]
       },
@@ -894,7 +896,9 @@
         "stage": {
           "grid": true,
           "color": null,
-          "opacity": 1
+          "opacity": 1,
+          "description": "Select <b>Your account</b>, press <b>withdraw</b>.",
+          "showDescription": true
         },
         "bubbles": [
           {
@@ -1097,6 +1101,9 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
+            "id": "ln-acct-withdraw",
+            "from": "el-kraken-you-acct",
+            "to": "el-sol-you-addr",
             "messages": [
               {
                 "id": "msg-withdraw-to-wallet",
@@ -1161,10 +1168,7 @@
                   }
                 ]
               }
-            ],
-            "id": "ln-acct-withdraw",
-            "from": "el-kraken-you-acct",
-            "to": "el-sol-you-addr"
+            ]
           },
           {
             "label": "controls",
@@ -1172,10 +1176,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-kraken-wallet",
             "from": "el-kraken",
-            "to": "el-sol-kraken-addr"
+            "to": "el-sol-kraken-addr",
+            "messages": []
           }
         ]
       },

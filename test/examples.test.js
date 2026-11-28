@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { LIMITS, UserError, applyCommand, createRuntime, messageCommand, parseDeck } from '../lib/core.js';
-import { CAST, buildDecks } from '../examples/finance/build.mjs';
+import { CAST, SCRIPTS, buildDecks } from '../examples/finance/build.mjs';
 
 // Plays a message and every send it sets off, in order, ignoring travel time.
 let plays = 0; // new element ids come from the seed, so every play needs its own (as newId gives the page)
@@ -12,6 +12,7 @@ function play(scene, at, messageId) {
   while (queue.length && hops++ < LIMITS.chain) {
     const { at: a, messageId: m, values } = queue.shift();
     const r = messageCommand(s, createRuntime(s, { x: 0, y: 0, zoom: 1 }), a, m, `p${plays}-${hops}-`, values);
+    if (r.notes?.length) throw new UserError(r.notes.join(' '));
     s = applyCommand(s, r.cmd); queue.push(...r.sends);
   }
   return s;
@@ -28,8 +29,15 @@ test('every finance deck parses, and agrees with the cast', () => {
     parseDeck(JSON.parse(JSON.stringify(d)), slug);
     for (const sc of [d.scene, ...d.views.map((v) => v.scene)]) {
       for (const b of sc.bubbles) assert.equal(pick(b, ['title', 'hue', 'orbit', 'tags']), pick(castB.get(b.id), ['title', 'hue', 'orbit', 'tags']), `${slug} ${b.id}`);
-      for (const e of sc.elements) if (castE.has(e.id)) assert.equal(pick(e, ['label', 'bubbleId', 'icon', 'messages']), pick(castE.get(e.id), ['label', 'bubbleId', 'icon', 'messages']), `${slug} ${e.id}`);
-      for (const l of sc.links) assert.equal(pick(l, ['from', 'to', 'label', 'messages']), pick(castL.get(l.id), ['from', 'to', 'label', 'messages']), `${slug} ${l.id}`);
+      const sameMessages = (o, c) => (o.messages ?? []).every((m) => (c.messages ?? []).some((cm) => JSON.stringify(cm) === JSON.stringify(m)));
+      for (const e of sc.elements) if (castE.has(e.id)) {
+        assert.equal(pick(e, ['label', 'bubbleId', 'icon']), pick(castE.get(e.id), ['label', 'bubbleId', 'icon']), `${slug} ${e.id}`);
+        assert.ok(sameMessages(e, castE.get(e.id)), `${slug} ${e.id} actions come from the cast`);
+      }
+      for (const l of sc.links) {
+        assert.equal(pick(l, ['from', 'to', 'label']), pick(castL.get(l.id), ['from', 'to', 'label']), `${slug} ${l.id}`);
+        assert.ok(sameMessages(l, castL.get(l.id)), `${slug} ${l.id} messages come from the cast`);
+      }
     }
   }
 });
@@ -95,4 +103,36 @@ test('the cast says what it simplifies and what is true', () => {
   assert.match(said('el-kraken'), /nothing moves on-chain/);
   assert.doesNotMatch(said('el-alpaca'), /broker/);
   assert.ok(!CAST.links.some((l) => (l.messages ?? []).some((m) => /broker/.test(m.label))), 'no message calls Alpaca the broker');
+});
+
+// The presenter's script: each slide lists the buttons to press, in order, and its notes say so.
+const buttonsOf = (sc) => [...sc.elements, ...sc.links].flatMap((o) => o.messages ?? []);
+test('every slide\'s script plays without a problem, from that slide', () => {
+  for (const [slug, d] of Object.entries(decks)) for (const v of d.views) {
+    let s = v.scene;
+    for (const [el, label] of SCRIPTS[slug][v.id] ?? []) {
+      assert.ok(s.elements.some((e) => e.id === el && e.messages?.some((m) => m.label === label)), `${slug} ${v.id}: ${el} has “${label}”`);
+      assert.doesNotThrow(() => { s = play(s, { kind: 'element', id: el }, actionId(s, el, label)); }, `${slug} ${v.id}: ${el} “${label}”`);
+    }
+  }
+});
+test('a deck shows only buttons its script presses or sets off', () => {
+  for (const [slug, d] of Object.entries(decks)) {
+    const live = new Set(Object.values(SCRIPTS[slug]).flat().map(([, label]) => label));
+    const all = [d.scene, ...d.views.map((v) => v.scene)].flatMap(buttonsOf);
+    for (let grew = true; grew;) {
+      grew = false;
+      for (const m of all) if (live.has(m.label)) for (const a of m.actions) if (a.kind === 'send' && !live.has(a.message)) { live.add(a.message); grew = true; }
+    }
+    for (const m of all) assert.ok(live.has(m.label), `${slug}: “${m.label}” is never pressed or set off`);
+  }
+  assert.equal(buttonsOf(decks['xstocks-cast'].scene).length, 0, "who's who shows no buttons");
+});
+test('a slide with a script tells the presenter what to press', () => {
+  for (const [slug, d] of Object.entries(decks)) for (const v of d.views) {
+    const press = SCRIPTS[slug][v.id] ?? [];
+    if (!press.length) continue;
+    assert.equal(v.scene.stage.showDescription, true, `${slug} ${v.id}`);
+    for (const [, label] of press) assert.ok(v.scene.stage.description.includes(`<b>${label}</b>`), `${slug} ${v.id} names “${label}”`);
+  }
 });

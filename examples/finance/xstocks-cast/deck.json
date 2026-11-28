@@ -174,39 +174,6 @@
         "hue": null,
         "description": "A retail investor. Your cash starts in your bank. <b>deposit</b> moves $100 into your Kraken account; <b>buy stock</b> buys one AAPLx there. (Amounts simplified: each $100 chip stands for one share's worth.)",
         "showDescription": true,
-        "messages": [
-          {
-            "id": "msg-deposit",
-            "label": "deposit",
-            "actions": [
-              {
-                "kind": "send",
-                "from": {
-                  "kind": "source"
-                },
-                "message": "deposit $100"
-              }
-            ]
-          },
-          {
-            "id": "msg-buy-stock",
-            "label": "buy stock",
-            "actions": [
-              {
-                "kind": "send",
-                "from": {
-                  "kind": "query",
-                  "q": "",
-                  "tags": [
-                    "acct-you"
-                  ],
-                  "icons": []
-                },
-                "message": "pay"
-              }
-            ]
-          }
-        ],
         "seq": 1
       },
       {
@@ -233,21 +200,6 @@
         "hue": null,
         "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
         "showDescription": true,
-        "messages": [
-          {
-            "id": "msg-withdraw",
-            "label": "withdraw",
-            "actions": [
-              {
-                "kind": "send",
-                "from": {
-                  "kind": "source"
-                },
-                "message": "withdraw to wallet"
-              }
-            ]
-          }
-        ],
         "seq": 3
       },
       {
@@ -274,21 +226,6 @@
         "hue": null,
         "description": "A professional firm. Firms like this mint, and reportedly redeem, xStocks directly with the issuer (reportedly only vetted firms) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx. (Amounts simplified: each $100 chip stands for one share's worth.)",
         "showDescription": true,
-        "messages": [
-          {
-            "id": "msg-subscribe",
-            "label": "subscribe",
-            "actions": [
-              {
-                "kind": "send",
-                "from": {
-                  "kind": "source"
-                },
-                "message": "pay for shares"
-              }
-            ]
-          }
-        ],
         "seq": 5
       },
       {
@@ -399,40 +336,10 @@
         "dash": "solid",
         "elasticity": 0,
         "tags": [],
-        "messages": [
-          {
-            "id": "msg-fund-purchase",
-            "label": "fund purchase",
-            "actions": [
-              {
-                "kind": "move",
-                "which": {
-                  "kind": "query",
-                  "q": "",
-                  "tags": [
-                    "usd",
-                    "backed"
-                  ],
-                  "icons": [],
-                  "count": 1
-                },
-                "into": "target",
-                "leave": "nothing",
-                "trail": false
-              },
-              {
-                "kind": "send",
-                "from": {
-                  "kind": "source"
-                },
-                "message": "buy share"
-              }
-            ]
-          }
-        ],
         "id": "ln-backed-alpaca",
         "from": "el-backed",
-        "to": "el-alpaca"
+        "to": "el-alpaca",
+        "messages": []
       },
       {
         "label": "withdraw to",
@@ -440,74 +347,10 @@
         "dash": "solid",
         "elasticity": 0,
         "tags": [],
-        "messages": [
-          {
-            "id": "msg-withdraw-to-wallet",
-            "label": "withdraw to wallet",
-            "actions": [
-              {
-                "kind": "connect",
-                "from": {
-                  "kind": "query",
-                  "q": "",
-                  "tags": [
-                    "xstock",
-                    "kraken-you"
-                  ],
-                  "icons": [],
-                  "count": 1
-                },
-                "to": {
-                  "kind": "query",
-                  "q": "",
-                  "tags": [
-                    "xstock",
-                    "sol-kraken"
-                  ],
-                  "icons": [],
-                  "count": 1
-                },
-                "label": "withdrawn as",
-                "head": "end",
-                "dash": "dashed",
-                "elasticity": 0
-              },
-              {
-                "kind": "move",
-                "which": {
-                  "kind": "query",
-                  "q": "",
-                  "tags": [
-                    "xstock",
-                    "sol-kraken"
-                  ],
-                  "icons": [],
-                  "count": 1
-                },
-                "into": "target",
-                "leave": "nothing",
-                "trail": false
-              },
-              {
-                "kind": "restyle",
-                "which": {
-                  "kind": "query",
-                  "q": "",
-                  "tags": [
-                    "xstock",
-                    "kraken-you"
-                  ],
-                  "icons": [],
-                  "count": 1
-                },
-                "ghost": true
-              }
-            ]
-          }
-        ],
         "id": "ln-acct-withdraw",
         "from": "el-kraken-you-acct",
-        "to": "el-sol-you-addr"
+        "to": "el-sol-you-addr",
+        "messages": []
       },
       {
         "label": "subscribes with",
@@ -515,40 +358,10 @@
         "dash": "solid",
         "elasticity": 0,
         "tags": [],
-        "messages": [
-          {
-            "id": "msg-pay-for-shares",
-            "label": "pay for shares",
-            "actions": [
-              {
-                "kind": "move",
-                "which": {
-                  "kind": "query",
-                  "q": "",
-                  "tags": [
-                    "usd",
-                    "mm"
-                  ],
-                  "icons": [],
-                  "count": 1
-                },
-                "into": "target",
-                "leave": "nothing",
-                "trail": false
-              },
-              {
-                "kind": "send",
-                "from": {
-                  "kind": "target"
-                },
-                "message": "fund purchase"
-              }
-            ]
-          }
-        ],
         "id": "ln-mm-backed",
         "from": "el-mm",
-        "to": "el-backed"
+        "to": "el-backed",
+        "messages": []
       },
       {
         "label": "buys shares into",
@@ -556,33 +369,10 @@
         "dash": "solid",
         "elasticity": 0,
         "tags": [],
-        "messages": [
-          {
-            "id": "msg-buy-share",
-            "label": "buy share",
-            "actions": [
-              {
-                "kind": "add",
-                "label": "AAPL share",
-                "icon": "apple",
-                "tags": [
-                  "share"
-                ],
-                "hue": "amber"
-              },
-              {
-                "kind": "send",
-                "from": {
-                  "kind": "source"
-                },
-                "message": "mint"
-              }
-            ]
-          }
-        ],
         "id": "ln-backed-custody",
         "from": "el-backed",
-        "to": "el-custody-acct"
+        "to": "el-custody-acct",
+        "messages": []
       },
       {
         "label": "mints to",
@@ -590,55 +380,10 @@
         "dash": "solid",
         "elasticity": 0,
         "tags": [],
-        "messages": [
-          {
-            "id": "msg-mint",
-            "label": "mint",
-            "actions": [
-              {
-                "kind": "add",
-                "label": "AAPLx",
-                "icon": "chart",
-                "tags": [
-                  "xstock"
-                ],
-                "hue": "violet"
-              },
-              {
-                "kind": "connect",
-                "from": {
-                  "kind": "query",
-                  "q": "",
-                  "tags": [
-                    "share",
-                    "custody"
-                  ],
-                  "icons": [],
-                  "count": 1,
-                  "order": "newest"
-                },
-                "to": {
-                  "kind": "query",
-                  "q": "",
-                  "tags": [
-                    "xstock",
-                    "sol-mm"
-                  ],
-                  "icons": [],
-                  "count": 1,
-                  "order": "newest"
-                },
-                "label": "backs",
-                "head": "end",
-                "dash": "dashed",
-                "elasticity": 0
-              }
-            ]
-          }
-        ],
         "id": "ln-backed-mmaddr",
         "from": "el-backed",
-        "to": "el-sol-mm-addr"
+        "to": "el-sol-mm-addr",
+        "messages": []
       },
       {
         "label": "mints AAPLx on",
@@ -646,10 +391,10 @@
         "dash": "solid",
         "elasticity": 0,
         "tags": [],
-        "messages": [],
         "id": "ln-backed-solana",
         "from": "el-backed",
-        "to": "el-solana"
+        "to": "el-solana",
+        "messages": []
       },
       {
         "label": "acquiring (announced 12/2025)",
@@ -657,10 +402,10 @@
         "dash": "dashed",
         "elasticity": 0,
         "tags": [],
-        "messages": [],
         "id": "ln-kraken-backed",
         "from": "el-kraken",
-        "to": "el-backed"
+        "to": "el-backed",
+        "messages": []
       },
       {
         "label": "controls",
@@ -668,10 +413,10 @@
         "dash": "solid",
         "elasticity": 0,
         "tags": [],
-        "messages": [],
         "id": "ln-kraken-wallet",
         "from": "el-kraken",
-        "to": "el-sol-kraken-addr"
+        "to": "el-sol-kraken-addr",
+        "messages": []
       },
       {
         "label": "owns",
@@ -679,33 +424,10 @@
         "dash": "solid",
         "elasticity": 0,
         "tags": [],
-        "messages": [
-          {
-            "id": "msg-deposit-move",
-            "label": "deposit $100",
-            "actions": [
-              {
-                "kind": "move",
-                "which": {
-                  "kind": "query",
-                  "q": "",
-                  "tags": [
-                    "usd",
-                    "you"
-                  ],
-                  "icons": [],
-                  "count": 1
-                },
-                "into": "target",
-                "leave": "nothing",
-                "trail": false
-              }
-            ]
-          }
-        ],
         "id": "ln-you-acct",
         "from": "el-you",
-        "to": "el-kraken-you-acct"
+        "to": "el-kraken-you-acct",
+        "messages": []
       },
       {
         "label": "owns",
@@ -713,10 +435,10 @@
         "dash": "solid",
         "elasticity": 0,
         "tags": [],
-        "messages": [],
         "id": "ln-you-addr",
         "from": "el-you",
-        "to": "el-sol-you-addr"
+        "to": "el-sol-you-addr",
+        "messages": []
       },
       {
         "label": "owns",
@@ -724,10 +446,10 @@
         "dash": "solid",
         "elasticity": 0,
         "tags": [],
-        "messages": [],
         "id": "ln-mm-acct",
         "from": "el-mm",
-        "to": "el-kraken-mm-acct"
+        "to": "el-kraken-mm-acct",
+        "messages": []
       },
       {
         "label": "owns",
@@ -735,10 +457,10 @@
         "dash": "solid",
         "elasticity": 0,
         "tags": [],
-        "messages": [],
         "id": "ln-mm-addr",
         "from": "el-mm",
-        "to": "el-sol-mm-addr"
+        "to": "el-sol-mm-addr",
+        "messages": []
       },
       {
         "label": "pays",
@@ -746,40 +468,10 @@
         "dash": "solid",
         "elasticity": 0,
         "tags": [],
-        "messages": [
-          {
-            "id": "msg-pay",
-            "label": "pay",
-            "actions": [
-              {
-                "kind": "move",
-                "which": {
-                  "kind": "query",
-                  "q": "",
-                  "tags": [
-                    "usd",
-                    "kraken-you"
-                  ],
-                  "icons": [],
-                  "count": 1
-                },
-                "into": "target",
-                "leave": "nothing",
-                "trail": false
-              },
-              {
-                "kind": "send",
-                "from": {
-                  "kind": "target"
-                },
-                "message": "deliver"
-              }
-            ]
-          }
-        ],
         "id": "ln-acct-pay",
         "from": "el-kraken-you-acct",
-        "to": "el-kraken-mm-acct"
+        "to": "el-kraken-mm-acct",
+        "messages": []
       },
       {
         "label": "delivers",
@@ -787,33 +479,10 @@
         "dash": "solid",
         "elasticity": 0,
         "tags": [],
-        "messages": [
-          {
-            "id": "msg-deliver",
-            "label": "deliver",
-            "actions": [
-              {
-                "kind": "move",
-                "which": {
-                  "kind": "query",
-                  "q": "",
-                  "tags": [
-                    "xstock",
-                    "kraken-mm"
-                  ],
-                  "icons": [],
-                  "count": 1
-                },
-                "into": "target",
-                "leave": "nothing",
-                "trail": false
-              }
-            ]
-          }
-        ],
         "id": "ln-acct-deliver",
         "from": "el-kraken-mm-acct",
-        "to": "el-kraken-you-acct"
+        "to": "el-kraken-you-acct",
+        "messages": []
       }
     ]
   },
@@ -1000,39 +669,6 @@
             "hue": null,
             "description": "A retail investor. Your cash starts in your bank. <b>deposit</b> moves $100 into your Kraken account; <b>buy stock</b> buys one AAPLx there. (Amounts simplified: each $100 chip stands for one share's worth.)",
             "showDescription": true,
-            "messages": [
-              {
-                "id": "msg-deposit",
-                "label": "deposit",
-                "actions": [
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "deposit $100"
-                  }
-                ]
-              },
-              {
-                "id": "msg-buy-stock",
-                "label": "buy stock",
-                "actions": [
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "acct-you"
-                      ],
-                      "icons": []
-                    },
-                    "message": "pay"
-                  }
-                ]
-              }
-            ],
             "seq": 1
           },
           {
@@ -1059,21 +695,6 @@
             "hue": null,
             "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
             "showDescription": true,
-            "messages": [
-              {
-                "id": "msg-withdraw",
-                "label": "withdraw",
-                "actions": [
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "withdraw to wallet"
-                  }
-                ]
-              }
-            ],
             "seq": 3
           },
           {
@@ -1100,21 +721,6 @@
             "hue": null,
             "description": "A professional firm. Firms like this mint, and reportedly redeem, xStocks directly with the issuer (reportedly only vetted firms) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx. (Amounts simplified: each $100 chip stands for one share's worth.)",
             "showDescription": true,
-            "messages": [
-              {
-                "id": "msg-subscribe",
-                "label": "subscribe",
-                "actions": [
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "pay for shares"
-                  }
-                ]
-              }
-            ],
             "seq": 5
           },
           {
@@ -1225,40 +831,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-fund-purchase",
-                "label": "fund purchase",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "usd",
-                        "backed"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  },
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "buy share"
-                  }
-                ]
-              }
-            ],
             "id": "ln-backed-alpaca",
             "from": "el-backed",
-            "to": "el-alpaca"
+            "to": "el-alpaca",
+            "messages": []
           },
           {
             "label": "withdraw to",
@@ -1266,74 +842,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-withdraw-to-wallet",
-                "label": "withdraw to wallet",
-                "actions": [
-                  {
-                    "kind": "connect",
-                    "from": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "kraken-you"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "to": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "sol-kraken"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "label": "withdrawn as",
-                    "head": "end",
-                    "dash": "dashed",
-                    "elasticity": 0
-                  },
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "sol-kraken"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  },
-                  {
-                    "kind": "restyle",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "kraken-you"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "ghost": true
-                  }
-                ]
-              }
-            ],
             "id": "ln-acct-withdraw",
             "from": "el-kraken-you-acct",
-            "to": "el-sol-you-addr"
+            "to": "el-sol-you-addr",
+            "messages": []
           },
           {
             "label": "subscribes with",
@@ -1341,40 +853,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-pay-for-shares",
-                "label": "pay for shares",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "usd",
-                        "mm"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  },
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "target"
-                    },
-                    "message": "fund purchase"
-                  }
-                ]
-              }
-            ],
             "id": "ln-mm-backed",
             "from": "el-mm",
-            "to": "el-backed"
+            "to": "el-backed",
+            "messages": []
           },
           {
             "label": "buys shares into",
@@ -1382,33 +864,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-buy-share",
-                "label": "buy share",
-                "actions": [
-                  {
-                    "kind": "add",
-                    "label": "AAPL share",
-                    "icon": "apple",
-                    "tags": [
-                      "share"
-                    ],
-                    "hue": "amber"
-                  },
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "mint"
-                  }
-                ]
-              }
-            ],
             "id": "ln-backed-custody",
             "from": "el-backed",
-            "to": "el-custody-acct"
+            "to": "el-custody-acct",
+            "messages": []
           },
           {
             "label": "mints to",
@@ -1416,55 +875,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-mint",
-                "label": "mint",
-                "actions": [
-                  {
-                    "kind": "add",
-                    "label": "AAPLx",
-                    "icon": "chart",
-                    "tags": [
-                      "xstock"
-                    ],
-                    "hue": "violet"
-                  },
-                  {
-                    "kind": "connect",
-                    "from": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "share",
-                        "custody"
-                      ],
-                      "icons": [],
-                      "count": 1,
-                      "order": "newest"
-                    },
-                    "to": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "sol-mm"
-                      ],
-                      "icons": [],
-                      "count": 1,
-                      "order": "newest"
-                    },
-                    "label": "backs",
-                    "head": "end",
-                    "dash": "dashed",
-                    "elasticity": 0
-                  }
-                ]
-              }
-            ],
             "id": "ln-backed-mmaddr",
             "from": "el-backed",
-            "to": "el-sol-mm-addr"
+            "to": "el-sol-mm-addr",
+            "messages": []
           },
           {
             "label": "mints AAPLx on",
@@ -1472,10 +886,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-backed-solana",
             "from": "el-backed",
-            "to": "el-solana"
+            "to": "el-solana",
+            "messages": []
           },
           {
             "label": "acquiring (announced 12/2025)",
@@ -1483,10 +897,10 @@
             "dash": "dashed",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-kraken-backed",
             "from": "el-kraken",
-            "to": "el-backed"
+            "to": "el-backed",
+            "messages": []
           },
           {
             "label": "controls",
@@ -1494,10 +908,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-kraken-wallet",
             "from": "el-kraken",
-            "to": "el-sol-kraken-addr"
+            "to": "el-sol-kraken-addr",
+            "messages": []
           },
           {
             "label": "owns",
@@ -1505,33 +919,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-deposit-move",
-                "label": "deposit $100",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "usd",
-                        "you"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  }
-                ]
-              }
-            ],
             "id": "ln-you-acct",
             "from": "el-you",
-            "to": "el-kraken-you-acct"
+            "to": "el-kraken-you-acct",
+            "messages": []
           },
           {
             "label": "owns",
@@ -1539,10 +930,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-you-addr",
             "from": "el-you",
-            "to": "el-sol-you-addr"
+            "to": "el-sol-you-addr",
+            "messages": []
           },
           {
             "label": "owns",
@@ -1550,10 +941,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-mm-acct",
             "from": "el-mm",
-            "to": "el-kraken-mm-acct"
+            "to": "el-kraken-mm-acct",
+            "messages": []
           },
           {
             "label": "owns",
@@ -1561,10 +952,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-mm-addr",
             "from": "el-mm",
-            "to": "el-sol-mm-addr"
+            "to": "el-sol-mm-addr",
+            "messages": []
           },
           {
             "label": "pays",
@@ -1572,40 +963,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-pay",
-                "label": "pay",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "usd",
-                        "kraken-you"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  },
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "target"
-                    },
-                    "message": "deliver"
-                  }
-                ]
-              }
-            ],
             "id": "ln-acct-pay",
             "from": "el-kraken-you-acct",
-            "to": "el-kraken-mm-acct"
+            "to": "el-kraken-mm-acct",
+            "messages": []
           },
           {
             "label": "delivers",
@@ -1613,33 +974,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-deliver",
-                "label": "deliver",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "kraken-mm"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  }
-                ]
-              }
-            ],
             "id": "ln-acct-deliver",
             "from": "el-kraken-mm-acct",
-            "to": "el-kraken-you-acct"
+            "to": "el-kraken-you-acct",
+            "messages": []
           }
         ]
       },
@@ -1826,39 +1164,6 @@
             "hue": null,
             "description": "A retail investor. Your cash starts in your bank. <b>deposit</b> moves $100 into your Kraken account; <b>buy stock</b> buys one AAPLx there. (Amounts simplified: each $100 chip stands for one share's worth.)",
             "showDescription": true,
-            "messages": [
-              {
-                "id": "msg-deposit",
-                "label": "deposit",
-                "actions": [
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "deposit $100"
-                  }
-                ]
-              },
-              {
-                "id": "msg-buy-stock",
-                "label": "buy stock",
-                "actions": [
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "acct-you"
-                      ],
-                      "icons": []
-                    },
-                    "message": "pay"
-                  }
-                ]
-              }
-            ],
             "seq": 1
           },
           {
@@ -1885,21 +1190,6 @@
             "hue": null,
             "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
             "showDescription": true,
-            "messages": [
-              {
-                "id": "msg-withdraw",
-                "label": "withdraw",
-                "actions": [
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "withdraw to wallet"
-                  }
-                ]
-              }
-            ],
             "seq": 3
           },
           {
@@ -1926,21 +1216,6 @@
             "hue": null,
             "description": "A professional firm. Firms like this mint, and reportedly redeem, xStocks directly with the issuer (reportedly only vetted firms) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx. (Amounts simplified: each $100 chip stands for one share's worth.)",
             "showDescription": true,
-            "messages": [
-              {
-                "id": "msg-subscribe",
-                "label": "subscribe",
-                "actions": [
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "pay for shares"
-                  }
-                ]
-              }
-            ],
             "seq": 5
           },
           {
@@ -2051,40 +1326,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-fund-purchase",
-                "label": "fund purchase",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "usd",
-                        "backed"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  },
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "buy share"
-                  }
-                ]
-              }
-            ],
             "id": "ln-backed-alpaca",
             "from": "el-backed",
-            "to": "el-alpaca"
+            "to": "el-alpaca",
+            "messages": []
           },
           {
             "label": "withdraw to",
@@ -2092,74 +1337,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-withdraw-to-wallet",
-                "label": "withdraw to wallet",
-                "actions": [
-                  {
-                    "kind": "connect",
-                    "from": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "kraken-you"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "to": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "sol-kraken"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "label": "withdrawn as",
-                    "head": "end",
-                    "dash": "dashed",
-                    "elasticity": 0
-                  },
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "sol-kraken"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  },
-                  {
-                    "kind": "restyle",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "kraken-you"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "ghost": true
-                  }
-                ]
-              }
-            ],
             "id": "ln-acct-withdraw",
             "from": "el-kraken-you-acct",
-            "to": "el-sol-you-addr"
+            "to": "el-sol-you-addr",
+            "messages": []
           },
           {
             "label": "subscribes with",
@@ -2167,40 +1348,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-pay-for-shares",
-                "label": "pay for shares",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "usd",
-                        "mm"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  },
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "target"
-                    },
-                    "message": "fund purchase"
-                  }
-                ]
-              }
-            ],
             "id": "ln-mm-backed",
             "from": "el-mm",
-            "to": "el-backed"
+            "to": "el-backed",
+            "messages": []
           },
           {
             "label": "buys shares into",
@@ -2208,33 +1359,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-buy-share",
-                "label": "buy share",
-                "actions": [
-                  {
-                    "kind": "add",
-                    "label": "AAPL share",
-                    "icon": "apple",
-                    "tags": [
-                      "share"
-                    ],
-                    "hue": "amber"
-                  },
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "mint"
-                  }
-                ]
-              }
-            ],
             "id": "ln-backed-custody",
             "from": "el-backed",
-            "to": "el-custody-acct"
+            "to": "el-custody-acct",
+            "messages": []
           },
           {
             "label": "mints to",
@@ -2242,55 +1370,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-mint",
-                "label": "mint",
-                "actions": [
-                  {
-                    "kind": "add",
-                    "label": "AAPLx",
-                    "icon": "chart",
-                    "tags": [
-                      "xstock"
-                    ],
-                    "hue": "violet"
-                  },
-                  {
-                    "kind": "connect",
-                    "from": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "share",
-                        "custody"
-                      ],
-                      "icons": [],
-                      "count": 1,
-                      "order": "newest"
-                    },
-                    "to": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "sol-mm"
-                      ],
-                      "icons": [],
-                      "count": 1,
-                      "order": "newest"
-                    },
-                    "label": "backs",
-                    "head": "end",
-                    "dash": "dashed",
-                    "elasticity": 0
-                  }
-                ]
-              }
-            ],
             "id": "ln-backed-mmaddr",
             "from": "el-backed",
-            "to": "el-sol-mm-addr"
+            "to": "el-sol-mm-addr",
+            "messages": []
           },
           {
             "label": "mints AAPLx on",
@@ -2298,10 +1381,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-backed-solana",
             "from": "el-backed",
-            "to": "el-solana"
+            "to": "el-solana",
+            "messages": []
           },
           {
             "label": "acquiring (announced 12/2025)",
@@ -2309,10 +1392,10 @@
             "dash": "dashed",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-kraken-backed",
             "from": "el-kraken",
-            "to": "el-backed"
+            "to": "el-backed",
+            "messages": []
           },
           {
             "label": "controls",
@@ -2320,10 +1403,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-kraken-wallet",
             "from": "el-kraken",
-            "to": "el-sol-kraken-addr"
+            "to": "el-sol-kraken-addr",
+            "messages": []
           },
           {
             "label": "owns",
@@ -2331,33 +1414,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-deposit-move",
-                "label": "deposit $100",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "usd",
-                        "you"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  }
-                ]
-              }
-            ],
             "id": "ln-you-acct",
             "from": "el-you",
-            "to": "el-kraken-you-acct"
+            "to": "el-kraken-you-acct",
+            "messages": []
           },
           {
             "label": "owns",
@@ -2365,10 +1425,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-you-addr",
             "from": "el-you",
-            "to": "el-sol-you-addr"
+            "to": "el-sol-you-addr",
+            "messages": []
           },
           {
             "label": "owns",
@@ -2376,10 +1436,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-mm-acct",
             "from": "el-mm",
-            "to": "el-kraken-mm-acct"
+            "to": "el-kraken-mm-acct",
+            "messages": []
           },
           {
             "label": "owns",
@@ -2387,10 +1447,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-mm-addr",
             "from": "el-mm",
-            "to": "el-sol-mm-addr"
+            "to": "el-sol-mm-addr",
+            "messages": []
           },
           {
             "label": "pays",
@@ -2398,40 +1458,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-pay",
-                "label": "pay",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "usd",
-                        "kraken-you"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  },
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "target"
-                    },
-                    "message": "deliver"
-                  }
-                ]
-              }
-            ],
             "id": "ln-acct-pay",
             "from": "el-kraken-you-acct",
-            "to": "el-kraken-mm-acct"
+            "to": "el-kraken-mm-acct",
+            "messages": []
           },
           {
             "label": "delivers",
@@ -2439,33 +1469,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-deliver",
-                "label": "deliver",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "kraken-mm"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  }
-                ]
-              }
-            ],
             "id": "ln-acct-deliver",
             "from": "el-kraken-mm-acct",
-            "to": "el-kraken-you-acct"
+            "to": "el-kraken-you-acct",
+            "messages": []
           }
         ]
       },
@@ -2652,39 +1659,6 @@
             "hue": null,
             "description": "A retail investor. Your cash starts in your bank. <b>deposit</b> moves $100 into your Kraken account; <b>buy stock</b> buys one AAPLx there. (Amounts simplified: each $100 chip stands for one share's worth.)",
             "showDescription": true,
-            "messages": [
-              {
-                "id": "msg-deposit",
-                "label": "deposit",
-                "actions": [
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "deposit $100"
-                  }
-                ]
-              },
-              {
-                "id": "msg-buy-stock",
-                "label": "buy stock",
-                "actions": [
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "acct-you"
-                      ],
-                      "icons": []
-                    },
-                    "message": "pay"
-                  }
-                ]
-              }
-            ],
             "seq": 1
           },
           {
@@ -2711,21 +1685,6 @@
             "hue": null,
             "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
             "showDescription": true,
-            "messages": [
-              {
-                "id": "msg-withdraw",
-                "label": "withdraw",
-                "actions": [
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "withdraw to wallet"
-                  }
-                ]
-              }
-            ],
             "seq": 3
           },
           {
@@ -2752,21 +1711,6 @@
             "hue": null,
             "description": "A professional firm. Firms like this mint, and reportedly redeem, xStocks directly with the issuer (reportedly only vetted firms) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx. (Amounts simplified: each $100 chip stands for one share's worth.)",
             "showDescription": true,
-            "messages": [
-              {
-                "id": "msg-subscribe",
-                "label": "subscribe",
-                "actions": [
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "pay for shares"
-                  }
-                ]
-              }
-            ],
             "seq": 5
           },
           {
@@ -2877,40 +1821,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-fund-purchase",
-                "label": "fund purchase",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "usd",
-                        "backed"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  },
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "buy share"
-                  }
-                ]
-              }
-            ],
             "id": "ln-backed-alpaca",
             "from": "el-backed",
-            "to": "el-alpaca"
+            "to": "el-alpaca",
+            "messages": []
           },
           {
             "label": "withdraw to",
@@ -2918,74 +1832,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-withdraw-to-wallet",
-                "label": "withdraw to wallet",
-                "actions": [
-                  {
-                    "kind": "connect",
-                    "from": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "kraken-you"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "to": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "sol-kraken"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "label": "withdrawn as",
-                    "head": "end",
-                    "dash": "dashed",
-                    "elasticity": 0
-                  },
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "sol-kraken"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  },
-                  {
-                    "kind": "restyle",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "kraken-you"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "ghost": true
-                  }
-                ]
-              }
-            ],
             "id": "ln-acct-withdraw",
             "from": "el-kraken-you-acct",
-            "to": "el-sol-you-addr"
+            "to": "el-sol-you-addr",
+            "messages": []
           },
           {
             "label": "subscribes with",
@@ -2993,40 +1843,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-pay-for-shares",
-                "label": "pay for shares",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "usd",
-                        "mm"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  },
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "target"
-                    },
-                    "message": "fund purchase"
-                  }
-                ]
-              }
-            ],
             "id": "ln-mm-backed",
             "from": "el-mm",
-            "to": "el-backed"
+            "to": "el-backed",
+            "messages": []
           },
           {
             "label": "buys shares into",
@@ -3034,33 +1854,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-buy-share",
-                "label": "buy share",
-                "actions": [
-                  {
-                    "kind": "add",
-                    "label": "AAPL share",
-                    "icon": "apple",
-                    "tags": [
-                      "share"
-                    ],
-                    "hue": "amber"
-                  },
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "mint"
-                  }
-                ]
-              }
-            ],
             "id": "ln-backed-custody",
             "from": "el-backed",
-            "to": "el-custody-acct"
+            "to": "el-custody-acct",
+            "messages": []
           },
           {
             "label": "mints to",
@@ -3068,55 +1865,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-mint",
-                "label": "mint",
-                "actions": [
-                  {
-                    "kind": "add",
-                    "label": "AAPLx",
-                    "icon": "chart",
-                    "tags": [
-                      "xstock"
-                    ],
-                    "hue": "violet"
-                  },
-                  {
-                    "kind": "connect",
-                    "from": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "share",
-                        "custody"
-                      ],
-                      "icons": [],
-                      "count": 1,
-                      "order": "newest"
-                    },
-                    "to": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "sol-mm"
-                      ],
-                      "icons": [],
-                      "count": 1,
-                      "order": "newest"
-                    },
-                    "label": "backs",
-                    "head": "end",
-                    "dash": "dashed",
-                    "elasticity": 0
-                  }
-                ]
-              }
-            ],
             "id": "ln-backed-mmaddr",
             "from": "el-backed",
-            "to": "el-sol-mm-addr"
+            "to": "el-sol-mm-addr",
+            "messages": []
           },
           {
             "label": "mints AAPLx on",
@@ -3124,10 +1876,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-backed-solana",
             "from": "el-backed",
-            "to": "el-solana"
+            "to": "el-solana",
+            "messages": []
           },
           {
             "label": "acquiring (announced 12/2025)",
@@ -3135,10 +1887,10 @@
             "dash": "dashed",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-kraken-backed",
             "from": "el-kraken",
-            "to": "el-backed"
+            "to": "el-backed",
+            "messages": []
           },
           {
             "label": "controls",
@@ -3146,10 +1898,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-kraken-wallet",
             "from": "el-kraken",
-            "to": "el-sol-kraken-addr"
+            "to": "el-sol-kraken-addr",
+            "messages": []
           },
           {
             "label": "owns",
@@ -3157,33 +1909,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-deposit-move",
-                "label": "deposit $100",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "usd",
-                        "you"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  }
-                ]
-              }
-            ],
             "id": "ln-you-acct",
             "from": "el-you",
-            "to": "el-kraken-you-acct"
+            "to": "el-kraken-you-acct",
+            "messages": []
           },
           {
             "label": "owns",
@@ -3191,10 +1920,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-you-addr",
             "from": "el-you",
-            "to": "el-sol-you-addr"
+            "to": "el-sol-you-addr",
+            "messages": []
           },
           {
             "label": "owns",
@@ -3202,10 +1931,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-mm-acct",
             "from": "el-mm",
-            "to": "el-kraken-mm-acct"
+            "to": "el-kraken-mm-acct",
+            "messages": []
           },
           {
             "label": "owns",
@@ -3213,10 +1942,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-mm-addr",
             "from": "el-mm",
-            "to": "el-sol-mm-addr"
+            "to": "el-sol-mm-addr",
+            "messages": []
           },
           {
             "label": "pays",
@@ -3224,40 +1953,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-pay",
-                "label": "pay",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "usd",
-                        "kraken-you"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  },
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "target"
-                    },
-                    "message": "deliver"
-                  }
-                ]
-              }
-            ],
             "id": "ln-acct-pay",
             "from": "el-kraken-you-acct",
-            "to": "el-kraken-mm-acct"
+            "to": "el-kraken-mm-acct",
+            "messages": []
           },
           {
             "label": "delivers",
@@ -3265,33 +1964,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-deliver",
-                "label": "deliver",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "kraken-mm"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  }
-                ]
-              }
-            ],
             "id": "ln-acct-deliver",
             "from": "el-kraken-mm-acct",
-            "to": "el-kraken-you-acct"
+            "to": "el-kraken-you-acct",
+            "messages": []
           }
         ]
       },
@@ -3478,39 +2154,6 @@
             "hue": null,
             "description": "A retail investor. Your cash starts in your bank. <b>deposit</b> moves $100 into your Kraken account; <b>buy stock</b> buys one AAPLx there. (Amounts simplified: each $100 chip stands for one share's worth.)",
             "showDescription": true,
-            "messages": [
-              {
-                "id": "msg-deposit",
-                "label": "deposit",
-                "actions": [
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "deposit $100"
-                  }
-                ]
-              },
-              {
-                "id": "msg-buy-stock",
-                "label": "buy stock",
-                "actions": [
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "acct-you"
-                      ],
-                      "icons": []
-                    },
-                    "message": "pay"
-                  }
-                ]
-              }
-            ],
             "seq": 1
           },
           {
@@ -3537,21 +2180,6 @@
             "hue": null,
             "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
             "showDescription": true,
-            "messages": [
-              {
-                "id": "msg-withdraw",
-                "label": "withdraw",
-                "actions": [
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "withdraw to wallet"
-                  }
-                ]
-              }
-            ],
             "seq": 3
           },
           {
@@ -3578,21 +2206,6 @@
             "hue": null,
             "description": "A professional firm. Firms like this mint, and reportedly redeem, xStocks directly with the issuer (reportedly only vetted firms) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx. (Amounts simplified: each $100 chip stands for one share's worth.)",
             "showDescription": true,
-            "messages": [
-              {
-                "id": "msg-subscribe",
-                "label": "subscribe",
-                "actions": [
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "pay for shares"
-                  }
-                ]
-              }
-            ],
             "seq": 5
           },
           {
@@ -3703,40 +2316,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-fund-purchase",
-                "label": "fund purchase",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "usd",
-                        "backed"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  },
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "buy share"
-                  }
-                ]
-              }
-            ],
             "id": "ln-backed-alpaca",
             "from": "el-backed",
-            "to": "el-alpaca"
+            "to": "el-alpaca",
+            "messages": []
           },
           {
             "label": "withdraw to",
@@ -3744,74 +2327,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-withdraw-to-wallet",
-                "label": "withdraw to wallet",
-                "actions": [
-                  {
-                    "kind": "connect",
-                    "from": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "kraken-you"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "to": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "sol-kraken"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "label": "withdrawn as",
-                    "head": "end",
-                    "dash": "dashed",
-                    "elasticity": 0
-                  },
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "sol-kraken"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  },
-                  {
-                    "kind": "restyle",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "kraken-you"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "ghost": true
-                  }
-                ]
-              }
-            ],
             "id": "ln-acct-withdraw",
             "from": "el-kraken-you-acct",
-            "to": "el-sol-you-addr"
+            "to": "el-sol-you-addr",
+            "messages": []
           },
           {
             "label": "subscribes with",
@@ -3819,40 +2338,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-pay-for-shares",
-                "label": "pay for shares",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "usd",
-                        "mm"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  },
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "target"
-                    },
-                    "message": "fund purchase"
-                  }
-                ]
-              }
-            ],
             "id": "ln-mm-backed",
             "from": "el-mm",
-            "to": "el-backed"
+            "to": "el-backed",
+            "messages": []
           },
           {
             "label": "buys shares into",
@@ -3860,33 +2349,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-buy-share",
-                "label": "buy share",
-                "actions": [
-                  {
-                    "kind": "add",
-                    "label": "AAPL share",
-                    "icon": "apple",
-                    "tags": [
-                      "share"
-                    ],
-                    "hue": "amber"
-                  },
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "mint"
-                  }
-                ]
-              }
-            ],
             "id": "ln-backed-custody",
             "from": "el-backed",
-            "to": "el-custody-acct"
+            "to": "el-custody-acct",
+            "messages": []
           },
           {
             "label": "mints to",
@@ -3894,55 +2360,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-mint",
-                "label": "mint",
-                "actions": [
-                  {
-                    "kind": "add",
-                    "label": "AAPLx",
-                    "icon": "chart",
-                    "tags": [
-                      "xstock"
-                    ],
-                    "hue": "violet"
-                  },
-                  {
-                    "kind": "connect",
-                    "from": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "share",
-                        "custody"
-                      ],
-                      "icons": [],
-                      "count": 1,
-                      "order": "newest"
-                    },
-                    "to": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "sol-mm"
-                      ],
-                      "icons": [],
-                      "count": 1,
-                      "order": "newest"
-                    },
-                    "label": "backs",
-                    "head": "end",
-                    "dash": "dashed",
-                    "elasticity": 0
-                  }
-                ]
-              }
-            ],
             "id": "ln-backed-mmaddr",
             "from": "el-backed",
-            "to": "el-sol-mm-addr"
+            "to": "el-sol-mm-addr",
+            "messages": []
           },
           {
             "label": "mints AAPLx on",
@@ -3950,10 +2371,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-backed-solana",
             "from": "el-backed",
-            "to": "el-solana"
+            "to": "el-solana",
+            "messages": []
           },
           {
             "label": "acquiring (announced 12/2025)",
@@ -3961,10 +2382,10 @@
             "dash": "dashed",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-kraken-backed",
             "from": "el-kraken",
-            "to": "el-backed"
+            "to": "el-backed",
+            "messages": []
           },
           {
             "label": "controls",
@@ -3972,10 +2393,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-kraken-wallet",
             "from": "el-kraken",
-            "to": "el-sol-kraken-addr"
+            "to": "el-sol-kraken-addr",
+            "messages": []
           },
           {
             "label": "owns",
@@ -3983,33 +2404,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-deposit-move",
-                "label": "deposit $100",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "usd",
-                        "you"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  }
-                ]
-              }
-            ],
             "id": "ln-you-acct",
             "from": "el-you",
-            "to": "el-kraken-you-acct"
+            "to": "el-kraken-you-acct",
+            "messages": []
           },
           {
             "label": "owns",
@@ -4017,10 +2415,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-you-addr",
             "from": "el-you",
-            "to": "el-sol-you-addr"
+            "to": "el-sol-you-addr",
+            "messages": []
           },
           {
             "label": "owns",
@@ -4028,10 +2426,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-mm-acct",
             "from": "el-mm",
-            "to": "el-kraken-mm-acct"
+            "to": "el-kraken-mm-acct",
+            "messages": []
           },
           {
             "label": "owns",
@@ -4039,10 +2437,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-mm-addr",
             "from": "el-mm",
-            "to": "el-sol-mm-addr"
+            "to": "el-sol-mm-addr",
+            "messages": []
           },
           {
             "label": "pays",
@@ -4050,40 +2448,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-pay",
-                "label": "pay",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "usd",
-                        "kraken-you"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  },
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "target"
-                    },
-                    "message": "deliver"
-                  }
-                ]
-              }
-            ],
             "id": "ln-acct-pay",
             "from": "el-kraken-you-acct",
-            "to": "el-kraken-mm-acct"
+            "to": "el-kraken-mm-acct",
+            "messages": []
           },
           {
             "label": "delivers",
@@ -4091,33 +2459,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-deliver",
-                "label": "deliver",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "kraken-mm"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  }
-                ]
-              }
-            ],
             "id": "ln-acct-deliver",
             "from": "el-kraken-mm-acct",
-            "to": "el-kraken-you-acct"
+            "to": "el-kraken-you-acct",
+            "messages": []
           }
         ]
       },
@@ -4304,39 +2649,6 @@
             "hue": null,
             "description": "A retail investor. Your cash starts in your bank. <b>deposit</b> moves $100 into your Kraken account; <b>buy stock</b> buys one AAPLx there. (Amounts simplified: each $100 chip stands for one share's worth.)",
             "showDescription": true,
-            "messages": [
-              {
-                "id": "msg-deposit",
-                "label": "deposit",
-                "actions": [
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "deposit $100"
-                  }
-                ]
-              },
-              {
-                "id": "msg-buy-stock",
-                "label": "buy stock",
-                "actions": [
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "acct-you"
-                      ],
-                      "icons": []
-                    },
-                    "message": "pay"
-                  }
-                ]
-              }
-            ],
             "seq": 1
           },
           {
@@ -4363,21 +2675,6 @@
             "hue": null,
             "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
             "showDescription": true,
-            "messages": [
-              {
-                "id": "msg-withdraw",
-                "label": "withdraw",
-                "actions": [
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "withdraw to wallet"
-                  }
-                ]
-              }
-            ],
             "seq": 3
           },
           {
@@ -4404,21 +2701,6 @@
             "hue": null,
             "description": "A professional firm. Firms like this mint, and reportedly redeem, xStocks directly with the issuer (reportedly only vetted firms) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx. (Amounts simplified: each $100 chip stands for one share's worth.)",
             "showDescription": true,
-            "messages": [
-              {
-                "id": "msg-subscribe",
-                "label": "subscribe",
-                "actions": [
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "pay for shares"
-                  }
-                ]
-              }
-            ],
             "seq": 5
           },
           {
@@ -4529,40 +2811,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-fund-purchase",
-                "label": "fund purchase",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "usd",
-                        "backed"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  },
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "buy share"
-                  }
-                ]
-              }
-            ],
             "id": "ln-backed-alpaca",
             "from": "el-backed",
-            "to": "el-alpaca"
+            "to": "el-alpaca",
+            "messages": []
           },
           {
             "label": "withdraw to",
@@ -4570,74 +2822,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-withdraw-to-wallet",
-                "label": "withdraw to wallet",
-                "actions": [
-                  {
-                    "kind": "connect",
-                    "from": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "kraken-you"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "to": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "sol-kraken"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "label": "withdrawn as",
-                    "head": "end",
-                    "dash": "dashed",
-                    "elasticity": 0
-                  },
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "sol-kraken"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  },
-                  {
-                    "kind": "restyle",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "kraken-you"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "ghost": true
-                  }
-                ]
-              }
-            ],
             "id": "ln-acct-withdraw",
             "from": "el-kraken-you-acct",
-            "to": "el-sol-you-addr"
+            "to": "el-sol-you-addr",
+            "messages": []
           },
           {
             "label": "subscribes with",
@@ -4645,40 +2833,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-pay-for-shares",
-                "label": "pay for shares",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "usd",
-                        "mm"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  },
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "target"
-                    },
-                    "message": "fund purchase"
-                  }
-                ]
-              }
-            ],
             "id": "ln-mm-backed",
             "from": "el-mm",
-            "to": "el-backed"
+            "to": "el-backed",
+            "messages": []
           },
           {
             "label": "buys shares into",
@@ -4686,33 +2844,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-buy-share",
-                "label": "buy share",
-                "actions": [
-                  {
-                    "kind": "add",
-                    "label": "AAPL share",
-                    "icon": "apple",
-                    "tags": [
-                      "share"
-                    ],
-                    "hue": "amber"
-                  },
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "mint"
-                  }
-                ]
-              }
-            ],
             "id": "ln-backed-custody",
             "from": "el-backed",
-            "to": "el-custody-acct"
+            "to": "el-custody-acct",
+            "messages": []
           },
           {
             "label": "mints to",
@@ -4720,55 +2855,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-mint",
-                "label": "mint",
-                "actions": [
-                  {
-                    "kind": "add",
-                    "label": "AAPLx",
-                    "icon": "chart",
-                    "tags": [
-                      "xstock"
-                    ],
-                    "hue": "violet"
-                  },
-                  {
-                    "kind": "connect",
-                    "from": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "share",
-                        "custody"
-                      ],
-                      "icons": [],
-                      "count": 1,
-                      "order": "newest"
-                    },
-                    "to": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "sol-mm"
-                      ],
-                      "icons": [],
-                      "count": 1,
-                      "order": "newest"
-                    },
-                    "label": "backs",
-                    "head": "end",
-                    "dash": "dashed",
-                    "elasticity": 0
-                  }
-                ]
-              }
-            ],
             "id": "ln-backed-mmaddr",
             "from": "el-backed",
-            "to": "el-sol-mm-addr"
+            "to": "el-sol-mm-addr",
+            "messages": []
           },
           {
             "label": "mints AAPLx on",
@@ -4776,10 +2866,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-backed-solana",
             "from": "el-backed",
-            "to": "el-solana"
+            "to": "el-solana",
+            "messages": []
           },
           {
             "label": "acquiring (announced 12/2025)",
@@ -4787,10 +2877,10 @@
             "dash": "dashed",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-kraken-backed",
             "from": "el-kraken",
-            "to": "el-backed"
+            "to": "el-backed",
+            "messages": []
           },
           {
             "label": "controls",
@@ -4798,10 +2888,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-kraken-wallet",
             "from": "el-kraken",
-            "to": "el-sol-kraken-addr"
+            "to": "el-sol-kraken-addr",
+            "messages": []
           },
           {
             "label": "owns",
@@ -4809,33 +2899,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-deposit-move",
-                "label": "deposit $100",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "usd",
-                        "you"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  }
-                ]
-              }
-            ],
             "id": "ln-you-acct",
             "from": "el-you",
-            "to": "el-kraken-you-acct"
+            "to": "el-kraken-you-acct",
+            "messages": []
           },
           {
             "label": "owns",
@@ -4843,10 +2910,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-you-addr",
             "from": "el-you",
-            "to": "el-sol-you-addr"
+            "to": "el-sol-you-addr",
+            "messages": []
           },
           {
             "label": "owns",
@@ -4854,10 +2921,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-mm-acct",
             "from": "el-mm",
-            "to": "el-kraken-mm-acct"
+            "to": "el-kraken-mm-acct",
+            "messages": []
           },
           {
             "label": "owns",
@@ -4865,10 +2932,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-mm-addr",
             "from": "el-mm",
-            "to": "el-sol-mm-addr"
+            "to": "el-sol-mm-addr",
+            "messages": []
           },
           {
             "label": "pays",
@@ -4876,40 +2943,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-pay",
-                "label": "pay",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "usd",
-                        "kraken-you"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  },
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "target"
-                    },
-                    "message": "deliver"
-                  }
-                ]
-              }
-            ],
             "id": "ln-acct-pay",
             "from": "el-kraken-you-acct",
-            "to": "el-kraken-mm-acct"
+            "to": "el-kraken-mm-acct",
+            "messages": []
           },
           {
             "label": "delivers",
@@ -4917,33 +2954,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-deliver",
-                "label": "deliver",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "kraken-mm"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  }
-                ]
-              }
-            ],
             "id": "ln-acct-deliver",
             "from": "el-kraken-mm-acct",
-            "to": "el-kraken-you-acct"
+            "to": "el-kraken-you-acct",
+            "messages": []
           }
         ]
       },
@@ -5130,39 +3144,6 @@
             "hue": null,
             "description": "A retail investor. Your cash starts in your bank. <b>deposit</b> moves $100 into your Kraken account; <b>buy stock</b> buys one AAPLx there. (Amounts simplified: each $100 chip stands for one share's worth.)",
             "showDescription": true,
-            "messages": [
-              {
-                "id": "msg-deposit",
-                "label": "deposit",
-                "actions": [
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "deposit $100"
-                  }
-                ]
-              },
-              {
-                "id": "msg-buy-stock",
-                "label": "buy stock",
-                "actions": [
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "acct-you"
-                      ],
-                      "icons": []
-                    },
-                    "message": "pay"
-                  }
-                ]
-              }
-            ],
             "seq": 1
           },
           {
@@ -5189,21 +3170,6 @@
             "hue": null,
             "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
             "showDescription": true,
-            "messages": [
-              {
-                "id": "msg-withdraw",
-                "label": "withdraw",
-                "actions": [
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "withdraw to wallet"
-                  }
-                ]
-              }
-            ],
             "seq": 3
           },
           {
@@ -5230,21 +3196,6 @@
             "hue": null,
             "description": "A professional firm. Firms like this mint, and reportedly redeem, xStocks directly with the issuer (reportedly only vetted firms) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx. (Amounts simplified: each $100 chip stands for one share's worth.)",
             "showDescription": true,
-            "messages": [
-              {
-                "id": "msg-subscribe",
-                "label": "subscribe",
-                "actions": [
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "pay for shares"
-                  }
-                ]
-              }
-            ],
             "seq": 5
           },
           {
@@ -5355,40 +3306,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-fund-purchase",
-                "label": "fund purchase",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "usd",
-                        "backed"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  },
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "buy share"
-                  }
-                ]
-              }
-            ],
             "id": "ln-backed-alpaca",
             "from": "el-backed",
-            "to": "el-alpaca"
+            "to": "el-alpaca",
+            "messages": []
           },
           {
             "label": "withdraw to",
@@ -5396,74 +3317,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-withdraw-to-wallet",
-                "label": "withdraw to wallet",
-                "actions": [
-                  {
-                    "kind": "connect",
-                    "from": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "kraken-you"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "to": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "sol-kraken"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "label": "withdrawn as",
-                    "head": "end",
-                    "dash": "dashed",
-                    "elasticity": 0
-                  },
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "sol-kraken"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  },
-                  {
-                    "kind": "restyle",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "kraken-you"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "ghost": true
-                  }
-                ]
-              }
-            ],
             "id": "ln-acct-withdraw",
             "from": "el-kraken-you-acct",
-            "to": "el-sol-you-addr"
+            "to": "el-sol-you-addr",
+            "messages": []
           },
           {
             "label": "subscribes with",
@@ -5471,40 +3328,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-pay-for-shares",
-                "label": "pay for shares",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "usd",
-                        "mm"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  },
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "target"
-                    },
-                    "message": "fund purchase"
-                  }
-                ]
-              }
-            ],
             "id": "ln-mm-backed",
             "from": "el-mm",
-            "to": "el-backed"
+            "to": "el-backed",
+            "messages": []
           },
           {
             "label": "buys shares into",
@@ -5512,33 +3339,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-buy-share",
-                "label": "buy share",
-                "actions": [
-                  {
-                    "kind": "add",
-                    "label": "AAPL share",
-                    "icon": "apple",
-                    "tags": [
-                      "share"
-                    ],
-                    "hue": "amber"
-                  },
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "mint"
-                  }
-                ]
-              }
-            ],
             "id": "ln-backed-custody",
             "from": "el-backed",
-            "to": "el-custody-acct"
+            "to": "el-custody-acct",
+            "messages": []
           },
           {
             "label": "mints to",
@@ -5546,55 +3350,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-mint",
-                "label": "mint",
-                "actions": [
-                  {
-                    "kind": "add",
-                    "label": "AAPLx",
-                    "icon": "chart",
-                    "tags": [
-                      "xstock"
-                    ],
-                    "hue": "violet"
-                  },
-                  {
-                    "kind": "connect",
-                    "from": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "share",
-                        "custody"
-                      ],
-                      "icons": [],
-                      "count": 1,
-                      "order": "newest"
-                    },
-                    "to": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "sol-mm"
-                      ],
-                      "icons": [],
-                      "count": 1,
-                      "order": "newest"
-                    },
-                    "label": "backs",
-                    "head": "end",
-                    "dash": "dashed",
-                    "elasticity": 0
-                  }
-                ]
-              }
-            ],
             "id": "ln-backed-mmaddr",
             "from": "el-backed",
-            "to": "el-sol-mm-addr"
+            "to": "el-sol-mm-addr",
+            "messages": []
           },
           {
             "label": "mints AAPLx on",
@@ -5602,10 +3361,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-backed-solana",
             "from": "el-backed",
-            "to": "el-solana"
+            "to": "el-solana",
+            "messages": []
           },
           {
             "label": "acquiring (announced 12/2025)",
@@ -5613,10 +3372,10 @@
             "dash": "dashed",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-kraken-backed",
             "from": "el-kraken",
-            "to": "el-backed"
+            "to": "el-backed",
+            "messages": []
           },
           {
             "label": "controls",
@@ -5624,10 +3383,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-kraken-wallet",
             "from": "el-kraken",
-            "to": "el-sol-kraken-addr"
+            "to": "el-sol-kraken-addr",
+            "messages": []
           },
           {
             "label": "owns",
@@ -5635,33 +3394,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-deposit-move",
-                "label": "deposit $100",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "usd",
-                        "you"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  }
-                ]
-              }
-            ],
             "id": "ln-you-acct",
             "from": "el-you",
-            "to": "el-kraken-you-acct"
+            "to": "el-kraken-you-acct",
+            "messages": []
           },
           {
             "label": "owns",
@@ -5669,10 +3405,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-you-addr",
             "from": "el-you",
-            "to": "el-sol-you-addr"
+            "to": "el-sol-you-addr",
+            "messages": []
           },
           {
             "label": "owns",
@@ -5680,10 +3416,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-mm-acct",
             "from": "el-mm",
-            "to": "el-kraken-mm-acct"
+            "to": "el-kraken-mm-acct",
+            "messages": []
           },
           {
             "label": "owns",
@@ -5691,10 +3427,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-mm-addr",
             "from": "el-mm",
-            "to": "el-sol-mm-addr"
+            "to": "el-sol-mm-addr",
+            "messages": []
           },
           {
             "label": "pays",
@@ -5702,40 +3438,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-pay",
-                "label": "pay",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "usd",
-                        "kraken-you"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  },
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "target"
-                    },
-                    "message": "deliver"
-                  }
-                ]
-              }
-            ],
             "id": "ln-acct-pay",
             "from": "el-kraken-you-acct",
-            "to": "el-kraken-mm-acct"
+            "to": "el-kraken-mm-acct",
+            "messages": []
           },
           {
             "label": "delivers",
@@ -5743,33 +3449,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-deliver",
-                "label": "deliver",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "kraken-mm"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  }
-                ]
-              }
-            ],
             "id": "ln-acct-deliver",
             "from": "el-kraken-mm-acct",
-            "to": "el-kraken-you-acct"
+            "to": "el-kraken-you-acct",
+            "messages": []
           }
         ]
       },
@@ -5956,39 +3639,6 @@
             "hue": null,
             "description": "A retail investor. Your cash starts in your bank. <b>deposit</b> moves $100 into your Kraken account; <b>buy stock</b> buys one AAPLx there. (Amounts simplified: each $100 chip stands for one share's worth.)",
             "showDescription": true,
-            "messages": [
-              {
-                "id": "msg-deposit",
-                "label": "deposit",
-                "actions": [
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "deposit $100"
-                  }
-                ]
-              },
-              {
-                "id": "msg-buy-stock",
-                "label": "buy stock",
-                "actions": [
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "acct-you"
-                      ],
-                      "icons": []
-                    },
-                    "message": "pay"
-                  }
-                ]
-              }
-            ],
             "seq": 1
           },
           {
@@ -6015,21 +3665,6 @@
             "hue": null,
             "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
             "showDescription": true,
-            "messages": [
-              {
-                "id": "msg-withdraw",
-                "label": "withdraw",
-                "actions": [
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "withdraw to wallet"
-                  }
-                ]
-              }
-            ],
             "seq": 3
           },
           {
@@ -6056,21 +3691,6 @@
             "hue": null,
             "description": "A professional firm. Firms like this mint, and reportedly redeem, xStocks directly with the issuer (reportedly only vetted firms) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx. (Amounts simplified: each $100 chip stands for one share's worth.)",
             "showDescription": true,
-            "messages": [
-              {
-                "id": "msg-subscribe",
-                "label": "subscribe",
-                "actions": [
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "pay for shares"
-                  }
-                ]
-              }
-            ],
             "seq": 5
           },
           {
@@ -6181,40 +3801,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-fund-purchase",
-                "label": "fund purchase",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "usd",
-                        "backed"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  },
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "buy share"
-                  }
-                ]
-              }
-            ],
             "id": "ln-backed-alpaca",
             "from": "el-backed",
-            "to": "el-alpaca"
+            "to": "el-alpaca",
+            "messages": []
           },
           {
             "label": "withdraw to",
@@ -6222,74 +3812,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-withdraw-to-wallet",
-                "label": "withdraw to wallet",
-                "actions": [
-                  {
-                    "kind": "connect",
-                    "from": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "kraken-you"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "to": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "sol-kraken"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "label": "withdrawn as",
-                    "head": "end",
-                    "dash": "dashed",
-                    "elasticity": 0
-                  },
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "sol-kraken"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  },
-                  {
-                    "kind": "restyle",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "kraken-you"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "ghost": true
-                  }
-                ]
-              }
-            ],
             "id": "ln-acct-withdraw",
             "from": "el-kraken-you-acct",
-            "to": "el-sol-you-addr"
+            "to": "el-sol-you-addr",
+            "messages": []
           },
           {
             "label": "subscribes with",
@@ -6297,40 +3823,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-pay-for-shares",
-                "label": "pay for shares",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "usd",
-                        "mm"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  },
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "target"
-                    },
-                    "message": "fund purchase"
-                  }
-                ]
-              }
-            ],
             "id": "ln-mm-backed",
             "from": "el-mm",
-            "to": "el-backed"
+            "to": "el-backed",
+            "messages": []
           },
           {
             "label": "buys shares into",
@@ -6338,33 +3834,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-buy-share",
-                "label": "buy share",
-                "actions": [
-                  {
-                    "kind": "add",
-                    "label": "AAPL share",
-                    "icon": "apple",
-                    "tags": [
-                      "share"
-                    ],
-                    "hue": "amber"
-                  },
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "mint"
-                  }
-                ]
-              }
-            ],
             "id": "ln-backed-custody",
             "from": "el-backed",
-            "to": "el-custody-acct"
+            "to": "el-custody-acct",
+            "messages": []
           },
           {
             "label": "mints to",
@@ -6372,55 +3845,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-mint",
-                "label": "mint",
-                "actions": [
-                  {
-                    "kind": "add",
-                    "label": "AAPLx",
-                    "icon": "chart",
-                    "tags": [
-                      "xstock"
-                    ],
-                    "hue": "violet"
-                  },
-                  {
-                    "kind": "connect",
-                    "from": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "share",
-                        "custody"
-                      ],
-                      "icons": [],
-                      "count": 1,
-                      "order": "newest"
-                    },
-                    "to": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "sol-mm"
-                      ],
-                      "icons": [],
-                      "count": 1,
-                      "order": "newest"
-                    },
-                    "label": "backs",
-                    "head": "end",
-                    "dash": "dashed",
-                    "elasticity": 0
-                  }
-                ]
-              }
-            ],
             "id": "ln-backed-mmaddr",
             "from": "el-backed",
-            "to": "el-sol-mm-addr"
+            "to": "el-sol-mm-addr",
+            "messages": []
           },
           {
             "label": "mints AAPLx on",
@@ -6428,10 +3856,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-backed-solana",
             "from": "el-backed",
-            "to": "el-solana"
+            "to": "el-solana",
+            "messages": []
           },
           {
             "label": "acquiring (announced 12/2025)",
@@ -6439,10 +3867,10 @@
             "dash": "dashed",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-kraken-backed",
             "from": "el-kraken",
-            "to": "el-backed"
+            "to": "el-backed",
+            "messages": []
           },
           {
             "label": "controls",
@@ -6450,10 +3878,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-kraken-wallet",
             "from": "el-kraken",
-            "to": "el-sol-kraken-addr"
+            "to": "el-sol-kraken-addr",
+            "messages": []
           },
           {
             "label": "owns",
@@ -6461,33 +3889,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-deposit-move",
-                "label": "deposit $100",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "usd",
-                        "you"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  }
-                ]
-              }
-            ],
             "id": "ln-you-acct",
             "from": "el-you",
-            "to": "el-kraken-you-acct"
+            "to": "el-kraken-you-acct",
+            "messages": []
           },
           {
             "label": "owns",
@@ -6495,10 +3900,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-you-addr",
             "from": "el-you",
-            "to": "el-sol-you-addr"
+            "to": "el-sol-you-addr",
+            "messages": []
           },
           {
             "label": "owns",
@@ -6506,10 +3911,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-mm-acct",
             "from": "el-mm",
-            "to": "el-kraken-mm-acct"
+            "to": "el-kraken-mm-acct",
+            "messages": []
           },
           {
             "label": "owns",
@@ -6517,10 +3922,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-mm-addr",
             "from": "el-mm",
-            "to": "el-sol-mm-addr"
+            "to": "el-sol-mm-addr",
+            "messages": []
           },
           {
             "label": "pays",
@@ -6528,40 +3933,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-pay",
-                "label": "pay",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "usd",
-                        "kraken-you"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  },
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "target"
-                    },
-                    "message": "deliver"
-                  }
-                ]
-              }
-            ],
             "id": "ln-acct-pay",
             "from": "el-kraken-you-acct",
-            "to": "el-kraken-mm-acct"
+            "to": "el-kraken-mm-acct",
+            "messages": []
           },
           {
             "label": "delivers",
@@ -6569,33 +3944,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [
-              {
-                "id": "msg-deliver",
-                "label": "deliver",
-                "actions": [
-                  {
-                    "kind": "move",
-                    "which": {
-                      "kind": "query",
-                      "q": "",
-                      "tags": [
-                        "xstock",
-                        "kraken-mm"
-                      ],
-                      "icons": [],
-                      "count": 1
-                    },
-                    "into": "target",
-                    "leave": "nothing",
-                    "trail": false
-                  }
-                ]
-              }
-            ],
             "id": "ln-acct-deliver",
             "from": "el-kraken-mm-acct",
-            "to": "el-kraken-you-acct"
+            "to": "el-kraken-you-acct",
+            "messages": []
           }
         ]
       },

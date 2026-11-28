@@ -150,21 +150,6 @@
         "hue": null,
         "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
         "showDescription": true,
-        "messages": [
-          {
-            "id": "msg-withdraw",
-            "label": "withdraw",
-            "actions": [
-              {
-                "kind": "send",
-                "from": {
-                  "kind": "source"
-                },
-                "message": "withdraw to wallet"
-              }
-            ]
-          }
-        ],
         "seq": 3
       },
       {
@@ -299,10 +284,10 @@
         "dash": "solid",
         "elasticity": 0,
         "tags": [],
-        "messages": [],
         "id": "ln-kraken-wallet",
         "from": "el-kraken",
-        "to": "el-sol-kraken-addr"
+        "to": "el-sol-kraken-addr",
+        "messages": []
       },
       {
         "label": "owns",
@@ -310,6 +295,9 @@
         "dash": "solid",
         "elasticity": 0,
         "tags": [],
+        "id": "ln-you-acct",
+        "from": "el-you",
+        "to": "el-kraken-you-acct",
         "messages": [
           {
             "id": "msg-deposit-move",
@@ -333,10 +321,7 @@
               }
             ]
           }
-        ],
-        "id": "ln-you-acct",
-        "from": "el-you",
-        "to": "el-kraken-you-acct"
+        ]
       },
       {
         "label": "pays",
@@ -344,6 +329,9 @@
         "dash": "solid",
         "elasticity": 0,
         "tags": [],
+        "id": "ln-acct-pay",
+        "from": "el-kraken-you-acct",
+        "to": "el-kraken-mm-acct",
         "messages": [
           {
             "id": "msg-pay",
@@ -374,10 +362,7 @@
               }
             ]
           }
-        ],
-        "id": "ln-acct-pay",
-        "from": "el-kraken-you-acct",
-        "to": "el-kraken-mm-acct"
+        ]
       },
       {
         "label": "delivers",
@@ -385,6 +370,9 @@
         "dash": "solid",
         "elasticity": 0,
         "tags": [],
+        "id": "ln-acct-deliver",
+        "from": "el-kraken-mm-acct",
+        "to": "el-kraken-you-acct",
         "messages": [
           {
             "id": "msg-deliver",
@@ -408,10 +396,7 @@
               }
             ]
           }
-        ],
-        "id": "ln-acct-deliver",
-        "from": "el-kraken-mm-acct",
-        "to": "el-kraken-you-acct"
+        ]
       }
     ]
   },
@@ -626,21 +611,6 @@
             "hue": null,
             "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
             "showDescription": true,
-            "messages": [
-              {
-                "id": "msg-withdraw",
-                "label": "withdraw",
-                "actions": [
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "withdraw to wallet"
-                  }
-                ]
-              }
-            ],
             "seq": 3
           },
           {
@@ -663,6 +633,9 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
+            "id": "ln-you-acct",
+            "from": "el-you",
+            "to": "el-kraken-you-acct",
             "messages": [
               {
                 "id": "msg-deposit-move",
@@ -686,10 +659,7 @@
                   }
                 ]
               }
-            ],
-            "id": "ln-you-acct",
-            "from": "el-you",
-            "to": "el-kraken-you-acct"
+            ]
           }
         ]
       },
@@ -828,21 +798,6 @@
             "hue": null,
             "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
             "showDescription": true,
-            "messages": [
-              {
-                "id": "msg-withdraw",
-                "label": "withdraw",
-                "actions": [
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "withdraw to wallet"
-                  }
-                ]
-              }
-            ],
             "seq": 3
           },
           {
@@ -915,6 +870,9 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
+            "id": "ln-you-acct",
+            "from": "el-you",
+            "to": "el-kraken-you-acct",
             "messages": [
               {
                 "id": "msg-deposit-move",
@@ -938,10 +896,7 @@
                   }
                 ]
               }
-            ],
-            "id": "ln-you-acct",
-            "from": "el-you",
-            "to": "el-kraken-you-acct"
+            ]
           },
           {
             "label": "pays",
@@ -949,6 +904,9 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
+            "id": "ln-acct-pay",
+            "from": "el-kraken-you-acct",
+            "to": "el-kraken-mm-acct",
             "messages": [
               {
                 "id": "msg-pay",
@@ -979,10 +937,7 @@
                   }
                 ]
               }
-            ],
-            "id": "ln-acct-pay",
-            "from": "el-kraken-you-acct",
-            "to": "el-kraken-mm-acct"
+            ]
           },
           {
             "label": "delivers",
@@ -990,6 +945,9 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
+            "id": "ln-acct-deliver",
+            "from": "el-kraken-mm-acct",
+            "to": "el-kraken-you-acct",
             "messages": [
               {
                 "id": "msg-deliver",
@@ -1013,10 +971,7 @@
                   }
                 ]
               }
-            ],
-            "id": "ln-acct-deliver",
-            "from": "el-kraken-mm-acct",
-            "to": "el-kraken-you-acct"
+            ]
           }
         ]
       },
@@ -1033,7 +988,9 @@
         "stage": {
           "grid": true,
           "color": null,
-          "opacity": 1
+          "opacity": 1,
+          "description": "Select <b>You</b>, press <b>deposit</b>, then <b>buy stock</b>.",
+          "showDescription": true
         },
         "bubbles": [
           {
@@ -1155,21 +1112,6 @@
             "hue": null,
             "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
             "showDescription": true,
-            "messages": [
-              {
-                "id": "msg-withdraw",
-                "label": "withdraw",
-                "actions": [
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "withdraw to wallet"
-                  }
-                ]
-              }
-            ],
             "seq": 3
           },
           {
@@ -1242,6 +1184,9 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
+            "id": "ln-you-acct",
+            "from": "el-you",
+            "to": "el-kraken-you-acct",
             "messages": [
               {
                 "id": "msg-deposit-move",
@@ -1265,10 +1210,7 @@
                   }
                 ]
               }
-            ],
-            "id": "ln-you-acct",
-            "from": "el-you",
-            "to": "el-kraken-you-acct"
+            ]
           },
           {
             "label": "pays",
@@ -1276,6 +1218,9 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
+            "id": "ln-acct-pay",
+            "from": "el-kraken-you-acct",
+            "to": "el-kraken-mm-acct",
             "messages": [
               {
                 "id": "msg-pay",
@@ -1306,10 +1251,7 @@
                   }
                 ]
               }
-            ],
-            "id": "ln-acct-pay",
-            "from": "el-kraken-you-acct",
-            "to": "el-kraken-mm-acct"
+            ]
           },
           {
             "label": "delivers",
@@ -1317,6 +1259,9 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
+            "id": "ln-acct-deliver",
+            "from": "el-kraken-mm-acct",
+            "to": "el-kraken-you-acct",
             "messages": [
               {
                 "id": "msg-deliver",
@@ -1340,10 +1285,7 @@
                   }
                 ]
               }
-            ],
-            "id": "ln-acct-deliver",
-            "from": "el-kraken-mm-acct",
-            "to": "el-kraken-you-acct"
+            ]
           }
         ]
       },
@@ -1506,21 +1448,6 @@
             "hue": null,
             "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
             "showDescription": true,
-            "messages": [
-              {
-                "id": "msg-withdraw",
-                "label": "withdraw",
-                "actions": [
-                  {
-                    "kind": "send",
-                    "from": {
-                      "kind": "source"
-                    },
-                    "message": "withdraw to wallet"
-                  }
-                ]
-              }
-            ],
             "seq": 3
           },
           {
@@ -1655,10 +1582,10 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
             "id": "ln-kraken-wallet",
             "from": "el-kraken",
-            "to": "el-sol-kraken-addr"
+            "to": "el-sol-kraken-addr",
+            "messages": []
           },
           {
             "label": "owns",
@@ -1666,6 +1593,9 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
+            "id": "ln-you-acct",
+            "from": "el-you",
+            "to": "el-kraken-you-acct",
             "messages": [
               {
                 "id": "msg-deposit-move",
@@ -1689,10 +1619,7 @@
                   }
                 ]
               }
-            ],
-            "id": "ln-you-acct",
-            "from": "el-you",
-            "to": "el-kraken-you-acct"
+            ]
           },
           {
             "label": "pays",
@@ -1700,6 +1627,9 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
+            "id": "ln-acct-pay",
+            "from": "el-kraken-you-acct",
+            "to": "el-kraken-mm-acct",
             "messages": [
               {
                 "id": "msg-pay",
@@ -1730,10 +1660,7 @@
                   }
                 ]
               }
-            ],
-            "id": "ln-acct-pay",
-            "from": "el-kraken-you-acct",
-            "to": "el-kraken-mm-acct"
+            ]
           },
           {
             "label": "delivers",
@@ -1741,6 +1668,9 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
+            "id": "ln-acct-deliver",
+            "from": "el-kraken-mm-acct",
+            "to": "el-kraken-you-acct",
             "messages": [
               {
                 "id": "msg-deliver",
@@ -1764,10 +1694,7 @@
                   }
                 ]
               }
-            ],
-            "id": "ln-acct-deliver",
-            "from": "el-kraken-mm-acct",
-            "to": "el-kraken-you-acct"
+            ]
           }
         ]
       },
