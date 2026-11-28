@@ -161,6 +161,12 @@
         <div class="field"><div class="iconhead"><span class="lbl" id="eIconLbl">Icon</span><input type="search" id="eIconQ" placeholder="Filter icons" aria-label="Filter icons" autocomplete="off" hidden><button class="btn icon" type="button" id="eIconFind" aria-label="Filter icons" title="Filter icons" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M16 16l5 5"/></svg></button></div><div class="icons" id="eIcons" role="group" aria-labelledby="eIconLbl"></div></div>
         <div class="field"><span class="lbl" id="eHueLbl">Chip colour</span><div class="swatches" id="eHues" role="group" aria-labelledby="eHueLbl"></div></div>
         <div class="field"><span class="lbl" id="eTextLbl">Label style</span><div class="swatches" id="eText" role="group" aria-labelledby="eTextLbl"></div></div>
+        <div class="field">
+          <span class="lbl" id="eActsLbl">Actions</span>
+          <p class="note">Things this element does itself, e.g. “buy stock” or “mint”. They run at once, with this element as both source and target; select it to see them as buttons.</p>
+          <ul class="mlist" id="eActs" aria-labelledby="eActsLbl"></ul>
+          <button class="btn" type="button" id="eActAdd">Add action</button>
+        </div>
         <div class="field" id="eImgField" hidden>
           <span class="lbl">Image</span>
           <div class="actions"><button class="btn" type="button" id="eNoImg">Remove image</button></div>

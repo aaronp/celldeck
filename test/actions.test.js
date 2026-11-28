@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { EMPTY_DECK, ICONS, UserError, applyCommand, whichOf, describeSelector, resolveSelector, pickElements, fillAction, parseTags, parseFields, actionTexts, newElement, parseOrThrow, SelectorSchema } from '../lib/core.js';
+import { EMPTY_DECK, ICONS, UserError, applyCommand, whichOf, describeSelector, resolveSelector, pickElements, fillAction, parseTags, parseFields, actionTexts, newElement, parseOrThrow, SelectorSchema, sendableMessages } from '../lib/core.js';
 
 const scene = EMPTY_DECK.scene;
 const link = { id: 'l', from: 'el-ui', to: 'el-identity' };
@@ -181,4 +181,8 @@ test('send reaches element actions as well as connection messages with that labe
 });
 test('an element action on a removed element says so', () => {
   assert.throws(() => messageCommand(base, createRuntime(base, cam), { kind: 'element', id: 'nope' }, 'x', 's'), (e) => e instanceof UserError && /element was removed/.test(e.message));
+});
+test('Find senders lists an element\'s own actions too', () => {
+  const s = withActions(base, 'key', [{ id: 'own', label: 'mint', actions: [mv()] }]);
+  assert.deepEqual(sendableMessages(s, ['key']).map((m) => m.label), ['mint']);
 });
