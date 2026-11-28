@@ -11,8 +11,8 @@
         "id": "bb-you",
         "title": "You",
         "hue": "teal",
-        "x": -660,
-        "y": 300,
+        "x": -940,
+        "y": 320,
         "orbit": null,
         "tags": [
           "you"
@@ -22,8 +22,8 @@
         "id": "bb-kraken",
         "title": "Kraken",
         "hue": "violet",
-        "x": -180,
-        "y": 300,
+        "x": -400,
+        "y": 320,
         "orbit": null,
         "tags": [
           "kraken"
@@ -33,8 +33,8 @@
         "id": "bb-kraken-you",
         "title": "Your Kraken account",
         "hue": "violet",
-        "x": -180,
-        "y": 300,
+        "x": -400,
+        "y": 320,
         "orbit": {
           "hubId": "bb-kraken"
         },
@@ -46,8 +46,8 @@
         "id": "bb-kraken-mm",
         "title": "Seller's Kraken account",
         "hue": "violet",
-        "x": -180,
-        "y": 300,
+        "x": -400,
+        "y": 320,
         "orbit": {
           "hubId": "bb-kraken"
         },
@@ -59,8 +59,8 @@
         "id": "bb-solana",
         "title": "Solana",
         "hue": "green",
-        "x": 300,
-        "y": 300,
+        "x": 400,
+        "y": 320,
         "orbit": null,
         "tags": [
           "solana"
@@ -70,8 +70,8 @@
         "id": "bb-sol-kraken",
         "title": "Kraken's wallet",
         "hue": "green",
-        "x": 300,
-        "y": 300,
+        "x": 400,
+        "y": 320,
         "orbit": {
           "hubId": "bb-solana"
         },
@@ -148,8 +148,23 @@
           "acct-you"
         ],
         "hue": null,
-        "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token.",
+        "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
         "showDescription": true,
+        "messages": [
+          {
+            "id": "msg-withdraw",
+            "label": "withdraw",
+            "actions": [
+              {
+                "kind": "send",
+                "from": {
+                  "kind": "source"
+                },
+                "message": "withdraw to wallet"
+              }
+            ]
+          }
+        ],
         "seq": 3
       },
       {
@@ -401,8 +416,8 @@
     ]
   },
   "camera": {
-    "x": -180,
-    "y": 300,
+    "x": -270,
+    "y": 320,
     "zoom": 0.75
   },
   "views": [
@@ -420,8 +435,8 @@
             "id": "bb-you",
             "title": "You",
             "hue": "teal",
-            "x": -660,
-            "y": 300,
+            "x": -940,
+            "y": 320,
             "orbit": null,
             "tags": [
               "you"
@@ -490,8 +505,8 @@
         "links": []
       },
       "camera": {
-        "x": -660,
-        "y": 300,
+        "x": -940,
+        "y": 320,
         "zoom": 1.6
       }
     },
@@ -509,8 +524,8 @@
             "id": "bb-you",
             "title": "You",
             "hue": "teal",
-            "x": -660,
-            "y": 300,
+            "x": -940,
+            "y": 320,
             "orbit": null,
             "tags": [
               "you"
@@ -520,8 +535,8 @@
             "id": "bb-kraken",
             "title": "Kraken",
             "hue": "violet",
-            "x": -180,
-            "y": 300,
+            "x": -400,
+            "y": 320,
             "orbit": null,
             "tags": [
               "kraken"
@@ -531,8 +546,8 @@
             "id": "bb-kraken-you",
             "title": "Your Kraken account",
             "hue": "violet",
-            "x": -180,
-            "y": 300,
+            "x": -400,
+            "y": 320,
             "orbit": {
               "hubId": "bb-kraken"
             },
@@ -609,8 +624,23 @@
               "acct-you"
             ],
             "hue": null,
-            "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token.",
+            "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
             "showDescription": true,
+            "messages": [
+              {
+                "id": "msg-withdraw",
+                "label": "withdraw",
+                "actions": [
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "withdraw to wallet"
+                  }
+                ]
+              }
+            ],
             "seq": 3
           },
           {
@@ -664,8 +694,8 @@
         ]
       },
       "camera": {
-        "x": -420,
-        "y": 300,
+        "x": -670,
+        "y": 320,
         "zoom": 1.1
       }
     },
@@ -683,8 +713,8 @@
             "id": "bb-you",
             "title": "You",
             "hue": "teal",
-            "x": -660,
-            "y": 300,
+            "x": -940,
+            "y": 320,
             "orbit": null,
             "tags": [
               "you"
@@ -694,8 +724,8 @@
             "id": "bb-kraken",
             "title": "Kraken",
             "hue": "violet",
-            "x": -180,
-            "y": 300,
+            "x": -400,
+            "y": 320,
             "orbit": null,
             "tags": [
               "kraken"
@@ -705,8 +735,8 @@
             "id": "bb-kraken-you",
             "title": "Your Kraken account",
             "hue": "violet",
-            "x": -180,
-            "y": 300,
+            "x": -400,
+            "y": 320,
             "orbit": {
               "hubId": "bb-kraken"
             },
@@ -718,8 +748,8 @@
             "id": "bb-kraken-mm",
             "title": "Seller's Kraken account",
             "hue": "violet",
-            "x": -180,
-            "y": 300,
+            "x": -400,
+            "y": 320,
             "orbit": {
               "hubId": "bb-kraken"
             },
@@ -796,8 +826,23 @@
               "acct-you"
             ],
             "hue": null,
-            "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token.",
+            "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
             "showDescription": true,
+            "messages": [
+              {
+                "id": "msg-withdraw",
+                "label": "withdraw",
+                "actions": [
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "withdraw to wallet"
+                  }
+                ]
+              }
+            ],
             "seq": 3
           },
           {
@@ -976,8 +1021,8 @@
         ]
       },
       "camera": {
-        "x": -420,
-        "y": 300,
+        "x": -670,
+        "y": 320,
         "zoom": 1.1
       }
     },
@@ -995,8 +1040,8 @@
             "id": "bb-you",
             "title": "You",
             "hue": "teal",
-            "x": -660,
-            "y": 300,
+            "x": -940,
+            "y": 320,
             "orbit": null,
             "tags": [
               "you"
@@ -1006,8 +1051,8 @@
             "id": "bb-kraken",
             "title": "Kraken",
             "hue": "violet",
-            "x": -180,
-            "y": 300,
+            "x": -400,
+            "y": 320,
             "orbit": null,
             "tags": [
               "kraken"
@@ -1017,8 +1062,8 @@
             "id": "bb-kraken-you",
             "title": "Your Kraken account",
             "hue": "violet",
-            "x": -180,
-            "y": 300,
+            "x": -400,
+            "y": 320,
             "orbit": {
               "hubId": "bb-kraken"
             },
@@ -1030,8 +1075,8 @@
             "id": "bb-kraken-mm",
             "title": "Seller's Kraken account",
             "hue": "violet",
-            "x": -180,
-            "y": 300,
+            "x": -400,
+            "y": 320,
             "orbit": {
               "hubId": "bb-kraken"
             },
@@ -1108,8 +1153,23 @@
               "acct-you"
             ],
             "hue": null,
-            "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token.",
+            "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
             "showDescription": true,
+            "messages": [
+              {
+                "id": "msg-withdraw",
+                "label": "withdraw",
+                "actions": [
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "withdraw to wallet"
+                  }
+                ]
+              }
+            ],
             "seq": 3
           },
           {
@@ -1288,8 +1348,8 @@
         ]
       },
       "camera": {
-        "x": -420,
-        "y": 300,
+        "x": -670,
+        "y": 320,
         "zoom": 1.1
       }
     },
@@ -1307,8 +1367,8 @@
             "id": "bb-you",
             "title": "You",
             "hue": "teal",
-            "x": -660,
-            "y": 300,
+            "x": -940,
+            "y": 320,
             "orbit": null,
             "tags": [
               "you"
@@ -1318,8 +1378,8 @@
             "id": "bb-kraken",
             "title": "Kraken",
             "hue": "violet",
-            "x": -180,
-            "y": 300,
+            "x": -400,
+            "y": 320,
             "orbit": null,
             "tags": [
               "kraken"
@@ -1329,8 +1389,8 @@
             "id": "bb-kraken-you",
             "title": "Your Kraken account",
             "hue": "violet",
-            "x": -180,
-            "y": 300,
+            "x": -400,
+            "y": 320,
             "orbit": {
               "hubId": "bb-kraken"
             },
@@ -1342,8 +1402,8 @@
             "id": "bb-kraken-mm",
             "title": "Seller's Kraken account",
             "hue": "violet",
-            "x": -180,
-            "y": 300,
+            "x": -400,
+            "y": 320,
             "orbit": {
               "hubId": "bb-kraken"
             },
@@ -1355,8 +1415,8 @@
             "id": "bb-solana",
             "title": "Solana",
             "hue": "green",
-            "x": 300,
-            "y": 300,
+            "x": 400,
+            "y": 320,
             "orbit": null,
             "tags": [
               "solana"
@@ -1366,8 +1426,8 @@
             "id": "bb-sol-kraken",
             "title": "Kraken's wallet",
             "hue": "green",
-            "x": 300,
-            "y": 300,
+            "x": 400,
+            "y": 320,
             "orbit": {
               "hubId": "bb-solana"
             },
@@ -1444,8 +1504,23 @@
               "acct-you"
             ],
             "hue": null,
-            "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token.",
+            "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
             "showDescription": true,
+            "messages": [
+              {
+                "id": "msg-withdraw",
+                "label": "withdraw",
+                "actions": [
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "withdraw to wallet"
+                  }
+                ]
+              }
+            ],
             "seq": 3
           },
           {
@@ -1697,8 +1772,8 @@
         ]
       },
       "camera": {
-        "x": -180,
-        "y": 300,
+        "x": -270,
+        "y": 320,
         "zoom": 0.75
       }
     }

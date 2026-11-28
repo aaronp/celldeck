@@ -11,8 +11,8 @@
         "id": "bb-mm",
         "title": "Market maker",
         "hue": "orange",
-        "x": -180,
-        "y": -300,
+        "x": -400,
+        "y": -340,
         "orbit": null,
         "tags": [
           "mm"
@@ -22,8 +22,8 @@
         "id": "bb-backed",
         "title": "Backed (issuer)",
         "hue": "blue",
-        "x": 300,
-        "y": -300,
+        "x": 220,
+        "y": -340,
         "orbit": null,
         "tags": [
           "backed"
@@ -34,7 +34,7 @@
         "title": "Alpaca (custodian)",
         "hue": "amber",
         "x": 780,
-        "y": -300,
+        "y": -340,
         "orbit": null,
         "tags": [
           "alpaca"
@@ -45,7 +45,7 @@
         "title": "Backed's custody account",
         "hue": "amber",
         "x": 780,
-        "y": -300,
+        "y": -340,
         "orbit": {
           "hubId": "bb-alpaca"
         },
@@ -57,8 +57,8 @@
         "id": "bb-solana",
         "title": "Solana",
         "hue": "green",
-        "x": 300,
-        "y": 300,
+        "x": 400,
+        "y": 320,
         "orbit": null,
         "tags": [
           "solana"
@@ -68,8 +68,8 @@
         "id": "bb-sol-mm",
         "title": "Market maker's wallet",
         "hue": "green",
-        "x": 300,
-        "y": 300,
+        "x": 400,
+        "y": 320,
         "orbit": {
           "hubId": "bb-solana"
         },
@@ -408,8 +408,8 @@
             "id": "bb-mm",
             "title": "Market maker",
             "hue": "orange",
-            "x": -180,
-            "y": -300,
+            "x": -400,
+            "y": -340,
             "orbit": null,
             "tags": [
               "mm"
@@ -419,8 +419,8 @@
             "id": "bb-backed",
             "title": "Backed (issuer)",
             "hue": "blue",
-            "x": 300,
-            "y": -300,
+            "x": 220,
+            "y": -340,
             "orbit": null,
             "tags": [
               "backed"
@@ -537,8 +537,8 @@
         ]
       },
       "camera": {
-        "x": 60,
-        "y": -300,
+        "x": -90,
+        "y": -340,
         "zoom": 1.1
       }
     },
@@ -556,8 +556,8 @@
             "id": "bb-mm",
             "title": "Market maker",
             "hue": "orange",
-            "x": -180,
-            "y": -300,
+            "x": -400,
+            "y": -340,
             "orbit": null,
             "tags": [
               "mm"
@@ -567,8 +567,8 @@
             "id": "bb-backed",
             "title": "Backed (issuer)",
             "hue": "blue",
-            "x": 300,
-            "y": -300,
+            "x": 220,
+            "y": -340,
             "orbit": null,
             "tags": [
               "backed"
@@ -579,7 +579,7 @@
             "title": "Alpaca (custodian)",
             "hue": "amber",
             "x": 780,
-            "y": -300,
+            "y": -340,
             "orbit": null,
             "tags": [
               "alpaca"
@@ -590,7 +590,7 @@
             "title": "Backed's custody account",
             "hue": "amber",
             "x": 780,
-            "y": -300,
+            "y": -340,
             "orbit": {
               "hubId": "bb-alpaca"
             },
@@ -808,8 +808,8 @@
         ]
       },
       "camera": {
-        "x": 300,
-        "y": -300,
+        "x": 190,
+        "y": -340,
         "zoom": 0.8
       }
     },
@@ -827,8 +827,8 @@
             "id": "bb-mm",
             "title": "Market maker",
             "hue": "orange",
-            "x": -180,
-            "y": -300,
+            "x": -400,
+            "y": -340,
             "orbit": null,
             "tags": [
               "mm"
@@ -838,8 +838,8 @@
             "id": "bb-backed",
             "title": "Backed (issuer)",
             "hue": "blue",
-            "x": 300,
-            "y": -300,
+            "x": 220,
+            "y": -340,
             "orbit": null,
             "tags": [
               "backed"
@@ -850,7 +850,7 @@
             "title": "Alpaca (custodian)",
             "hue": "amber",
             "x": 780,
-            "y": -300,
+            "y": -340,
             "orbit": null,
             "tags": [
               "alpaca"
@@ -861,7 +861,7 @@
             "title": "Backed's custody account",
             "hue": "amber",
             "x": 780,
-            "y": -300,
+            "y": -340,
             "orbit": {
               "hubId": "bb-alpaca"
             },
@@ -873,8 +873,8 @@
             "id": "bb-solana",
             "title": "Solana",
             "hue": "green",
-            "x": 300,
-            "y": 300,
+            "x": 400,
+            "y": 320,
             "orbit": null,
             "tags": [
               "solana"
@@ -884,8 +884,8 @@
             "id": "bb-sol-mm",
             "title": "Market maker's wallet",
             "hue": "green",
-            "x": 300,
-            "y": 300,
+            "x": 400,
+            "y": 320,
             "orbit": {
               "hubId": "bb-solana"
             },
@@ -1224,8 +1224,8 @@
             "id": "bb-mm",
             "title": "Market maker",
             "hue": "orange",
-            "x": -180,
-            "y": -300,
+            "x": -400,
+            "y": -340,
             "orbit": null,
             "tags": [
               "mm"
@@ -1235,8 +1235,8 @@
             "id": "bb-backed",
             "title": "Backed (issuer)",
             "hue": "blue",
-            "x": 300,
-            "y": -300,
+            "x": 220,
+            "y": -340,
             "orbit": null,
             "tags": [
               "backed"
@@ -1247,7 +1247,7 @@
             "title": "Alpaca (custodian)",
             "hue": "amber",
             "x": 780,
-            "y": -300,
+            "y": -340,
             "orbit": null,
             "tags": [
               "alpaca"
@@ -1258,7 +1258,7 @@
             "title": "Backed's custody account",
             "hue": "amber",
             "x": 780,
-            "y": -300,
+            "y": -340,
             "orbit": {
               "hubId": "bb-alpaca"
             },
@@ -1270,8 +1270,8 @@
             "id": "bb-solana",
             "title": "Solana",
             "hue": "green",
-            "x": 300,
-            "y": 300,
+            "x": 400,
+            "y": 320,
             "orbit": null,
             "tags": [
               "solana"
@@ -1281,8 +1281,8 @@
             "id": "bb-sol-mm",
             "title": "Market maker's wallet",
             "hue": "green",
-            "x": 300,
-            "y": 300,
+            "x": 400,
+            "y": 320,
             "orbit": {
               "hubId": "bb-solana"
             },

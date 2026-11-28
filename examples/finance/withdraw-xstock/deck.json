@@ -1,0 +1,1189 @@
+{
+  "version": 1,
+  "scene": {
+    "stage": {
+      "grid": true,
+      "color": null,
+      "opacity": 1
+    },
+    "bubbles": [
+      {
+        "id": "bb-kraken",
+        "title": "Kraken",
+        "hue": "violet",
+        "x": -400,
+        "y": 320,
+        "orbit": null,
+        "tags": [
+          "kraken"
+        ]
+      },
+      {
+        "id": "bb-kraken-you",
+        "title": "Your Kraken account",
+        "hue": "violet",
+        "x": -400,
+        "y": 320,
+        "orbit": {
+          "hubId": "bb-kraken"
+        },
+        "tags": [
+          "kraken-you"
+        ]
+      },
+      {
+        "id": "bb-solana",
+        "title": "Solana",
+        "hue": "green",
+        "x": 400,
+        "y": 320,
+        "orbit": null,
+        "tags": [
+          "solana"
+        ]
+      },
+      {
+        "id": "bb-sol-kraken",
+        "title": "Kraken's wallet",
+        "hue": "green",
+        "x": 400,
+        "y": 320,
+        "orbit": {
+          "hubId": "bb-solana"
+        },
+        "tags": [
+          "sol-kraken"
+        ]
+      },
+      {
+        "id": "bb-sol-you",
+        "title": "Your wallet",
+        "hue": "green",
+        "x": 400,
+        "y": 320,
+        "orbit": {
+          "hubId": "bb-solana"
+        },
+        "tags": [
+          "sol-you"
+        ]
+      }
+    ],
+    "elements": [
+      {
+        "id": "el-kraken",
+        "bubbleId": "bb-kraken",
+        "label": "Kraken",
+        "icon": "store",
+        "imageId": null,
+        "tags": [],
+        "hue": null,
+        "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken sells xStocks; it does not issue them. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+        "showDescription": true,
+        "seq": 2
+      },
+      {
+        "id": "el-kraken-you-acct",
+        "bubbleId": "bb-kraken-you",
+        "label": "Your account",
+        "icon": "doc",
+        "imageId": null,
+        "tags": [
+          "acct-you"
+        ],
+        "hue": null,
+        "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
+        "showDescription": true,
+        "messages": [
+          {
+            "id": "msg-withdraw",
+            "label": "withdraw",
+            "actions": [
+              {
+                "kind": "send",
+                "from": {
+                  "kind": "source"
+                },
+                "message": "withdraw to wallet"
+              }
+            ]
+          }
+        ],
+        "seq": 3
+      },
+      {
+        "id": "el-solana",
+        "bubbleId": "bb-solana",
+        "label": "Solana",
+        "icon": "globe",
+        "imageId": null,
+        "tags": [],
+        "hue": null,
+        "description": "A public blockchain, and the main home of xStocks tokens (there are Ethereum versions too). A wallet is an address on the chain; a token in it belongs to whoever holds that address's key.",
+        "showDescription": true,
+        "seq": 9
+      },
+      {
+        "id": "el-sol-kraken-addr",
+        "bubbleId": "bb-sol-kraken",
+        "label": "Kraken's address",
+        "icon": "key",
+        "imageId": null,
+        "tags": [
+          "addr-kraken"
+        ],
+        "hue": null,
+        "description": "Kraken's own wallet: it holds the tokens behind its customers' records. Sellers deposited these.",
+        "showDescription": true,
+        "seq": 10
+      },
+      {
+        "id": "el-sol-you-addr",
+        "bubbleId": "bb-sol-you",
+        "label": "Your address",
+        "icon": "key",
+        "imageId": null,
+        "tags": [
+          "addr-you"
+        ],
+        "hue": null,
+        "description": "Your own wallet. A token here is yours on-chain, not a record at Kraken.",
+        "showDescription": true,
+        "seq": 11
+      },
+      {
+        "id": "el-rec-you-xstock-1",
+        "bubbleId": "bb-kraken-you",
+        "label": "AAPLx",
+        "icon": "doc",
+        "imageId": null,
+        "tags": [
+          "xstock"
+        ],
+        "hue": null,
+        "seq": 14
+      },
+      {
+        "id": "el-tok-kraken-1",
+        "bubbleId": "bb-sol-kraken",
+        "label": "AAPLx",
+        "icon": "chart",
+        "imageId": null,
+        "tags": [
+          "xstock"
+        ],
+        "hue": "violet",
+        "seq": 15
+      },
+      {
+        "id": "el-tok-kraken-2",
+        "bubbleId": "bb-sol-kraken",
+        "label": "AAPLx",
+        "icon": "chart",
+        "imageId": null,
+        "tags": [
+          "xstock"
+        ],
+        "hue": "violet",
+        "seq": 16
+      },
+      {
+        "id": "el-tok-kraken-3",
+        "bubbleId": "bb-sol-kraken",
+        "label": "AAPLx",
+        "icon": "chart",
+        "imageId": null,
+        "tags": [
+          "xstock"
+        ],
+        "hue": "violet",
+        "seq": 17
+      }
+    ],
+    "links": [
+      {
+        "label": "withdraw to",
+        "head": "end",
+        "dash": "solid",
+        "elasticity": 0,
+        "tags": [],
+        "messages": [
+          {
+            "id": "msg-withdraw-to-wallet",
+            "label": "withdraw to wallet",
+            "actions": [
+              {
+                "kind": "connect",
+                "from": {
+                  "kind": "query",
+                  "q": "",
+                  "tags": [
+                    "xstock",
+                    "kraken-you"
+                  ],
+                  "icons": [],
+                  "count": 1
+                },
+                "to": {
+                  "kind": "query",
+                  "q": "",
+                  "tags": [
+                    "xstock",
+                    "sol-kraken"
+                  ],
+                  "icons": [],
+                  "count": 1
+                },
+                "label": "withdrawn as",
+                "head": "end",
+                "dash": "dashed",
+                "elasticity": 0
+              },
+              {
+                "kind": "move",
+                "which": {
+                  "kind": "query",
+                  "q": "",
+                  "tags": [
+                    "xstock",
+                    "sol-kraken"
+                  ],
+                  "icons": [],
+                  "count": 1
+                },
+                "into": "target",
+                "leave": "nothing",
+                "trail": false
+              },
+              {
+                "kind": "restyle",
+                "which": {
+                  "kind": "query",
+                  "q": "",
+                  "tags": [
+                    "xstock",
+                    "kraken-you"
+                  ],
+                  "icons": [],
+                  "count": 1
+                },
+                "ghost": true
+              }
+            ]
+          }
+        ],
+        "id": "ln-acct-withdraw",
+        "from": "el-kraken-you-acct",
+        "to": "el-sol-you-addr"
+      },
+      {
+        "label": "controls",
+        "head": "end",
+        "dash": "solid",
+        "elasticity": 0,
+        "tags": [],
+        "messages": [],
+        "id": "ln-kraken-wallet",
+        "from": "el-kraken",
+        "to": "el-sol-kraken-addr"
+      }
+    ]
+  },
+  "camera": {
+    "x": 0,
+    "y": 320,
+    "zoom": 0.85
+  },
+  "views": [
+    {
+      "id": "v-claim",
+      "name": "Your claim at Kraken",
+      "scene": {
+        "stage": {
+          "grid": true,
+          "color": null,
+          "opacity": 1
+        },
+        "bubbles": [
+          {
+            "id": "bb-kraken",
+            "title": "Kraken",
+            "hue": "violet",
+            "x": -400,
+            "y": 320,
+            "orbit": null,
+            "tags": [
+              "kraken"
+            ]
+          },
+          {
+            "id": "bb-kraken-you",
+            "title": "Your Kraken account",
+            "hue": "violet",
+            "x": -400,
+            "y": 320,
+            "orbit": {
+              "hubId": "bb-kraken"
+            },
+            "tags": [
+              "kraken-you"
+            ]
+          }
+        ],
+        "elements": [
+          {
+            "id": "el-kraken",
+            "bubbleId": "bb-kraken",
+            "label": "Kraken",
+            "icon": "store",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken sells xStocks; it does not issue them. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+            "showDescription": true,
+            "seq": 2
+          },
+          {
+            "id": "el-kraken-you-acct",
+            "bubbleId": "bb-kraken-you",
+            "label": "Your account",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "acct-you"
+            ],
+            "hue": null,
+            "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
+            "showDescription": true,
+            "messages": [
+              {
+                "id": "msg-withdraw",
+                "label": "withdraw",
+                "actions": [
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "withdraw to wallet"
+                  }
+                ]
+              }
+            ],
+            "seq": 3
+          },
+          {
+            "id": "el-rec-you-xstock-1",
+            "bubbleId": "bb-kraken-you",
+            "label": "AAPLx",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": null,
+            "seq": 14
+          }
+        ],
+        "links": []
+      },
+      "camera": {
+        "x": -400,
+        "y": 320,
+        "zoom": 1.3
+      }
+    },
+    {
+      "id": "v-tokens",
+      "name": "Kraken holds the tokens",
+      "scene": {
+        "stage": {
+          "grid": true,
+          "color": null,
+          "opacity": 1
+        },
+        "bubbles": [
+          {
+            "id": "bb-kraken",
+            "title": "Kraken",
+            "hue": "violet",
+            "x": -400,
+            "y": 320,
+            "orbit": null,
+            "tags": [
+              "kraken"
+            ]
+          },
+          {
+            "id": "bb-kraken-you",
+            "title": "Your Kraken account",
+            "hue": "violet",
+            "x": -400,
+            "y": 320,
+            "orbit": {
+              "hubId": "bb-kraken"
+            },
+            "tags": [
+              "kraken-you"
+            ]
+          },
+          {
+            "id": "bb-solana",
+            "title": "Solana",
+            "hue": "green",
+            "x": 400,
+            "y": 320,
+            "orbit": null,
+            "tags": [
+              "solana"
+            ]
+          },
+          {
+            "id": "bb-sol-kraken",
+            "title": "Kraken's wallet",
+            "hue": "green",
+            "x": 400,
+            "y": 320,
+            "orbit": {
+              "hubId": "bb-solana"
+            },
+            "tags": [
+              "sol-kraken"
+            ]
+          }
+        ],
+        "elements": [
+          {
+            "id": "el-kraken",
+            "bubbleId": "bb-kraken",
+            "label": "Kraken",
+            "icon": "store",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken sells xStocks; it does not issue them. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+            "showDescription": true,
+            "seq": 2
+          },
+          {
+            "id": "el-kraken-you-acct",
+            "bubbleId": "bb-kraken-you",
+            "label": "Your account",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "acct-you"
+            ],
+            "hue": null,
+            "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
+            "showDescription": true,
+            "messages": [
+              {
+                "id": "msg-withdraw",
+                "label": "withdraw",
+                "actions": [
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "withdraw to wallet"
+                  }
+                ]
+              }
+            ],
+            "seq": 3
+          },
+          {
+            "id": "el-solana",
+            "bubbleId": "bb-solana",
+            "label": "Solana",
+            "icon": "globe",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "A public blockchain, and the main home of xStocks tokens (there are Ethereum versions too). A wallet is an address on the chain; a token in it belongs to whoever holds that address's key.",
+            "showDescription": true,
+            "seq": 9
+          },
+          {
+            "id": "el-sol-kraken-addr",
+            "bubbleId": "bb-sol-kraken",
+            "label": "Kraken's address",
+            "icon": "key",
+            "imageId": null,
+            "tags": [
+              "addr-kraken"
+            ],
+            "hue": null,
+            "description": "Kraken's own wallet: it holds the tokens behind its customers' records. Sellers deposited these.",
+            "showDescription": true,
+            "seq": 10
+          },
+          {
+            "id": "el-rec-you-xstock-1",
+            "bubbleId": "bb-kraken-you",
+            "label": "AAPLx",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": null,
+            "seq": 14
+          },
+          {
+            "id": "el-tok-kraken-1",
+            "bubbleId": "bb-sol-kraken",
+            "label": "AAPLx",
+            "icon": "chart",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": "violet",
+            "seq": 15
+          },
+          {
+            "id": "el-tok-kraken-2",
+            "bubbleId": "bb-sol-kraken",
+            "label": "AAPLx",
+            "icon": "chart",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": "violet",
+            "seq": 16
+          },
+          {
+            "id": "el-tok-kraken-3",
+            "bubbleId": "bb-sol-kraken",
+            "label": "AAPLx",
+            "icon": "chart",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": "violet",
+            "seq": 17
+          }
+        ],
+        "links": [
+          {
+            "label": "controls",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "messages": [],
+            "id": "ln-kraken-wallet",
+            "from": "el-kraken",
+            "to": "el-sol-kraken-addr"
+          }
+        ]
+      },
+      "camera": {
+        "x": 0,
+        "y": 320,
+        "zoom": 0.85
+      }
+    },
+    {
+      "id": "v-wallet",
+      "name": "Your own wallet",
+      "scene": {
+        "stage": {
+          "grid": true,
+          "color": null,
+          "opacity": 1
+        },
+        "bubbles": [
+          {
+            "id": "bb-kraken",
+            "title": "Kraken",
+            "hue": "violet",
+            "x": -400,
+            "y": 320,
+            "orbit": null,
+            "tags": [
+              "kraken"
+            ]
+          },
+          {
+            "id": "bb-kraken-you",
+            "title": "Your Kraken account",
+            "hue": "violet",
+            "x": -400,
+            "y": 320,
+            "orbit": {
+              "hubId": "bb-kraken"
+            },
+            "tags": [
+              "kraken-you"
+            ]
+          },
+          {
+            "id": "bb-solana",
+            "title": "Solana",
+            "hue": "green",
+            "x": 400,
+            "y": 320,
+            "orbit": null,
+            "tags": [
+              "solana"
+            ]
+          },
+          {
+            "id": "bb-sol-kraken",
+            "title": "Kraken's wallet",
+            "hue": "green",
+            "x": 400,
+            "y": 320,
+            "orbit": {
+              "hubId": "bb-solana"
+            },
+            "tags": [
+              "sol-kraken"
+            ]
+          },
+          {
+            "id": "bb-sol-you",
+            "title": "Your wallet",
+            "hue": "green",
+            "x": 400,
+            "y": 320,
+            "orbit": {
+              "hubId": "bb-solana"
+            },
+            "tags": [
+              "sol-you"
+            ]
+          }
+        ],
+        "elements": [
+          {
+            "id": "el-kraken",
+            "bubbleId": "bb-kraken",
+            "label": "Kraken",
+            "icon": "store",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken sells xStocks; it does not issue them. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+            "showDescription": true,
+            "seq": 2
+          },
+          {
+            "id": "el-kraken-you-acct",
+            "bubbleId": "bb-kraken-you",
+            "label": "Your account",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "acct-you"
+            ],
+            "hue": null,
+            "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
+            "showDescription": true,
+            "messages": [
+              {
+                "id": "msg-withdraw",
+                "label": "withdraw",
+                "actions": [
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "withdraw to wallet"
+                  }
+                ]
+              }
+            ],
+            "seq": 3
+          },
+          {
+            "id": "el-solana",
+            "bubbleId": "bb-solana",
+            "label": "Solana",
+            "icon": "globe",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "A public blockchain, and the main home of xStocks tokens (there are Ethereum versions too). A wallet is an address on the chain; a token in it belongs to whoever holds that address's key.",
+            "showDescription": true,
+            "seq": 9
+          },
+          {
+            "id": "el-sol-kraken-addr",
+            "bubbleId": "bb-sol-kraken",
+            "label": "Kraken's address",
+            "icon": "key",
+            "imageId": null,
+            "tags": [
+              "addr-kraken"
+            ],
+            "hue": null,
+            "description": "Kraken's own wallet: it holds the tokens behind its customers' records. Sellers deposited these.",
+            "showDescription": true,
+            "seq": 10
+          },
+          {
+            "id": "el-sol-you-addr",
+            "bubbleId": "bb-sol-you",
+            "label": "Your address",
+            "icon": "key",
+            "imageId": null,
+            "tags": [
+              "addr-you"
+            ],
+            "hue": null,
+            "description": "Your own wallet. A token here is yours on-chain, not a record at Kraken.",
+            "showDescription": true,
+            "seq": 11
+          },
+          {
+            "id": "el-rec-you-xstock-1",
+            "bubbleId": "bb-kraken-you",
+            "label": "AAPLx",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": null,
+            "seq": 14
+          },
+          {
+            "id": "el-tok-kraken-1",
+            "bubbleId": "bb-sol-kraken",
+            "label": "AAPLx",
+            "icon": "chart",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": "violet",
+            "seq": 15
+          },
+          {
+            "id": "el-tok-kraken-2",
+            "bubbleId": "bb-sol-kraken",
+            "label": "AAPLx",
+            "icon": "chart",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": "violet",
+            "seq": 16
+          },
+          {
+            "id": "el-tok-kraken-3",
+            "bubbleId": "bb-sol-kraken",
+            "label": "AAPLx",
+            "icon": "chart",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": "violet",
+            "seq": 17
+          }
+        ],
+        "links": [
+          {
+            "label": "withdraw to",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "messages": [
+              {
+                "id": "msg-withdraw-to-wallet",
+                "label": "withdraw to wallet",
+                "actions": [
+                  {
+                    "kind": "connect",
+                    "from": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "xstock",
+                        "kraken-you"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "to": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "xstock",
+                        "sol-kraken"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "label": "withdrawn as",
+                    "head": "end",
+                    "dash": "dashed",
+                    "elasticity": 0
+                  },
+                  {
+                    "kind": "move",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "xstock",
+                        "sol-kraken"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "into": "target",
+                    "leave": "nothing",
+                    "trail": false
+                  },
+                  {
+                    "kind": "restyle",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "xstock",
+                        "kraken-you"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "ghost": true
+                  }
+                ]
+              }
+            ],
+            "id": "ln-acct-withdraw",
+            "from": "el-kraken-you-acct",
+            "to": "el-sol-you-addr"
+          },
+          {
+            "label": "controls",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "messages": [],
+            "id": "ln-kraken-wallet",
+            "from": "el-kraken",
+            "to": "el-sol-kraken-addr"
+          }
+        ]
+      },
+      "camera": {
+        "x": 0,
+        "y": 320,
+        "zoom": 0.85
+      }
+    },
+    {
+      "id": "v-withdraw",
+      "name": "Withdraw",
+      "scene": {
+        "stage": {
+          "grid": true,
+          "color": null,
+          "opacity": 1
+        },
+        "bubbles": [
+          {
+            "id": "bb-kraken",
+            "title": "Kraken",
+            "hue": "violet",
+            "x": -400,
+            "y": 320,
+            "orbit": null,
+            "tags": [
+              "kraken"
+            ]
+          },
+          {
+            "id": "bb-kraken-you",
+            "title": "Your Kraken account",
+            "hue": "violet",
+            "x": -400,
+            "y": 320,
+            "orbit": {
+              "hubId": "bb-kraken"
+            },
+            "tags": [
+              "kraken-you"
+            ]
+          },
+          {
+            "id": "bb-solana",
+            "title": "Solana",
+            "hue": "green",
+            "x": 400,
+            "y": 320,
+            "orbit": null,
+            "tags": [
+              "solana"
+            ]
+          },
+          {
+            "id": "bb-sol-kraken",
+            "title": "Kraken's wallet",
+            "hue": "green",
+            "x": 400,
+            "y": 320,
+            "orbit": {
+              "hubId": "bb-solana"
+            },
+            "tags": [
+              "sol-kraken"
+            ]
+          },
+          {
+            "id": "bb-sol-you",
+            "title": "Your wallet",
+            "hue": "green",
+            "x": 400,
+            "y": 320,
+            "orbit": {
+              "hubId": "bb-solana"
+            },
+            "tags": [
+              "sol-you"
+            ]
+          }
+        ],
+        "elements": [
+          {
+            "id": "el-kraken",
+            "bubbleId": "bb-kraken",
+            "label": "Kraken",
+            "icon": "store",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken sells xStocks; it does not issue them. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+            "showDescription": true,
+            "seq": 2
+          },
+          {
+            "id": "el-kraken-you-acct",
+            "bubbleId": "bb-kraken-you",
+            "label": "Your account",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "acct-you"
+            ],
+            "hue": null,
+            "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
+            "showDescription": true,
+            "messages": [
+              {
+                "id": "msg-withdraw",
+                "label": "withdraw",
+                "actions": [
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "withdraw to wallet"
+                  }
+                ]
+              }
+            ],
+            "seq": 3
+          },
+          {
+            "id": "el-solana",
+            "bubbleId": "bb-solana",
+            "label": "Solana",
+            "icon": "globe",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "A public blockchain, and the main home of xStocks tokens (there are Ethereum versions too). A wallet is an address on the chain; a token in it belongs to whoever holds that address's key.",
+            "showDescription": true,
+            "seq": 9
+          },
+          {
+            "id": "el-sol-kraken-addr",
+            "bubbleId": "bb-sol-kraken",
+            "label": "Kraken's address",
+            "icon": "key",
+            "imageId": null,
+            "tags": [
+              "addr-kraken"
+            ],
+            "hue": null,
+            "description": "Kraken's own wallet: it holds the tokens behind its customers' records. Sellers deposited these.",
+            "showDescription": true,
+            "seq": 10
+          },
+          {
+            "id": "el-sol-you-addr",
+            "bubbleId": "bb-sol-you",
+            "label": "Your address",
+            "icon": "key",
+            "imageId": null,
+            "tags": [
+              "addr-you"
+            ],
+            "hue": null,
+            "description": "Your own wallet. A token here is yours on-chain, not a record at Kraken.",
+            "showDescription": true,
+            "seq": 11
+          },
+          {
+            "id": "el-rec-you-xstock-1",
+            "bubbleId": "bb-kraken-you",
+            "label": "AAPLx",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": null,
+            "seq": 14
+          },
+          {
+            "id": "el-tok-kraken-1",
+            "bubbleId": "bb-sol-kraken",
+            "label": "AAPLx",
+            "icon": "chart",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": "violet",
+            "seq": 15
+          },
+          {
+            "id": "el-tok-kraken-2",
+            "bubbleId": "bb-sol-kraken",
+            "label": "AAPLx",
+            "icon": "chart",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": "violet",
+            "seq": 16
+          },
+          {
+            "id": "el-tok-kraken-3",
+            "bubbleId": "bb-sol-kraken",
+            "label": "AAPLx",
+            "icon": "chart",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": "violet",
+            "seq": 17
+          }
+        ],
+        "links": [
+          {
+            "label": "withdraw to",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "messages": [
+              {
+                "id": "msg-withdraw-to-wallet",
+                "label": "withdraw to wallet",
+                "actions": [
+                  {
+                    "kind": "connect",
+                    "from": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "xstock",
+                        "kraken-you"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "to": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "xstock",
+                        "sol-kraken"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "label": "withdrawn as",
+                    "head": "end",
+                    "dash": "dashed",
+                    "elasticity": 0
+                  },
+                  {
+                    "kind": "move",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "xstock",
+                        "sol-kraken"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "into": "target",
+                    "leave": "nothing",
+                    "trail": false
+                  },
+                  {
+                    "kind": "restyle",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "xstock",
+                        "kraken-you"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "ghost": true
+                  }
+                ]
+              }
+            ],
+            "id": "ln-acct-withdraw",
+            "from": "el-kraken-you-acct",
+            "to": "el-sol-you-addr"
+          },
+          {
+            "label": "controls",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "messages": [],
+            "id": "ln-kraken-wallet",
+            "from": "el-kraken",
+            "to": "el-sol-kraken-addr"
+          }
+        ]
+      },
+      "camera": {
+        "x": 0,
+        "y": 320,
+        "zoom": 0.85
+      }
+    }
+  ]
+}

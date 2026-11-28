@@ -16,19 +16,19 @@ const element = (id, bubbleId, label, icon, tags = [], over = {}) => ({ id, bubb
 
 export const CAST = {
   bubbles: [
-    bubble('bb-you', 'You', 'teal', -660, 300, ['you']),
-    bubble('bb-kraken', 'Kraken', 'violet', -180, 300, ['kraken']),
-    bubble('bb-kraken-you', 'Your Kraken account', 'violet', -180, 300, ['kraken-you'], 'bb-kraken'),
-    bubble('bb-kraken-mm', "Seller's Kraken account", 'violet', -180, 300, ['kraken-mm'], 'bb-kraken'),
-    bubble('bb-mm', 'Market maker', 'orange', -180, -300, ['mm']),
-    bubble('bb-backed', 'Backed (issuer)', 'blue', 300, -300, ['backed']),
-    bubble('bb-alpaca', 'Alpaca (custodian)', 'amber', 780, -300, ['alpaca']),
-    bubble('bb-alpaca-backed', "Backed's custody account", 'amber', 780, -300, ['custody'], 'bb-alpaca'),
-    bubble('bb-solana', 'Solana', 'green', 300, 300, ['solana']),
-    bubble('bb-sol-kraken', "Kraken's wallet", 'green', 300, 300, ['sol-kraken'], 'bb-solana'),
-    bubble('bb-sol-you', 'Your wallet', 'green', 300, 300, ['sol-you'], 'bb-solana'),
-    bubble('bb-sol-mm', "Market maker's wallet", 'green', 300, 300, ['sol-mm'], 'bb-solana'),
-    bubble('bb-ethereum', 'Ethereum', 'slate', 780, 300, ['ethereum']),
+    bubble('bb-you', 'You', 'teal', -940, 320, ['you']),
+    bubble('bb-kraken', 'Kraken', 'violet', -400, 320, ['kraken']),
+    bubble('bb-kraken-you', 'Your Kraken account', 'violet', -400, 320, ['kraken-you'], 'bb-kraken'),
+    bubble('bb-kraken-mm', "Seller's Kraken account", 'violet', -400, 320, ['kraken-mm'], 'bb-kraken'),
+    bubble('bb-mm', 'Market maker', 'orange', -400, -340, ['mm']),
+    bubble('bb-backed', 'Backed (issuer)', 'blue', 220, -340, ['backed']),
+    bubble('bb-alpaca', 'Alpaca (custodian)', 'amber', 780, -340, ['alpaca']),
+    bubble('bb-alpaca-backed', "Backed's custody account", 'amber', 780, -340, ['custody'], 'bb-alpaca'),
+    bubble('bb-solana', 'Solana', 'green', 400, 320, ['solana']),
+    bubble('bb-sol-kraken', "Kraken's wallet", 'green', 400, 320, ['sol-kraken'], 'bb-solana'),
+    bubble('bb-sol-you', 'Your wallet', 'green', 400, 320, ['sol-you'], 'bb-solana'),
+    bubble('bb-sol-mm', "Market maker's wallet", 'green', 400, 320, ['sol-mm'], 'bb-solana'),
+    bubble('bb-ethereum', 'Ethereum', 'slate', 940, 320, ['ethereum']),
   ],
   elements: [
     element('el-you', 'bb-you', 'You', 'user', [], {
@@ -39,7 +39,10 @@ export const CAST = {
       ],
     }),
     element('el-kraken', 'bb-kraken', 'Kraken', 'store', [], say(`An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken sells xStocks; it does not issue them. ${SOURCES}`)),
-    element('el-kraken-you-acct', 'bb-kraken-you', 'Your account', 'doc', ['acct-you'], say("Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token.")),
+    element('el-kraken-you-acct', 'bb-kraken-you', 'Your account', 'doc', ['acct-you'], {
+      ...say("Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet."),
+      messages: [msg('msg-withdraw', 'withdraw', [{ kind: 'send', from: { kind: 'source' }, message: 'withdraw to wallet' }])],
+    }),
     element('el-kraken-mm-acct', 'bb-kraken-mm', "Seller's account", 'doc', ['acct-mm'], say("A seller's account in Kraken's ledger, here the market maker's.")),
     element('el-mm', 'bb-mm', 'Market maker', 'users', [], {
       ...say('A professional firm. Firms like this mint and redeem xStocks directly with the issuer (reportedly only vetted firms can) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx.'),
@@ -60,6 +63,15 @@ export const CAST = {
       msg('msg-pay-broker', 'pay broker', [
         { kind: 'move', which: q(['usd', 'backed']), into: 'target', leave: 'nothing', trail: false },
         { kind: 'send', from: { kind: 'source' }, message: 'buy share' },
+      ]),
+    ] }),
+    newLink({ id: 'ln-acct-withdraw', from: 'el-kraken-you-acct', to: 'el-sol-you-addr', label: 'withdraw to', messages: [
+      // The real token moves (keeping any "backs" line); the record Kraken no longer owes you ghosts out.
+      // No record left means step 1 has nothing to do, so a second press stops there.
+      msg('msg-withdraw-to-wallet', 'withdraw to wallet', [
+        { kind: 'connect', from: q(['xstock', 'kraken-you']), to: q(['xstock', 'sol-kraken']), label: 'withdrawn as', head: 'end', dash: 'dashed', elasticity: 0 },
+        { kind: 'move', which: q(['xstock', 'sol-kraken']), into: 'target', leave: 'nothing', trail: false },
+        { kind: 'restyle', which: q(['xstock', 'kraken-you']), ghost: true },
       ]),
     ] }),
     newLink({ id: 'ln-mm-backed', from: 'el-mm', to: 'el-backed', label: 'subscribes with', messages: [
@@ -132,7 +144,7 @@ export function buildDecks() {
   const everyone = CAST.bubbles.map((b) => b.id);
   return {
     'xstocks-cast': deck([], [
-      ["v-who", "Who's who", everyone, { x: 60, y: 0, zoom: 0.55 }],
+      ["v-who", "Who's who", everyone, { x: 0, y: 0, zoom: 0.46 }],
       ['v-you', 'You', everyone, on('bb-you')],
       ['v-kraken', 'Kraken: the exchange', everyone, on('bb-kraken', 1.1)],
       ['v-mm', 'A market maker', everyone, on('bb-mm')],
@@ -147,6 +159,15 @@ export function buildDecks() {
       ['v-custodian', 'Shares are held at a custodian', ['bb-mm', 'bb-backed', ...withSatellites('bb-alpaca')], between('bb-mm', 'bb-alpaca', 0.8)],
       ['v-chain', 'Tokens live on Solana', ['bb-mm', 'bb-backed', ...withSatellites('bb-alpaca'), 'bb-solana', 'bb-sol-mm'], { x: 300, y: 0, zoom: 0.62 }],
       ['v-mint', 'Mint one', ['bb-mm', 'bb-backed', ...withSatellites('bb-alpaca'), 'bb-solana', 'bb-sol-mm'], { x: 300, y: 0, zoom: 0.62 }],
+    ]),
+    'withdraw-xstock': deck([
+      record('el-rec-you-xstock-1', 'bb-kraken-you', 'AAPLx', 'xstock'),
+      ...[1, 2, 3].map((i) => token(`el-tok-kraken-${i}`, 'bb-sol-kraken')),
+    ], [
+      ['v-claim', 'Your claim at Kraken', ['bb-kraken', 'bb-kraken-you'], on('bb-kraken', 1.3)],
+      ['v-tokens', 'Kraken holds the tokens', ['bb-kraken', 'bb-kraken-you', 'bb-solana', 'bb-sol-kraken'], between('bb-kraken', 'bb-solana', 0.85)],
+      ['v-wallet', 'Your own wallet', ['bb-kraken', 'bb-kraken-you', 'bb-solana', 'bb-sol-kraken', 'bb-sol-you'], between('bb-kraken', 'bb-solana', 0.85)],
+      ['v-withdraw', 'Withdraw', ['bb-kraken', 'bb-kraken-you', 'bb-solana', 'bb-sol-kraken', 'bb-sol-you'], between('bb-kraken', 'bb-solana', 0.85)],
     ]),
     'buy-xstock': deck([
       cash('el-usd-you-1', 'bb-you'),

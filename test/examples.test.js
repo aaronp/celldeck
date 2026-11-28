@@ -73,3 +73,16 @@ test('minting twice backs each token with its own share', () => {
   assert.equal(new Set(backs.map((l) => l.from)).size, 2);
   assert.equal(new Set(backs.map((l) => l.to)).size, 2);
 });
+
+test('withdrawing: the real token moves to your wallet, your record ghosts, a line joins them; twice is refused', () => {
+  const d = decks['withdraw-xstock'];
+  const acct = { kind: 'element', id: 'el-kraken-you-acct' };
+  const s = play(d.scene, acct, actionId(d.scene, 'el-kraken-you-acct', 'withdraw'));
+  assert.equal(inBubble(s, 'bb-sol-you', 'xstock'), 1);
+  assert.equal(inBubble(s, 'bb-sol-kraken', 'xstock'), inBubble(d.scene, 'bb-sol-kraken', 'xstock') - 1);
+  const moved = s.elements.find((e) => e.bubbleId === 'bb-sol-you' && e.tags.includes('xstock'));
+  assert.ok(d.scene.elements.some((e) => e.id === moved.id), 'the token that landed is one that was in Kraken\'s wallet');
+  assert.equal(s.elements.find((e) => e.id === 'el-rec-you-xstock-1').ghost, true);
+  assert.ok(s.links.some((l) => l.label === 'withdrawn as' && l.from === 'el-rec-you-xstock-1' && l.to === moved.id));
+  assert.throws(() => play(s, acct, actionId(s, 'el-kraken-you-acct', 'withdraw')), UserError);
+});
