@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { EMPTY_DECK, ICONS, UserError, applyCommand, whichOf, describeSelector, resolveSelector, pickElements, fillAction, parseTags, parseFields, actionTexts } from '../lib/core.js';
+import { EMPTY_DECK, ICONS, UserError, applyCommand, whichOf, describeSelector, resolveSelector, pickElements, fillAction, parseTags, parseFields, actionTexts, newElement, parseOrThrow, SelectorSchema } from '../lib/core.js';
 
 const scene = EMPTY_DECK.scene;
 const link = { id: 'l', from: 'el-ui', to: 'el-identity' };
@@ -139,4 +139,23 @@ test('a step with nothing to do stops the steps after it; earlier steps stay don
   assert.equal(byId(after, 'wallet').bubbleId, 'dev');
   assert.equal(r.notes.length, 1);
   assert.match(r.notes[0], /nothing matched/);
+});
+
+// ---- how many ----
+test('a counted query picks the oldest matches first', () => {
+  let s = applyCommand(scene, { type: 'addElement', bubbleId: 'bb-app', element: newElement({ id: 'n1', label: 'coin' }) });
+  s = applyCommand(s, { type: 'addElement', bubbleId: 'bb-app', element: newElement({ id: 'n2', label: 'coin' }) });
+  s = applyCommand(s, { type: 'moveElement', id: 'n1', toBubbleId: 'bb-app', cell: 1 }); // re-homing appends n1 to the end of scene.elements; age must win
+  assert.deepEqual(s.elements.filter((e) => e.label === 'coin').map((e) => e.id), ['n2', 'n1']);
+  assert.deepEqual(resolveSelector(s, { ...query('coin'), count: 1 }, link), ['n1']);
+  assert.deepEqual(resolveSelector(s, { ...query('coin'), count: 5 }, link), ['n1', 'n2']);
+  assert.deepEqual(resolveSelector(s, query('coin'), link), ['n1', 'n2']);
+});
+test('describeSelector names the count', () => {
+  assert.equal(describeSelector({ ...query('db'), count: 1 }), 'first “db”');
+  assert.equal(describeSelector({ ...query('', ['x']), count: 3 }), 'first 3 #x');
+});
+test('a query count must be at least 1', () => {
+  assert.throws(() => parseOrThrow(SelectorSchema, { ...query('db'), count: 0 }, 'Selector'));
+  parseOrThrow(SelectorSchema, { ...query('db'), count: 2 }, 'Selector');
 });

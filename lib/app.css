@@ -316,3 +316,4 @@ body.cmd-held .mn { text-decoration: underline; text-underline-offset: 3px; text
 @media (max-width: 760px) { .app.insp-off { grid-template-columns: minmax(0, 1fr); } .app.insp-off .insptop svg { transform: rotate(-90deg); } }
 #inspToggle[aria-pressed="true"] { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .hud { transition: none; } }
+.manyrow { display: flex; gap: 8px; align-items: center; } .manyrow .seg { flex: 1; } .manyrow input[type=number] { width: 4.5em; }
