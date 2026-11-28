@@ -127,3 +127,16 @@ test('resending a ghost move: the twin never arrives ghosted', () => {
   assert.equal(twins.length, 2);
   assert.ok(twins.every((e) => !e.ghost), JSON.stringify(twins));
 });
+
+test('a step with nothing to do stops the steps after it; earlier steps stay done', () => {
+  // step 1 moves key; step 2 matches nothing; step 3 would move wallet
+  const q = (t) => ({ kind: 'query', q: t, tags: [], icons: [] });
+  const msg = { id: 'm', label: 'publish', actions: [mv(), mv({ which: q('zzz-none') }), mv({ which: q('wallet') })] };
+  const s = applyCommand(base, { type: 'addLink', link: { id: 'k2a', from: 'key', to: 'accounts', label: '', head: 'end', dash: 'solid', elasticity: 0, tags: [], messages: [msg] } });
+  const r = messageCommand(s, createRuntime(s, { x: 0, y: 0, zoom: 1 }), 'k2a', 'm', 's');
+  const after = applyCommand(s, r.cmd);
+  assert.equal(byId(after, 'key').bubbleId, 'chain');
+  assert.equal(byId(after, 'wallet').bubbleId, 'dev');
+  assert.equal(r.notes.length, 1);
+  assert.match(r.notes[0], /nothing matched/);
+});

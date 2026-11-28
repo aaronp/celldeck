@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { EMPTY_DECK, ICONS, applyCommand, createRuntime, describeAction, fillAction, fillText, messageCommand, parseDeck, resolveSelector } from '../lib/core.js';
+import { EMPTY_DECK, ICONS, UserError, applyCommand, createRuntime, describeAction, fillAction, fillText, messageCommand, parseDeck, resolveSelector } from '../lib/core.js';
 
 test('fillText replaces known $fields, keeps unknown ones, and turns $$ into $', () => {
   assert.equal(fillText('$foo-$bar costs $$5 ($nope)', { foo: 'a', bar: 'b' }), 'a-b costs $5 ($nope)');
@@ -32,11 +32,9 @@ test('sent values fill the steps, and a send step maps them onto the next messag
   assert.equal(next.cmd.cmds[0].element.label, 'got Auth');
 });
 
-test('a value that makes a bad tag skips that step with a note instead of failing the message', () => {
-  const r = messageCommand(scene, rt, 'l1', 'm1', 's', { foo: 'x', bar: 'Not a tag!' });
-  assert.equal(r.cmd.cmds.length, 0);
-  assert.match(r.notes[0], /not a usable tag/);
-  assert.equal(r.sends.length, 1);
+test('a value that makes a bad tag stops the message there, with the reason', () => {
+  // The bad-tag step has nothing it can do, so the send after it does not run either.
+  assert.throws(() => messageCommand(scene, rt, 'l1', 'm1', 's', { foo: 'x', bar: 'Not a tag!' }), (e) => e instanceof UserError && /not a usable tag/.test(e.message));
 });
 
 test('an add step whose label fills to nothing is refused', () => {
