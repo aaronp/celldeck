@@ -257,8 +257,23 @@
         "imageId": null,
         "tags": [],
         "hue": null,
-        "description": "A professional firm. Firms like this mint and redeem xStocks directly with the issuer (reportedly only vetted firms can) and sell them on exchanges.",
+        "description": "A professional firm. Firms like this mint and redeem xStocks directly with the issuer (reportedly only vetted firms can) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx.",
         "showDescription": true,
+        "messages": [
+          {
+            "id": "msg-subscribe",
+            "label": "subscribe",
+            "actions": [
+              {
+                "kind": "send",
+                "from": {
+                  "kind": "source"
+                },
+                "message": "pay for shares"
+              }
+            ]
+          }
+        ],
         "seq": 5
       },
       {
@@ -369,10 +384,171 @@
         "dash": "solid",
         "elasticity": 0,
         "tags": [],
-        "messages": [],
+        "messages": [
+          {
+            "id": "msg-pay-broker",
+            "label": "pay broker",
+            "actions": [
+              {
+                "kind": "move",
+                "which": {
+                  "kind": "query",
+                  "q": "",
+                  "tags": [
+                    "usd",
+                    "backed"
+                  ],
+                  "icons": [],
+                  "count": 1
+                },
+                "into": "target",
+                "leave": "nothing",
+                "trail": false
+              },
+              {
+                "kind": "send",
+                "from": {
+                  "kind": "source"
+                },
+                "message": "buy share"
+              }
+            ]
+          }
+        ],
         "id": "ln-backed-alpaca",
         "from": "el-backed",
         "to": "el-alpaca"
+      },
+      {
+        "label": "subscribes with",
+        "head": "end",
+        "dash": "solid",
+        "elasticity": 0,
+        "tags": [],
+        "messages": [
+          {
+            "id": "msg-pay-for-shares",
+            "label": "pay for shares",
+            "actions": [
+              {
+                "kind": "move",
+                "which": {
+                  "kind": "query",
+                  "q": "",
+                  "tags": [
+                    "usd",
+                    "mm"
+                  ],
+                  "icons": [],
+                  "count": 1
+                },
+                "into": "target",
+                "leave": "nothing",
+                "trail": false
+              },
+              {
+                "kind": "send",
+                "from": {
+                  "kind": "target"
+                },
+                "message": "pay broker"
+              }
+            ]
+          }
+        ],
+        "id": "ln-mm-backed",
+        "from": "el-mm",
+        "to": "el-backed"
+      },
+      {
+        "label": "buys shares into",
+        "head": "end",
+        "dash": "solid",
+        "elasticity": 0,
+        "tags": [],
+        "messages": [
+          {
+            "id": "msg-buy-share",
+            "label": "buy share",
+            "actions": [
+              {
+                "kind": "add",
+                "label": "AAPL share",
+                "icon": "apple",
+                "tags": [
+                  "share"
+                ],
+                "hue": "amber"
+              },
+              {
+                "kind": "send",
+                "from": {
+                  "kind": "source"
+                },
+                "message": "mint"
+              }
+            ]
+          }
+        ],
+        "id": "ln-backed-custody",
+        "from": "el-backed",
+        "to": "el-custody-acct"
+      },
+      {
+        "label": "mints to",
+        "head": "end",
+        "dash": "solid",
+        "elasticity": 0,
+        "tags": [],
+        "messages": [
+          {
+            "id": "msg-mint",
+            "label": "mint",
+            "actions": [
+              {
+                "kind": "add",
+                "label": "AAPLx",
+                "icon": "chart",
+                "tags": [
+                  "xstock"
+                ],
+                "hue": "violet"
+              },
+              {
+                "kind": "connect",
+                "from": {
+                  "kind": "query",
+                  "q": "",
+                  "tags": [
+                    "share",
+                    "custody"
+                  ],
+                  "icons": [],
+                  "count": 1,
+                  "order": "newest"
+                },
+                "to": {
+                  "kind": "query",
+                  "q": "",
+                  "tags": [
+                    "xstock",
+                    "sol-mm"
+                  ],
+                  "icons": [],
+                  "count": 1,
+                  "order": "newest"
+                },
+                "label": "backs",
+                "head": "end",
+                "dash": "dashed",
+                "elasticity": 0
+              }
+            ]
+          }
+        ],
+        "id": "ln-backed-mmaddr",
+        "from": "el-backed",
+        "to": "el-sol-mm-addr"
       },
       {
         "label": "mints AAPLx on",
@@ -817,8 +993,23 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "A professional firm. Firms like this mint and redeem xStocks directly with the issuer (reportedly only vetted firms can) and sell them on exchanges.",
+            "description": "A professional firm. Firms like this mint and redeem xStocks directly with the issuer (reportedly only vetted firms can) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx.",
             "showDescription": true,
+            "messages": [
+              {
+                "id": "msg-subscribe",
+                "label": "subscribe",
+                "actions": [
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "pay for shares"
+                  }
+                ]
+              }
+            ],
             "seq": 5
           },
           {
@@ -929,10 +1120,171 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
+            "messages": [
+              {
+                "id": "msg-pay-broker",
+                "label": "pay broker",
+                "actions": [
+                  {
+                    "kind": "move",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "usd",
+                        "backed"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "into": "target",
+                    "leave": "nothing",
+                    "trail": false
+                  },
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "buy share"
+                  }
+                ]
+              }
+            ],
             "id": "ln-backed-alpaca",
             "from": "el-backed",
             "to": "el-alpaca"
+          },
+          {
+            "label": "subscribes with",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "messages": [
+              {
+                "id": "msg-pay-for-shares",
+                "label": "pay for shares",
+                "actions": [
+                  {
+                    "kind": "move",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "usd",
+                        "mm"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "into": "target",
+                    "leave": "nothing",
+                    "trail": false
+                  },
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "target"
+                    },
+                    "message": "pay broker"
+                  }
+                ]
+              }
+            ],
+            "id": "ln-mm-backed",
+            "from": "el-mm",
+            "to": "el-backed"
+          },
+          {
+            "label": "buys shares into",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "messages": [
+              {
+                "id": "msg-buy-share",
+                "label": "buy share",
+                "actions": [
+                  {
+                    "kind": "add",
+                    "label": "AAPL share",
+                    "icon": "apple",
+                    "tags": [
+                      "share"
+                    ],
+                    "hue": "amber"
+                  },
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "mint"
+                  }
+                ]
+              }
+            ],
+            "id": "ln-backed-custody",
+            "from": "el-backed",
+            "to": "el-custody-acct"
+          },
+          {
+            "label": "mints to",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "messages": [
+              {
+                "id": "msg-mint",
+                "label": "mint",
+                "actions": [
+                  {
+                    "kind": "add",
+                    "label": "AAPLx",
+                    "icon": "chart",
+                    "tags": [
+                      "xstock"
+                    ],
+                    "hue": "violet"
+                  },
+                  {
+                    "kind": "connect",
+                    "from": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "share",
+                        "custody"
+                      ],
+                      "icons": [],
+                      "count": 1,
+                      "order": "newest"
+                    },
+                    "to": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "xstock",
+                        "sol-mm"
+                      ],
+                      "icons": [],
+                      "count": 1,
+                      "order": "newest"
+                    },
+                    "label": "backs",
+                    "head": "end",
+                    "dash": "dashed",
+                    "elasticity": 0
+                  }
+                ]
+              }
+            ],
+            "id": "ln-backed-mmaddr",
+            "from": "el-backed",
+            "to": "el-sol-mm-addr"
           },
           {
             "label": "mints AAPLx on",
@@ -1377,8 +1729,23 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "A professional firm. Firms like this mint and redeem xStocks directly with the issuer (reportedly only vetted firms can) and sell them on exchanges.",
+            "description": "A professional firm. Firms like this mint and redeem xStocks directly with the issuer (reportedly only vetted firms can) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx.",
             "showDescription": true,
+            "messages": [
+              {
+                "id": "msg-subscribe",
+                "label": "subscribe",
+                "actions": [
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "pay for shares"
+                  }
+                ]
+              }
+            ],
             "seq": 5
           },
           {
@@ -1489,10 +1856,171 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
+            "messages": [
+              {
+                "id": "msg-pay-broker",
+                "label": "pay broker",
+                "actions": [
+                  {
+                    "kind": "move",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "usd",
+                        "backed"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "into": "target",
+                    "leave": "nothing",
+                    "trail": false
+                  },
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "buy share"
+                  }
+                ]
+              }
+            ],
             "id": "ln-backed-alpaca",
             "from": "el-backed",
             "to": "el-alpaca"
+          },
+          {
+            "label": "subscribes with",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "messages": [
+              {
+                "id": "msg-pay-for-shares",
+                "label": "pay for shares",
+                "actions": [
+                  {
+                    "kind": "move",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "usd",
+                        "mm"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "into": "target",
+                    "leave": "nothing",
+                    "trail": false
+                  },
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "target"
+                    },
+                    "message": "pay broker"
+                  }
+                ]
+              }
+            ],
+            "id": "ln-mm-backed",
+            "from": "el-mm",
+            "to": "el-backed"
+          },
+          {
+            "label": "buys shares into",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "messages": [
+              {
+                "id": "msg-buy-share",
+                "label": "buy share",
+                "actions": [
+                  {
+                    "kind": "add",
+                    "label": "AAPL share",
+                    "icon": "apple",
+                    "tags": [
+                      "share"
+                    ],
+                    "hue": "amber"
+                  },
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "mint"
+                  }
+                ]
+              }
+            ],
+            "id": "ln-backed-custody",
+            "from": "el-backed",
+            "to": "el-custody-acct"
+          },
+          {
+            "label": "mints to",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "messages": [
+              {
+                "id": "msg-mint",
+                "label": "mint",
+                "actions": [
+                  {
+                    "kind": "add",
+                    "label": "AAPLx",
+                    "icon": "chart",
+                    "tags": [
+                      "xstock"
+                    ],
+                    "hue": "violet"
+                  },
+                  {
+                    "kind": "connect",
+                    "from": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "share",
+                        "custody"
+                      ],
+                      "icons": [],
+                      "count": 1,
+                      "order": "newest"
+                    },
+                    "to": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "xstock",
+                        "sol-mm"
+                      ],
+                      "icons": [],
+                      "count": 1,
+                      "order": "newest"
+                    },
+                    "label": "backs",
+                    "head": "end",
+                    "dash": "dashed",
+                    "elasticity": 0
+                  }
+                ]
+              }
+            ],
+            "id": "ln-backed-mmaddr",
+            "from": "el-backed",
+            "to": "el-sol-mm-addr"
           },
           {
             "label": "mints AAPLx on",
@@ -1937,8 +2465,23 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "A professional firm. Firms like this mint and redeem xStocks directly with the issuer (reportedly only vetted firms can) and sell them on exchanges.",
+            "description": "A professional firm. Firms like this mint and redeem xStocks directly with the issuer (reportedly only vetted firms can) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx.",
             "showDescription": true,
+            "messages": [
+              {
+                "id": "msg-subscribe",
+                "label": "subscribe",
+                "actions": [
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "pay for shares"
+                  }
+                ]
+              }
+            ],
             "seq": 5
           },
           {
@@ -2049,10 +2592,171 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
+            "messages": [
+              {
+                "id": "msg-pay-broker",
+                "label": "pay broker",
+                "actions": [
+                  {
+                    "kind": "move",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "usd",
+                        "backed"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "into": "target",
+                    "leave": "nothing",
+                    "trail": false
+                  },
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "buy share"
+                  }
+                ]
+              }
+            ],
             "id": "ln-backed-alpaca",
             "from": "el-backed",
             "to": "el-alpaca"
+          },
+          {
+            "label": "subscribes with",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "messages": [
+              {
+                "id": "msg-pay-for-shares",
+                "label": "pay for shares",
+                "actions": [
+                  {
+                    "kind": "move",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "usd",
+                        "mm"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "into": "target",
+                    "leave": "nothing",
+                    "trail": false
+                  },
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "target"
+                    },
+                    "message": "pay broker"
+                  }
+                ]
+              }
+            ],
+            "id": "ln-mm-backed",
+            "from": "el-mm",
+            "to": "el-backed"
+          },
+          {
+            "label": "buys shares into",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "messages": [
+              {
+                "id": "msg-buy-share",
+                "label": "buy share",
+                "actions": [
+                  {
+                    "kind": "add",
+                    "label": "AAPL share",
+                    "icon": "apple",
+                    "tags": [
+                      "share"
+                    ],
+                    "hue": "amber"
+                  },
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "mint"
+                  }
+                ]
+              }
+            ],
+            "id": "ln-backed-custody",
+            "from": "el-backed",
+            "to": "el-custody-acct"
+          },
+          {
+            "label": "mints to",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "messages": [
+              {
+                "id": "msg-mint",
+                "label": "mint",
+                "actions": [
+                  {
+                    "kind": "add",
+                    "label": "AAPLx",
+                    "icon": "chart",
+                    "tags": [
+                      "xstock"
+                    ],
+                    "hue": "violet"
+                  },
+                  {
+                    "kind": "connect",
+                    "from": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "share",
+                        "custody"
+                      ],
+                      "icons": [],
+                      "count": 1,
+                      "order": "newest"
+                    },
+                    "to": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "xstock",
+                        "sol-mm"
+                      ],
+                      "icons": [],
+                      "count": 1,
+                      "order": "newest"
+                    },
+                    "label": "backs",
+                    "head": "end",
+                    "dash": "dashed",
+                    "elasticity": 0
+                  }
+                ]
+              }
+            ],
+            "id": "ln-backed-mmaddr",
+            "from": "el-backed",
+            "to": "el-sol-mm-addr"
           },
           {
             "label": "mints AAPLx on",
@@ -2497,8 +3201,23 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "A professional firm. Firms like this mint and redeem xStocks directly with the issuer (reportedly only vetted firms can) and sell them on exchanges.",
+            "description": "A professional firm. Firms like this mint and redeem xStocks directly with the issuer (reportedly only vetted firms can) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx.",
             "showDescription": true,
+            "messages": [
+              {
+                "id": "msg-subscribe",
+                "label": "subscribe",
+                "actions": [
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "pay for shares"
+                  }
+                ]
+              }
+            ],
             "seq": 5
           },
           {
@@ -2609,10 +3328,171 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
+            "messages": [
+              {
+                "id": "msg-pay-broker",
+                "label": "pay broker",
+                "actions": [
+                  {
+                    "kind": "move",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "usd",
+                        "backed"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "into": "target",
+                    "leave": "nothing",
+                    "trail": false
+                  },
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "buy share"
+                  }
+                ]
+              }
+            ],
             "id": "ln-backed-alpaca",
             "from": "el-backed",
             "to": "el-alpaca"
+          },
+          {
+            "label": "subscribes with",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "messages": [
+              {
+                "id": "msg-pay-for-shares",
+                "label": "pay for shares",
+                "actions": [
+                  {
+                    "kind": "move",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "usd",
+                        "mm"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "into": "target",
+                    "leave": "nothing",
+                    "trail": false
+                  },
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "target"
+                    },
+                    "message": "pay broker"
+                  }
+                ]
+              }
+            ],
+            "id": "ln-mm-backed",
+            "from": "el-mm",
+            "to": "el-backed"
+          },
+          {
+            "label": "buys shares into",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "messages": [
+              {
+                "id": "msg-buy-share",
+                "label": "buy share",
+                "actions": [
+                  {
+                    "kind": "add",
+                    "label": "AAPL share",
+                    "icon": "apple",
+                    "tags": [
+                      "share"
+                    ],
+                    "hue": "amber"
+                  },
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "mint"
+                  }
+                ]
+              }
+            ],
+            "id": "ln-backed-custody",
+            "from": "el-backed",
+            "to": "el-custody-acct"
+          },
+          {
+            "label": "mints to",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "messages": [
+              {
+                "id": "msg-mint",
+                "label": "mint",
+                "actions": [
+                  {
+                    "kind": "add",
+                    "label": "AAPLx",
+                    "icon": "chart",
+                    "tags": [
+                      "xstock"
+                    ],
+                    "hue": "violet"
+                  },
+                  {
+                    "kind": "connect",
+                    "from": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "share",
+                        "custody"
+                      ],
+                      "icons": [],
+                      "count": 1,
+                      "order": "newest"
+                    },
+                    "to": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "xstock",
+                        "sol-mm"
+                      ],
+                      "icons": [],
+                      "count": 1,
+                      "order": "newest"
+                    },
+                    "label": "backs",
+                    "head": "end",
+                    "dash": "dashed",
+                    "elasticity": 0
+                  }
+                ]
+              }
+            ],
+            "id": "ln-backed-mmaddr",
+            "from": "el-backed",
+            "to": "el-sol-mm-addr"
           },
           {
             "label": "mints AAPLx on",
@@ -3057,8 +3937,23 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "A professional firm. Firms like this mint and redeem xStocks directly with the issuer (reportedly only vetted firms can) and sell them on exchanges.",
+            "description": "A professional firm. Firms like this mint and redeem xStocks directly with the issuer (reportedly only vetted firms can) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx.",
             "showDescription": true,
+            "messages": [
+              {
+                "id": "msg-subscribe",
+                "label": "subscribe",
+                "actions": [
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "pay for shares"
+                  }
+                ]
+              }
+            ],
             "seq": 5
           },
           {
@@ -3169,10 +4064,171 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
+            "messages": [
+              {
+                "id": "msg-pay-broker",
+                "label": "pay broker",
+                "actions": [
+                  {
+                    "kind": "move",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "usd",
+                        "backed"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "into": "target",
+                    "leave": "nothing",
+                    "trail": false
+                  },
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "buy share"
+                  }
+                ]
+              }
+            ],
             "id": "ln-backed-alpaca",
             "from": "el-backed",
             "to": "el-alpaca"
+          },
+          {
+            "label": "subscribes with",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "messages": [
+              {
+                "id": "msg-pay-for-shares",
+                "label": "pay for shares",
+                "actions": [
+                  {
+                    "kind": "move",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "usd",
+                        "mm"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "into": "target",
+                    "leave": "nothing",
+                    "trail": false
+                  },
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "target"
+                    },
+                    "message": "pay broker"
+                  }
+                ]
+              }
+            ],
+            "id": "ln-mm-backed",
+            "from": "el-mm",
+            "to": "el-backed"
+          },
+          {
+            "label": "buys shares into",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "messages": [
+              {
+                "id": "msg-buy-share",
+                "label": "buy share",
+                "actions": [
+                  {
+                    "kind": "add",
+                    "label": "AAPL share",
+                    "icon": "apple",
+                    "tags": [
+                      "share"
+                    ],
+                    "hue": "amber"
+                  },
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "mint"
+                  }
+                ]
+              }
+            ],
+            "id": "ln-backed-custody",
+            "from": "el-backed",
+            "to": "el-custody-acct"
+          },
+          {
+            "label": "mints to",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "messages": [
+              {
+                "id": "msg-mint",
+                "label": "mint",
+                "actions": [
+                  {
+                    "kind": "add",
+                    "label": "AAPLx",
+                    "icon": "chart",
+                    "tags": [
+                      "xstock"
+                    ],
+                    "hue": "violet"
+                  },
+                  {
+                    "kind": "connect",
+                    "from": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "share",
+                        "custody"
+                      ],
+                      "icons": [],
+                      "count": 1,
+                      "order": "newest"
+                    },
+                    "to": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "xstock",
+                        "sol-mm"
+                      ],
+                      "icons": [],
+                      "count": 1,
+                      "order": "newest"
+                    },
+                    "label": "backs",
+                    "head": "end",
+                    "dash": "dashed",
+                    "elasticity": 0
+                  }
+                ]
+              }
+            ],
+            "id": "ln-backed-mmaddr",
+            "from": "el-backed",
+            "to": "el-sol-mm-addr"
           },
           {
             "label": "mints AAPLx on",
@@ -3617,8 +4673,23 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "A professional firm. Firms like this mint and redeem xStocks directly with the issuer (reportedly only vetted firms can) and sell them on exchanges.",
+            "description": "A professional firm. Firms like this mint and redeem xStocks directly with the issuer (reportedly only vetted firms can) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx.",
             "showDescription": true,
+            "messages": [
+              {
+                "id": "msg-subscribe",
+                "label": "subscribe",
+                "actions": [
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "pay for shares"
+                  }
+                ]
+              }
+            ],
             "seq": 5
           },
           {
@@ -3729,10 +4800,171 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
+            "messages": [
+              {
+                "id": "msg-pay-broker",
+                "label": "pay broker",
+                "actions": [
+                  {
+                    "kind": "move",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "usd",
+                        "backed"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "into": "target",
+                    "leave": "nothing",
+                    "trail": false
+                  },
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "buy share"
+                  }
+                ]
+              }
+            ],
             "id": "ln-backed-alpaca",
             "from": "el-backed",
             "to": "el-alpaca"
+          },
+          {
+            "label": "subscribes with",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "messages": [
+              {
+                "id": "msg-pay-for-shares",
+                "label": "pay for shares",
+                "actions": [
+                  {
+                    "kind": "move",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "usd",
+                        "mm"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "into": "target",
+                    "leave": "nothing",
+                    "trail": false
+                  },
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "target"
+                    },
+                    "message": "pay broker"
+                  }
+                ]
+              }
+            ],
+            "id": "ln-mm-backed",
+            "from": "el-mm",
+            "to": "el-backed"
+          },
+          {
+            "label": "buys shares into",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "messages": [
+              {
+                "id": "msg-buy-share",
+                "label": "buy share",
+                "actions": [
+                  {
+                    "kind": "add",
+                    "label": "AAPL share",
+                    "icon": "apple",
+                    "tags": [
+                      "share"
+                    ],
+                    "hue": "amber"
+                  },
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "mint"
+                  }
+                ]
+              }
+            ],
+            "id": "ln-backed-custody",
+            "from": "el-backed",
+            "to": "el-custody-acct"
+          },
+          {
+            "label": "mints to",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "messages": [
+              {
+                "id": "msg-mint",
+                "label": "mint",
+                "actions": [
+                  {
+                    "kind": "add",
+                    "label": "AAPLx",
+                    "icon": "chart",
+                    "tags": [
+                      "xstock"
+                    ],
+                    "hue": "violet"
+                  },
+                  {
+                    "kind": "connect",
+                    "from": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "share",
+                        "custody"
+                      ],
+                      "icons": [],
+                      "count": 1,
+                      "order": "newest"
+                    },
+                    "to": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "xstock",
+                        "sol-mm"
+                      ],
+                      "icons": [],
+                      "count": 1,
+                      "order": "newest"
+                    },
+                    "label": "backs",
+                    "head": "end",
+                    "dash": "dashed",
+                    "elasticity": 0
+                  }
+                ]
+              }
+            ],
+            "id": "ln-backed-mmaddr",
+            "from": "el-backed",
+            "to": "el-sol-mm-addr"
           },
           {
             "label": "mints AAPLx on",
@@ -4177,8 +5409,23 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "A professional firm. Firms like this mint and redeem xStocks directly with the issuer (reportedly only vetted firms can) and sell them on exchanges.",
+            "description": "A professional firm. Firms like this mint and redeem xStocks directly with the issuer (reportedly only vetted firms can) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx.",
             "showDescription": true,
+            "messages": [
+              {
+                "id": "msg-subscribe",
+                "label": "subscribe",
+                "actions": [
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "pay for shares"
+                  }
+                ]
+              }
+            ],
             "seq": 5
           },
           {
@@ -4289,10 +5536,171 @@
             "dash": "solid",
             "elasticity": 0,
             "tags": [],
-            "messages": [],
+            "messages": [
+              {
+                "id": "msg-pay-broker",
+                "label": "pay broker",
+                "actions": [
+                  {
+                    "kind": "move",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "usd",
+                        "backed"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "into": "target",
+                    "leave": "nothing",
+                    "trail": false
+                  },
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "buy share"
+                  }
+                ]
+              }
+            ],
             "id": "ln-backed-alpaca",
             "from": "el-backed",
             "to": "el-alpaca"
+          },
+          {
+            "label": "subscribes with",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "messages": [
+              {
+                "id": "msg-pay-for-shares",
+                "label": "pay for shares",
+                "actions": [
+                  {
+                    "kind": "move",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "usd",
+                        "mm"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "into": "target",
+                    "leave": "nothing",
+                    "trail": false
+                  },
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "target"
+                    },
+                    "message": "pay broker"
+                  }
+                ]
+              }
+            ],
+            "id": "ln-mm-backed",
+            "from": "el-mm",
+            "to": "el-backed"
+          },
+          {
+            "label": "buys shares into",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "messages": [
+              {
+                "id": "msg-buy-share",
+                "label": "buy share",
+                "actions": [
+                  {
+                    "kind": "add",
+                    "label": "AAPL share",
+                    "icon": "apple",
+                    "tags": [
+                      "share"
+                    ],
+                    "hue": "amber"
+                  },
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "mint"
+                  }
+                ]
+              }
+            ],
+            "id": "ln-backed-custody",
+            "from": "el-backed",
+            "to": "el-custody-acct"
+          },
+          {
+            "label": "mints to",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "messages": [
+              {
+                "id": "msg-mint",
+                "label": "mint",
+                "actions": [
+                  {
+                    "kind": "add",
+                    "label": "AAPLx",
+                    "icon": "chart",
+                    "tags": [
+                      "xstock"
+                    ],
+                    "hue": "violet"
+                  },
+                  {
+                    "kind": "connect",
+                    "from": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "share",
+                        "custody"
+                      ],
+                      "icons": [],
+                      "count": 1,
+                      "order": "newest"
+                    },
+                    "to": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "xstock",
+                        "sol-mm"
+                      ],
+                      "icons": [],
+                      "count": 1,
+                      "order": "newest"
+                    },
+                    "label": "backs",
+                    "head": "end",
+                    "dash": "dashed",
+                    "elasticity": 0
+                  }
+                ]
+              }
+            ],
+            "id": "ln-backed-mmaddr",
+            "from": "el-backed",
+            "to": "el-sol-mm-addr"
           },
           {
             "label": "mints AAPLx on",

@@ -5,11 +5,13 @@ import { LIMITS, UserError, applyCommand, createRuntime, messageCommand, parseDe
 import { CAST, buildDecks } from '../examples/finance/build.mjs';
 
 // Plays a message and every send it sets off, in order, ignoring travel time.
+let plays = 0; // new element ids come from the seed, so every play needs its own (as newId gives the page)
 function play(scene, at, messageId) {
+  plays++;
   let s = scene; const queue = [{ at, messageId, values: {} }]; let hops = 0;
   while (queue.length && hops++ < LIMITS.chain) {
     const { at: a, messageId: m, values } = queue.shift();
-    const r = messageCommand(s, createRuntime(s, { x: 0, y: 0, zoom: 1 }), a, m, `p${hops}`, values);
+    const r = messageCommand(s, createRuntime(s, { x: 0, y: 0, zoom: 1 }), a, m, `p${plays}-${hops}-`, values);
     s = applyCommand(s, r.cmd); queue.push(...r.sends);
   }
   return s;
@@ -48,4 +50,26 @@ test('buying on Kraken: cash and token swap inside the ledger; nothing moves on 
 test('buying before depositing buys nothing: your cash starts in your bank, not at Kraken', () => {
   const d = decks['buy-xstock'];
   assert.throws(() => play(d.scene, you, actionId(d.scene, 'el-you', 'buy stock')), UserError);
+});
+
+const mm = { kind: 'element', id: 'el-mm' };
+test('minting: cash reaches the broker, a share is held at Alpaca, a backed token lands in the market maker\'s wallet', () => {
+  const d = decks['mint-xstock'];
+  const s = play(d.scene, mm, actionId(d.scene, 'el-mm', 'subscribe'));
+  assert.equal(inBubble(s, 'bb-alpaca', 'usd'), 1);
+  assert.equal(inBubble(s, 'bb-alpaca-backed', 'share'), inBubble(d.scene, 'bb-alpaca-backed', 'share') + 1);
+  const tok = s.elements.filter((e) => e.bubbleId === 'bb-sol-mm' && e.tags.includes('xstock'));
+  assert.equal(tok.length, 1);
+  const backs = s.links.filter((l) => l.label === 'backs');
+  assert.equal(backs.length, 1);
+  assert.equal(backs[0].to, tok[0].id);
+  assert.equal(s.elements.find((e) => e.id === backs[0].from).bubbleId, 'bb-alpaca-backed');
+});
+test('minting twice backs each token with its own share', () => {
+  const d = decks['mint-xstock'];
+  let s = play(d.scene, mm, actionId(d.scene, 'el-mm', 'subscribe'));
+  s = play(s, mm, actionId(s, 'el-mm', 'subscribe'));
+  const backs = s.links.filter((l) => l.label === 'backs');
+  assert.equal(new Set(backs.map((l) => l.from)).size, 2);
+  assert.equal(new Set(backs.map((l) => l.to)).size, 2);
 });

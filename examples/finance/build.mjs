@@ -41,7 +41,10 @@ export const CAST = {
     element('el-kraken', 'bb-kraken', 'Kraken', 'store', [], say(`An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken sells xStocks; it does not issue them. ${SOURCES}`)),
     element('el-kraken-you-acct', 'bb-kraken-you', 'Your account', 'doc', ['acct-you'], say("Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token.")),
     element('el-kraken-mm-acct', 'bb-kraken-mm', "Seller's account", 'doc', ['acct-mm'], say("A seller's account in Kraken's ledger, here the market maker's.")),
-    element('el-mm', 'bb-mm', 'Market maker', 'users', [], say('A professional firm. Firms like this mint and redeem xStocks directly with the issuer (reportedly only vetted firms can) and sell them on exchanges.')),
+    element('el-mm', 'bb-mm', 'Market maker', 'users', [], {
+      ...say('A professional firm. Firms like this mint and redeem xStocks directly with the issuer (reportedly only vetted firms can) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx.'),
+      messages: [msg('msg-subscribe', 'subscribe', [{ kind: 'send', from: { kind: 'source' }, message: 'pay for shares' }])],
+    }),
     element('el-backed', 'bb-backed', 'Backed Assets (JE) Ltd', 'shield', [], say(`The issuer: a Jersey company that exists only to issue and redeem xStocks. It buys each share through a broker, has it held by a custodian, and mints one token per share held. Part of Backed Finance AG; Kraken announced in December 2025 that it will acquire Backed. ${SOURCES}`)),
     element('el-alpaca', 'bb-alpaca', 'Alpaca Securities', 'office', [], say('The broker and custodian holding the real shares behind xStocks (Kraken names Alpaca Securities LLC, with InCore Bank as a secondary custodian).')),
     element('el-custody-acct', 'bb-alpaca-backed', "Backed's account", 'lock', ['acct-custody']),
@@ -52,7 +55,32 @@ export const CAST = {
     element('el-ethereum', 'bb-ethereum', 'Ethereum', 'globe', [], say('Another public blockchain with xStocks versions. Not used in these flows yet.')),
   ],
   links: [
-    newLink({ id: 'ln-backed-alpaca', from: 'el-backed', to: 'el-alpaca', label: 'holds shares at' }),
+    newLink({ id: 'ln-backed-alpaca', from: 'el-backed', to: 'el-alpaca', label: 'holds shares at', messages: [
+      // The issuer spends the cash through the broker, then the share lands in its custody account.
+      msg('msg-pay-broker', 'pay broker', [
+        { kind: 'move', which: q(['usd', 'backed']), into: 'target', leave: 'nothing', trail: false },
+        { kind: 'send', from: { kind: 'source' }, message: 'buy share' },
+      ]),
+    ] }),
+    newLink({ id: 'ln-mm-backed', from: 'el-mm', to: 'el-backed', label: 'subscribes with', messages: [
+      msg('msg-pay-for-shares', 'pay for shares', [
+        { kind: 'move', which: q(['usd', 'mm']), into: 'target', leave: 'nothing', trail: false },
+        { kind: 'send', from: { kind: 'target' }, message: 'pay broker' },
+      ]),
+    ] }),
+    newLink({ id: 'ln-backed-custody', from: 'el-backed', to: 'el-custody-acct', label: 'buys shares into', messages: [
+      msg('msg-buy-share', 'buy share', [
+        { kind: 'add', label: 'AAPL share', icon: 'apple', tags: ['share'], hue: 'amber' },
+        { kind: 'send', from: { kind: 'source' }, message: 'mint' },
+      ]),
+    ] }),
+    newLink({ id: 'ln-backed-mmaddr', from: 'el-backed', to: 'el-sol-mm-addr', label: 'mints to', messages: [
+      // One token per share held: the newest share backs the newest token.
+      msg('msg-mint', 'mint', [
+        { kind: 'add', label: 'AAPLx', icon: 'chart', tags: ['xstock'], hue: 'violet' },
+        { kind: 'connect', from: q(['share', 'custody'], { order: 'newest' }), to: q(['xstock', 'sol-mm'], { order: 'newest' }), label: 'backs', head: 'end', dash: 'dashed', elasticity: 0 },
+      ]),
+    ] }),
     newLink({ id: 'ln-backed-solana', from: 'el-backed', to: 'el-solana', label: 'mints AAPLx on' }),
     newLink({ id: 'ln-kraken-backed', from: 'el-kraken', to: 'el-backed', label: 'acquiring (announced 12/2025)', dash: 'dashed' }),
     newLink({ id: 'ln-kraken-wallet', from: 'el-kraken', to: 'el-sol-kraken-addr', label: 'controls' }),
@@ -111,6 +139,14 @@ export function buildDecks() {
       ['v-backed', 'Backed: the issuer', everyone, on('bb-backed')],
       ['v-alpaca', 'Alpaca: the custodian', everyone, on('bb-alpaca', 1.1)],
       ['v-solana', 'Solana: where tokens live', everyone, on('bb-solana', 1)],
+    ]),
+    'mint-xstock': deck([
+      cash('el-usd-mm-1', 'bb-mm'), cash('el-usd-mm-2', 'bb-mm'),
+    ], [
+      ['v-issuer', 'The issuer', ['bb-mm', 'bb-backed'], between('bb-mm', 'bb-backed', 1.1)],
+      ['v-custodian', 'Shares are held at a custodian', ['bb-mm', 'bb-backed', ...withSatellites('bb-alpaca')], between('bb-mm', 'bb-alpaca', 0.8)],
+      ['v-chain', 'Tokens live on Solana', ['bb-mm', 'bb-backed', ...withSatellites('bb-alpaca'), 'bb-solana', 'bb-sol-mm'], { x: 300, y: 0, zoom: 0.62 }],
+      ['v-mint', 'Mint one', ['bb-mm', 'bb-backed', ...withSatellites('bb-alpaca'), 'bb-solana', 'bb-sol-mm'], { x: 300, y: 0, zoom: 0.62 }],
     ]),
     'buy-xstock': deck([
       cash('el-usd-you-1', 'bb-you'),
