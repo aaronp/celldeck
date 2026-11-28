@@ -68,6 +68,11 @@ button { cursor: pointer; }
 .menu:popover-open { display: flex; flex-direction: column; }
 .menu button { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: inherit; text-align: left; }
 .menu button:hover, .menu button:focus-visible { background: var(--surface-2); }
+/* Built-in examples: plain links (they open via ?src=, so the deck saved in this browser is untouched). */
+.mgroup { display: flex; flex-direction: column; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
+.mhead2 { padding: 4px 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.6; }
+.menu a { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 10px; border-radius: 8px; color: inherit; text-decoration: none; }
+.menu a:hover, .menu a:focus-visible { background: var(--surface-2); }
 .menu button:disabled { opacity: 0.5; background: transparent; }
 .menu svg { width: 16px; height: 16px; flex: none; }
 .split { display: inline-flex; }

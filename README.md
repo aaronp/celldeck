@@ -38,7 +38,7 @@ schedule, delivery) on one dashboard.
 | `lib/ui/` | The "edge", as plain ES modules: `state.js` (the one mutable `app`, `dispatch`, undo, render/scene hooks), rendering (`membrane.js`, `overlay.js`, `stage.js`), panels (`inspector.js`, `messages.js`, `steps.js`, `views.js`, `present.js`, …) and `input.js`. Imports run one way (checked by `test/modules.test.js`). |
 | `lib/core.js` | Pure core: data model (TypeBox schemas, incl. the `deck.json` format), scene reducers, physics. |
 | `lib/store.js` | `createDeckStore(storage, key)`: CRUD over a deck (stage + views), validated on every write, backed by `localStorage` (or `memoryStorage()`). |
-| `examples/` | Data-only repos that open in this viewer. Copy one with `make clone` from its folder. |
+| `examples/` | Decks that open in this viewer. `examples/finance/` holds the built-in ones (File → Examples); `acme-architecture` is a data-only repo template (`make clone` from its folder). |
 | `test/` | `npm test` (Node's built-in runner). |
 | `deck.schema.json` | The `deck.json` format as JSON Schema, from `DeckSchema` (`make schema`; a test checks it's current). |
 

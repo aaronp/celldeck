@@ -1,14 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { EMPTY_DECK, parseDeck } from '../lib/core.js';
 import { createDeckStore, memoryStorage } from '../lib/store.js';
 
 const view = (id, name = id) => ({ id, name, scene: EMPTY_DECK.scene, camera: EMPTY_DECK.camera });
-
-test('every example deck.json is valid', () => {
-  for (const d of readdirSync('examples', { withFileTypes: true }).filter((x) => x.isDirectory()).map((x) => x.name)) parseDeck(JSON.parse(readFileSync(`examples/${d}/deck.json`, 'utf8')), d);
-});
 
 test('element label style is optional and validated', () => {
   const withEl = (patch) => ({ ...EMPTY_DECK, scene: { ...EMPTY_DECK.scene, elements: [{ ...EMPTY_DECK.scene.elements[0], ...patch }] } });

@@ -10,9 +10,9 @@ import {
 const scene = EMPTY_DECK.scene;
 
 test('every example deck still parses', () => {
-  const dirs = readdirSync('examples', { withFileTypes: true }).filter((d) => d.isDirectory());
-  assert.ok(dirs.length > 0);
-  for (const d of dirs) parseDeck(JSON.parse(readFileSync(join('examples', d.name, 'deck.json'), 'utf8')), d.name);
+  const decks = readdirSync('examples', { recursive: true }).map(String).filter((f) => f.endsWith('deck.json'));
+  assert.ok(decks.length >= 2, decks.join());
+  for (const f of decks) parseDeck(JSON.parse(readFileSync(join('examples', f), 'utf8')), f);
 });
 
 test('runtime bodies follow every look field after an edit', () => {
