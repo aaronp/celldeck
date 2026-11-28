@@ -19,7 +19,8 @@
   ],
   "scripts": {
     "test": "node --test",
-    "typecheck": "tsc -p ."
+    "typecheck": "tsc -p .",
+    "examples": "node examples/finance/build.mjs"
   },
   "devDependencies": {
     "@sinclair/typebox": "0.32.35",
