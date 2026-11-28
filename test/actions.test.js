@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { EMPTY_DECK, ICONS, UserError, applyCommand, whichOf, describeSelector, resolveSelector, pickElements, fillAction, parseTags, parseFields, actionTexts, newElement, parseOrThrow, SelectorSchema, sendableMessages } from '../lib/core.js';
+import { EMPTY_DECK, ICONS, UserError, applyCommand, whichOf, describeSelector, resolveSelector, pickElements, fillAction, parseTags, parseFields, actionTexts, newElement, parseOrThrow, SelectorSchema, sendableMessages, admitSends, LIMITS } from '../lib/core.js';
 
 const scene = EMPTY_DECK.scene;
 const link = { id: 'l', from: 'el-ui', to: 'el-identity' };
@@ -185,4 +185,36 @@ test('an element action on a removed element says so', () => {
 test('Find senders lists an element\'s own actions too', () => {
   const s = withActions(base, 'key', [{ id: 'own', label: 'mint', actions: [mv()] }]);
   assert.deepEqual(sendableMessages(s, ['key']).map((m) => m.label), ['mint']);
+});
+
+// ---- chain limits: the walk the page does (fire → deliver → admitSends → fire), without travel time ----
+function walk(scene, at, messageId) {
+  const trigger = { left: LIMITS.chainSends, stopped: false };
+  const queue = [{ at, messageId, depth: 0 }];
+  let s = scene, deliveries = 0;
+  const notes = [];
+  while (queue.length) {
+    const { at: a, messageId: m, depth } = queue.shift();
+    const r = messageCommand(s, createRuntime(s, cam), a, m, `w${deliveries}`);
+    deliveries++;
+    s = applyCommand(s, r.cmd);
+    const { ok, note } = admitSends(trigger, depth, r.sends.length);
+    if (note) notes.push(note);
+    if (ok) queue.push(...r.sends.map((x) => ({ ...x, depth: depth + 1 })));
+  }
+  return { deliveries, notes };
+}
+test('an action that sends itself stops after the hop limit, with one note', () => {
+  const s = withActions(base, 'key', [{ id: 'loop', label: 'loop', actions: [{ kind: 'send', from: { kind: 'source' }, message: 'loop' }] }]);
+  const { deliveries, notes } = walk(s, { kind: 'element', id: 'key' }, 'loop');
+  assert.equal(deliveries, LIMITS.chain);
+  assert.equal(notes.length, 1);
+  assert.match(notes[0], /Stopped a chain/);
+});
+test('a fan-out loop is bounded in total work, with one note', () => {
+  const step = { kind: 'send', from: { kind: 'source' }, message: 'loop' };
+  const s = withActions(base, 'key', [{ id: 'loop', label: 'loop', actions: [step, step, step] }]);
+  const { deliveries, notes } = walk(s, { kind: 'element', id: 'key' }, 'loop');
+  assert.ok(deliveries <= LIMITS.chainSends + 1, String(deliveries));
+  assert.equal(notes.length, 1);
 });
