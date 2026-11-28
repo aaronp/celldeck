@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { EMPTY_DECK, ICONS, UserError, applyCommand, whichOf, describeSelector, resolveSelector, pickElements, fillAction, parseTags, parseFields, actionTexts, newElement, parseOrThrow, SelectorSchema, sendableMessages, admitSends, LIMITS } from '../lib/core.js';
+import { EMPTY_DECK, ICONS, UserError, applyCommand, whichOf, describeSelector, resolveSelector, pickElements, fillAction, parseTags, parseFields, actionTexts, newElement, parseOrThrow, SelectorSchema, sendableMessages, admitSends, LIMITS, ActionSchema } from '../lib/core.js';
 
 const scene = EMPTY_DECK.scene;
 const link = { id: 'l', from: 'el-ui', to: 'el-identity' };
@@ -233,4 +233,22 @@ test('queries skip ghosts; source and target still name a ghost', () => {
   const s = applyCommand(scene, { type: 'updateElement', id: 'el-identity', patch: { ghost: true } });
   assert.deepEqual(resolveSelector(s, query('identity'), link), []);
   assert.deepEqual(resolveSelector(s, { kind: 'target' }, link), ['el-identity']);
+});
+
+// ---- restyle ----
+const restyle = (over) => ({ kind: 'restyle', which: { kind: 'source' }, ghost: true, ...over });
+const runOwn = (s, el, actions) => { const t = withActions(s, el, [{ id: 'a', label: 'act', actions }]); return { s: t, r: messageCommand(t, createRuntime(t, cam), { kind: 'element', id: el }, 'a', 's') }; };
+test('restyle ghosts what it picks', () => {
+  const { s, r } = runOwn(base, 'key', [restyle()]);
+  assert.equal(byId(applyCommand(s, r.cmd), 'key').ghost, true);
+});
+test('restyling something already in that style stops the message', () => {
+  const ghosted = applyCommand(base, { type: 'updateElement', id: 'key', patch: { ghost: true } });
+  assert.throws(() => runOwn(ghosted, 'key', [restyle(), mv()]), (e) => e instanceof UserError && /already/.test(e.message));
+});
+test('restyle needs ghost or strike, and describes itself', () => {
+  assert.throws(() => parseOrThrow(ActionSchema, { kind: 'restyle' }, 'Step'));
+  parseOrThrow(ActionSchema, restyle(), 'Step');
+  assert.equal(describe(restyle({ strike: true })), 'Ghost + strike source');
+  assert.equal(describe({ kind: 'restyle', ghost: false }), 'Unghost target');
 });
