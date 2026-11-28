@@ -49,7 +49,7 @@ test('actionTexts lists every templated string of a step', () => {
 
 // ---- move ----
 // Device bubble with key + wallet; chain bubble with accounts. key → accounts carries one message whose only step is the move.
-import { createRuntime, messageCommand, describeAction as describe } from '../lib/core.js';
+import { createRuntime, messageCommand, newLink, describeAction as describe } from '../lib/core.js';
 const el = (id, bubbleId) => ({ id, bubbleId, label: id, icon: 'lock', imageId: null, tags: [], hue: null });
 const base = {
   stage: { grid: true, color: null, opacity: 1 },
@@ -61,7 +61,7 @@ const base = {
 function sendMove(move, values = {}) {
   const msg = { id: 'm', label: 'publish', fields: Object.keys(values), actions: [move] };
   const s = applyCommand(base, { type: 'addLink', link: { id: 'k2a', from: 'key', to: 'accounts', label: '', head: 'end', dash: 'solid', elasticity: 0, tags: [], messages: [msg] } });
-  const r = messageCommand(s, createRuntime(s, { x: 0, y: 0, zoom: 1 }), 'k2a', 'm', 's', values);
+  const r = messageCommand(s, createRuntime(s, { x: 0, y: 0, zoom: 1 }), { kind: 'link', id: 'k2a' }, 'm', 's', values);
   return { before: s, after: applyCommand(s, r.cmd), hints: r.hints };
 }
 const byId = (s, id) => s.elements.find((e) => e.id === id);
@@ -121,7 +121,7 @@ test('describeAction names what moves, where, and what stays', () => {
 
 test('resending a ghost move: the twin never arrives ghosted', () => {
   const { after } = sendMove(mv({ leave: 'ghost' }));
-  const r = messageCommand(after, createRuntime(after, { x: 0, y: 0, zoom: 1 }), 'k2a', 'm', 's2', {});
+  const r = messageCommand(after, createRuntime(after, { x: 0, y: 0, zoom: 1 }), { kind: 'link', id: 'k2a' }, 'm', 's2', {});
   const again = applyCommand(after, r.cmd);
   const twins = again.elements.filter((e) => e.label === 'key' && e.id !== 'key');
   assert.equal(twins.length, 2);
@@ -133,7 +133,7 @@ test('a step with nothing to do stops the steps after it; earlier steps stay don
   const q = (t) => ({ kind: 'query', q: t, tags: [], icons: [] });
   const msg = { id: 'm', label: 'publish', actions: [mv(), mv({ which: q('zzz-none') }), mv({ which: q('wallet') })] };
   const s = applyCommand(base, { type: 'addLink', link: { id: 'k2a', from: 'key', to: 'accounts', label: '', head: 'end', dash: 'solid', elasticity: 0, tags: [], messages: [msg] } });
-  const r = messageCommand(s, createRuntime(s, { x: 0, y: 0, zoom: 1 }), 'k2a', 'm', 's');
+  const r = messageCommand(s, createRuntime(s, { x: 0, y: 0, zoom: 1 }), { kind: 'link', id: 'k2a' }, 'm', 's');
   const after = applyCommand(s, r.cmd);
   assert.equal(byId(after, 'key').bubbleId, 'chain');
   assert.equal(byId(after, 'wallet').bubbleId, 'dev');
@@ -158,4 +158,27 @@ test('describeSelector names the count', () => {
 test('a query count must be at least 1', () => {
   assert.throws(() => parseOrThrow(SelectorSchema, { ...query('db'), count: 0 }, 'Selector'));
   parseOrThrow(SelectorSchema, { ...query('db'), count: 2 }, 'Selector');
+});
+
+// ---- element actions ----
+const cam = { x: 0, y: 0, zoom: 1 };
+const withActions = (s, id, messages) => applyCommand(s, { type: 'updateElement', id, patch: { messages } });
+
+test('an element action runs on its own element: add buds into its bubble', () => {
+  const s = withActions(base, 'wallet', [{ id: 'earn', label: 'earn', actions: [{ kind: 'add', label: '$100', icon: null, tags: ['usd'], hue: null }] }]);
+  const r = messageCommand(s, createRuntime(s, cam), { kind: 'element', id: 'wallet' }, 'earn', 's');
+  const after = applyCommand(s, r.cmd);
+  assert.equal(after.elements.find((e) => e.label === '$100').bubbleId, 'dev');
+  assert.deepEqual(Object.values(r.hints.spawnFrom), ['wallet']);
+});
+test('send reaches element actions as well as connection messages with that label', () => {
+  // key has a connection message "go" on k2a and also its own action "go"; wallet's action sends "go" from key
+  let s = applyCommand(base, { type: 'addLink', link: newLink({ id: 'k2a', from: 'key', to: 'accounts', messages: [{ id: 'm', label: 'go', actions: [mv()] }] }) });
+  s = withActions(s, 'key', [{ id: 'own', label: 'go', actions: [mv()] }]);
+  s = withActions(s, 'wallet', [{ id: 't', label: 'trigger', actions: [{ kind: 'send', from: { kind: 'query', q: 'key', tags: [], icons: [] }, message: 'go' }] }]);
+  const r = messageCommand(s, createRuntime(s, cam), { kind: 'element', id: 'wallet' }, 't', 's');
+  assert.deepEqual(r.sends.map((x) => x.at).sort((a, b) => a.kind.localeCompare(b.kind)), [{ kind: 'element', id: 'key' }, { kind: 'link', id: 'k2a' }]);
+});
+test('an element action on a removed element says so', () => {
+  assert.throws(() => messageCommand(base, createRuntime(base, cam), { kind: 'element', id: 'nope' }, 'x', 's'), (e) => e instanceof UserError && /element was removed/.test(e.message));
 });

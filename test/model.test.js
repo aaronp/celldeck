@@ -77,3 +77,9 @@ test('a view that only ghosts an element is a build step', () => {
   const s1 = applyCommand(scene, { type: 'updateElement', id: 'el-ui', patch: { ghost: true } });
   assert.ok(buildSteps(scene, s1).length > 0);
 });
+
+test('a deck with element actions and counted queries survives save and share', async () => {
+  const s = applyCommand(scene, { type: 'updateElement', id: 'el-ui', patch: { messages: [{ id: 'a', label: 'go', actions: [{ kind: 'remove', which: { kind: 'query', q: 'x', tags: [], icons: [], count: 1 } }] }] } });
+  const deck = parseDeck({ ...EMPTY_DECK, scene: s });
+  assert.deepEqual(await decodeDeckLink(await encodeDeckLink(deck)), deck);
+});
