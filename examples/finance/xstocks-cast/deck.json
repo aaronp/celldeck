@@ -172,7 +172,7 @@
         "imageId": null,
         "tags": [],
         "hue": null,
-        "description": "A retail investor. Your cash starts in your bank. <b>deposit</b> moves $100 into your Kraken account; <b>buy stock</b> buys one AAPLx there.",
+        "description": "A retail investor. Your cash starts in your bank. <b>deposit</b> moves $100 into your Kraken account; <b>buy stock</b> buys one AAPLx there. (Amounts simplified: each $100 chip stands for one share's worth.)",
         "showDescription": true,
         "messages": [
           {
@@ -217,7 +217,7 @@
         "imageId": null,
         "tags": [],
         "hue": null,
-        "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken sells xStocks; it does not issue them. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+        "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken lists xStocks for trading; it does not issue them. Buying here changes only Kraken's ledger: nothing moves on-chain. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
         "showDescription": true,
         "seq": 2
       },
@@ -272,7 +272,7 @@
         "imageId": null,
         "tags": [],
         "hue": null,
-        "description": "A professional firm. Firms like this mint and redeem xStocks directly with the issuer (reportedly only vetted firms can) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx.",
+        "description": "A professional firm. Firms like this mint, and reportedly redeem, xStocks directly with the issuer (reportedly only vetted firms) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx. (Amounts simplified: each $100 chip stands for one share's worth.)",
         "showDescription": true,
         "messages": [
           {
@@ -299,7 +299,7 @@
         "imageId": null,
         "tags": [],
         "hue": null,
-        "description": "The issuer: a Jersey company that exists only to issue and redeem xStocks. It buys each share through a broker, has it held by a custodian, and mints one token per share held. Part of Backed Finance AG; Kraken announced in December 2025 that it will acquire Backed. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+        "description": "The issuer: a Jersey company that exists only to issue and redeem xStocks. It buys each share through a broker, has it held by a custodian, and mints one token per share held. A token is a claim on Backed, not a share: holders get no voting rights. Part of Backed Finance AG; Kraken announced in December 2025 that it will acquire Backed. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
         "showDescription": true,
         "seq": 6
       },
@@ -311,7 +311,7 @@
         "imageId": null,
         "tags": [],
         "hue": null,
-        "description": "The broker and custodian holding the real shares behind xStocks (Kraken names Alpaca Securities LLC, with InCore Bank as a secondary custodian).",
+        "description": "The custodian holding the real shares behind xStocks (Kraken names Alpaca Securities LLC, with InCore Bank as a secondary custodian).",
         "showDescription": true,
         "seq": 7
       },
@@ -401,8 +401,8 @@
         "tags": [],
         "messages": [
           {
-            "id": "msg-pay-broker",
-            "label": "pay broker",
+            "id": "msg-fund-purchase",
+            "label": "fund purchase",
             "actions": [
               {
                 "kind": "move",
@@ -541,7 +541,7 @@
                 "from": {
                   "kind": "target"
                 },
-                "message": "pay broker"
+                "message": "fund purchase"
               }
             ]
           }
@@ -998,7 +998,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "A retail investor. Your cash starts in your bank. <b>deposit</b> moves $100 into your Kraken account; <b>buy stock</b> buys one AAPLx there.",
+            "description": "A retail investor. Your cash starts in your bank. <b>deposit</b> moves $100 into your Kraken account; <b>buy stock</b> buys one AAPLx there. (Amounts simplified: each $100 chip stands for one share's worth.)",
             "showDescription": true,
             "messages": [
               {
@@ -1043,7 +1043,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken sells xStocks; it does not issue them. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+            "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken lists xStocks for trading; it does not issue them. Buying here changes only Kraken's ledger: nothing moves on-chain. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
             "showDescription": true,
             "seq": 2
           },
@@ -1098,7 +1098,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "A professional firm. Firms like this mint and redeem xStocks directly with the issuer (reportedly only vetted firms can) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx.",
+            "description": "A professional firm. Firms like this mint, and reportedly redeem, xStocks directly with the issuer (reportedly only vetted firms) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx. (Amounts simplified: each $100 chip stands for one share's worth.)",
             "showDescription": true,
             "messages": [
               {
@@ -1125,7 +1125,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "The issuer: a Jersey company that exists only to issue and redeem xStocks. It buys each share through a broker, has it held by a custodian, and mints one token per share held. Part of Backed Finance AG; Kraken announced in December 2025 that it will acquire Backed. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+            "description": "The issuer: a Jersey company that exists only to issue and redeem xStocks. It buys each share through a broker, has it held by a custodian, and mints one token per share held. A token is a claim on Backed, not a share: holders get no voting rights. Part of Backed Finance AG; Kraken announced in December 2025 that it will acquire Backed. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
             "showDescription": true,
             "seq": 6
           },
@@ -1137,7 +1137,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "The broker and custodian holding the real shares behind xStocks (Kraken names Alpaca Securities LLC, with InCore Bank as a secondary custodian).",
+            "description": "The custodian holding the real shares behind xStocks (Kraken names Alpaca Securities LLC, with InCore Bank as a secondary custodian).",
             "showDescription": true,
             "seq": 7
           },
@@ -1227,8 +1227,8 @@
             "tags": [],
             "messages": [
               {
-                "id": "msg-pay-broker",
-                "label": "pay broker",
+                "id": "msg-fund-purchase",
+                "label": "fund purchase",
                 "actions": [
                   {
                     "kind": "move",
@@ -1367,7 +1367,7 @@
                     "from": {
                       "kind": "target"
                     },
-                    "message": "pay broker"
+                    "message": "fund purchase"
                   }
                 ]
               }
@@ -1824,7 +1824,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "A retail investor. Your cash starts in your bank. <b>deposit</b> moves $100 into your Kraken account; <b>buy stock</b> buys one AAPLx there.",
+            "description": "A retail investor. Your cash starts in your bank. <b>deposit</b> moves $100 into your Kraken account; <b>buy stock</b> buys one AAPLx there. (Amounts simplified: each $100 chip stands for one share's worth.)",
             "showDescription": true,
             "messages": [
               {
@@ -1869,7 +1869,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken sells xStocks; it does not issue them. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+            "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken lists xStocks for trading; it does not issue them. Buying here changes only Kraken's ledger: nothing moves on-chain. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
             "showDescription": true,
             "seq": 2
           },
@@ -1924,7 +1924,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "A professional firm. Firms like this mint and redeem xStocks directly with the issuer (reportedly only vetted firms can) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx.",
+            "description": "A professional firm. Firms like this mint, and reportedly redeem, xStocks directly with the issuer (reportedly only vetted firms) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx. (Amounts simplified: each $100 chip stands for one share's worth.)",
             "showDescription": true,
             "messages": [
               {
@@ -1951,7 +1951,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "The issuer: a Jersey company that exists only to issue and redeem xStocks. It buys each share through a broker, has it held by a custodian, and mints one token per share held. Part of Backed Finance AG; Kraken announced in December 2025 that it will acquire Backed. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+            "description": "The issuer: a Jersey company that exists only to issue and redeem xStocks. It buys each share through a broker, has it held by a custodian, and mints one token per share held. A token is a claim on Backed, not a share: holders get no voting rights. Part of Backed Finance AG; Kraken announced in December 2025 that it will acquire Backed. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
             "showDescription": true,
             "seq": 6
           },
@@ -1963,7 +1963,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "The broker and custodian holding the real shares behind xStocks (Kraken names Alpaca Securities LLC, with InCore Bank as a secondary custodian).",
+            "description": "The custodian holding the real shares behind xStocks (Kraken names Alpaca Securities LLC, with InCore Bank as a secondary custodian).",
             "showDescription": true,
             "seq": 7
           },
@@ -2053,8 +2053,8 @@
             "tags": [],
             "messages": [
               {
-                "id": "msg-pay-broker",
-                "label": "pay broker",
+                "id": "msg-fund-purchase",
+                "label": "fund purchase",
                 "actions": [
                   {
                     "kind": "move",
@@ -2193,7 +2193,7 @@
                     "from": {
                       "kind": "target"
                     },
-                    "message": "pay broker"
+                    "message": "fund purchase"
                   }
                 ]
               }
@@ -2650,7 +2650,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "A retail investor. Your cash starts in your bank. <b>deposit</b> moves $100 into your Kraken account; <b>buy stock</b> buys one AAPLx there.",
+            "description": "A retail investor. Your cash starts in your bank. <b>deposit</b> moves $100 into your Kraken account; <b>buy stock</b> buys one AAPLx there. (Amounts simplified: each $100 chip stands for one share's worth.)",
             "showDescription": true,
             "messages": [
               {
@@ -2695,7 +2695,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken sells xStocks; it does not issue them. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+            "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken lists xStocks for trading; it does not issue them. Buying here changes only Kraken's ledger: nothing moves on-chain. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
             "showDescription": true,
             "seq": 2
           },
@@ -2750,7 +2750,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "A professional firm. Firms like this mint and redeem xStocks directly with the issuer (reportedly only vetted firms can) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx.",
+            "description": "A professional firm. Firms like this mint, and reportedly redeem, xStocks directly with the issuer (reportedly only vetted firms) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx. (Amounts simplified: each $100 chip stands for one share's worth.)",
             "showDescription": true,
             "messages": [
               {
@@ -2777,7 +2777,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "The issuer: a Jersey company that exists only to issue and redeem xStocks. It buys each share through a broker, has it held by a custodian, and mints one token per share held. Part of Backed Finance AG; Kraken announced in December 2025 that it will acquire Backed. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+            "description": "The issuer: a Jersey company that exists only to issue and redeem xStocks. It buys each share through a broker, has it held by a custodian, and mints one token per share held. A token is a claim on Backed, not a share: holders get no voting rights. Part of Backed Finance AG; Kraken announced in December 2025 that it will acquire Backed. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
             "showDescription": true,
             "seq": 6
           },
@@ -2789,7 +2789,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "The broker and custodian holding the real shares behind xStocks (Kraken names Alpaca Securities LLC, with InCore Bank as a secondary custodian).",
+            "description": "The custodian holding the real shares behind xStocks (Kraken names Alpaca Securities LLC, with InCore Bank as a secondary custodian).",
             "showDescription": true,
             "seq": 7
           },
@@ -2879,8 +2879,8 @@
             "tags": [],
             "messages": [
               {
-                "id": "msg-pay-broker",
-                "label": "pay broker",
+                "id": "msg-fund-purchase",
+                "label": "fund purchase",
                 "actions": [
                   {
                     "kind": "move",
@@ -3019,7 +3019,7 @@
                     "from": {
                       "kind": "target"
                     },
-                    "message": "pay broker"
+                    "message": "fund purchase"
                   }
                 ]
               }
@@ -3476,7 +3476,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "A retail investor. Your cash starts in your bank. <b>deposit</b> moves $100 into your Kraken account; <b>buy stock</b> buys one AAPLx there.",
+            "description": "A retail investor. Your cash starts in your bank. <b>deposit</b> moves $100 into your Kraken account; <b>buy stock</b> buys one AAPLx there. (Amounts simplified: each $100 chip stands for one share's worth.)",
             "showDescription": true,
             "messages": [
               {
@@ -3521,7 +3521,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken sells xStocks; it does not issue them. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+            "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken lists xStocks for trading; it does not issue them. Buying here changes only Kraken's ledger: nothing moves on-chain. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
             "showDescription": true,
             "seq": 2
           },
@@ -3576,7 +3576,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "A professional firm. Firms like this mint and redeem xStocks directly with the issuer (reportedly only vetted firms can) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx.",
+            "description": "A professional firm. Firms like this mint, and reportedly redeem, xStocks directly with the issuer (reportedly only vetted firms) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx. (Amounts simplified: each $100 chip stands for one share's worth.)",
             "showDescription": true,
             "messages": [
               {
@@ -3603,7 +3603,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "The issuer: a Jersey company that exists only to issue and redeem xStocks. It buys each share through a broker, has it held by a custodian, and mints one token per share held. Part of Backed Finance AG; Kraken announced in December 2025 that it will acquire Backed. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+            "description": "The issuer: a Jersey company that exists only to issue and redeem xStocks. It buys each share through a broker, has it held by a custodian, and mints one token per share held. A token is a claim on Backed, not a share: holders get no voting rights. Part of Backed Finance AG; Kraken announced in December 2025 that it will acquire Backed. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
             "showDescription": true,
             "seq": 6
           },
@@ -3615,7 +3615,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "The broker and custodian holding the real shares behind xStocks (Kraken names Alpaca Securities LLC, with InCore Bank as a secondary custodian).",
+            "description": "The custodian holding the real shares behind xStocks (Kraken names Alpaca Securities LLC, with InCore Bank as a secondary custodian).",
             "showDescription": true,
             "seq": 7
           },
@@ -3705,8 +3705,8 @@
             "tags": [],
             "messages": [
               {
-                "id": "msg-pay-broker",
-                "label": "pay broker",
+                "id": "msg-fund-purchase",
+                "label": "fund purchase",
                 "actions": [
                   {
                     "kind": "move",
@@ -3845,7 +3845,7 @@
                     "from": {
                       "kind": "target"
                     },
-                    "message": "pay broker"
+                    "message": "fund purchase"
                   }
                 ]
               }
@@ -4302,7 +4302,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "A retail investor. Your cash starts in your bank. <b>deposit</b> moves $100 into your Kraken account; <b>buy stock</b> buys one AAPLx there.",
+            "description": "A retail investor. Your cash starts in your bank. <b>deposit</b> moves $100 into your Kraken account; <b>buy stock</b> buys one AAPLx there. (Amounts simplified: each $100 chip stands for one share's worth.)",
             "showDescription": true,
             "messages": [
               {
@@ -4347,7 +4347,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken sells xStocks; it does not issue them. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+            "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken lists xStocks for trading; it does not issue them. Buying here changes only Kraken's ledger: nothing moves on-chain. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
             "showDescription": true,
             "seq": 2
           },
@@ -4402,7 +4402,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "A professional firm. Firms like this mint and redeem xStocks directly with the issuer (reportedly only vetted firms can) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx.",
+            "description": "A professional firm. Firms like this mint, and reportedly redeem, xStocks directly with the issuer (reportedly only vetted firms) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx. (Amounts simplified: each $100 chip stands for one share's worth.)",
             "showDescription": true,
             "messages": [
               {
@@ -4429,7 +4429,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "The issuer: a Jersey company that exists only to issue and redeem xStocks. It buys each share through a broker, has it held by a custodian, and mints one token per share held. Part of Backed Finance AG; Kraken announced in December 2025 that it will acquire Backed. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+            "description": "The issuer: a Jersey company that exists only to issue and redeem xStocks. It buys each share through a broker, has it held by a custodian, and mints one token per share held. A token is a claim on Backed, not a share: holders get no voting rights. Part of Backed Finance AG; Kraken announced in December 2025 that it will acquire Backed. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
             "showDescription": true,
             "seq": 6
           },
@@ -4441,7 +4441,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "The broker and custodian holding the real shares behind xStocks (Kraken names Alpaca Securities LLC, with InCore Bank as a secondary custodian).",
+            "description": "The custodian holding the real shares behind xStocks (Kraken names Alpaca Securities LLC, with InCore Bank as a secondary custodian).",
             "showDescription": true,
             "seq": 7
           },
@@ -4531,8 +4531,8 @@
             "tags": [],
             "messages": [
               {
-                "id": "msg-pay-broker",
-                "label": "pay broker",
+                "id": "msg-fund-purchase",
+                "label": "fund purchase",
                 "actions": [
                   {
                     "kind": "move",
@@ -4671,7 +4671,7 @@
                     "from": {
                       "kind": "target"
                     },
-                    "message": "pay broker"
+                    "message": "fund purchase"
                   }
                 ]
               }
@@ -5128,7 +5128,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "A retail investor. Your cash starts in your bank. <b>deposit</b> moves $100 into your Kraken account; <b>buy stock</b> buys one AAPLx there.",
+            "description": "A retail investor. Your cash starts in your bank. <b>deposit</b> moves $100 into your Kraken account; <b>buy stock</b> buys one AAPLx there. (Amounts simplified: each $100 chip stands for one share's worth.)",
             "showDescription": true,
             "messages": [
               {
@@ -5173,7 +5173,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken sells xStocks; it does not issue them. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+            "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken lists xStocks for trading; it does not issue them. Buying here changes only Kraken's ledger: nothing moves on-chain. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
             "showDescription": true,
             "seq": 2
           },
@@ -5228,7 +5228,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "A professional firm. Firms like this mint and redeem xStocks directly with the issuer (reportedly only vetted firms can) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx.",
+            "description": "A professional firm. Firms like this mint, and reportedly redeem, xStocks directly with the issuer (reportedly only vetted firms) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx. (Amounts simplified: each $100 chip stands for one share's worth.)",
             "showDescription": true,
             "messages": [
               {
@@ -5255,7 +5255,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "The issuer: a Jersey company that exists only to issue and redeem xStocks. It buys each share through a broker, has it held by a custodian, and mints one token per share held. Part of Backed Finance AG; Kraken announced in December 2025 that it will acquire Backed. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+            "description": "The issuer: a Jersey company that exists only to issue and redeem xStocks. It buys each share through a broker, has it held by a custodian, and mints one token per share held. A token is a claim on Backed, not a share: holders get no voting rights. Part of Backed Finance AG; Kraken announced in December 2025 that it will acquire Backed. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
             "showDescription": true,
             "seq": 6
           },
@@ -5267,7 +5267,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "The broker and custodian holding the real shares behind xStocks (Kraken names Alpaca Securities LLC, with InCore Bank as a secondary custodian).",
+            "description": "The custodian holding the real shares behind xStocks (Kraken names Alpaca Securities LLC, with InCore Bank as a secondary custodian).",
             "showDescription": true,
             "seq": 7
           },
@@ -5357,8 +5357,8 @@
             "tags": [],
             "messages": [
               {
-                "id": "msg-pay-broker",
-                "label": "pay broker",
+                "id": "msg-fund-purchase",
+                "label": "fund purchase",
                 "actions": [
                   {
                     "kind": "move",
@@ -5497,7 +5497,7 @@
                     "from": {
                       "kind": "target"
                     },
-                    "message": "pay broker"
+                    "message": "fund purchase"
                   }
                 ]
               }
@@ -5954,7 +5954,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "A retail investor. Your cash starts in your bank. <b>deposit</b> moves $100 into your Kraken account; <b>buy stock</b> buys one AAPLx there.",
+            "description": "A retail investor. Your cash starts in your bank. <b>deposit</b> moves $100 into your Kraken account; <b>buy stock</b> buys one AAPLx there. (Amounts simplified: each $100 chip stands for one share's worth.)",
             "showDescription": true,
             "messages": [
               {
@@ -5999,7 +5999,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken sells xStocks; it does not issue them. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+            "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken lists xStocks for trading; it does not issue them. Buying here changes only Kraken's ledger: nothing moves on-chain. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
             "showDescription": true,
             "seq": 2
           },
@@ -6054,7 +6054,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "A professional firm. Firms like this mint and redeem xStocks directly with the issuer (reportedly only vetted firms can) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx.",
+            "description": "A professional firm. Firms like this mint, and reportedly redeem, xStocks directly with the issuer (reportedly only vetted firms) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx. (Amounts simplified: each $100 chip stands for one share's worth.)",
             "showDescription": true,
             "messages": [
               {
@@ -6081,7 +6081,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "The issuer: a Jersey company that exists only to issue and redeem xStocks. It buys each share through a broker, has it held by a custodian, and mints one token per share held. Part of Backed Finance AG; Kraken announced in December 2025 that it will acquire Backed. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+            "description": "The issuer: a Jersey company that exists only to issue and redeem xStocks. It buys each share through a broker, has it held by a custodian, and mints one token per share held. A token is a claim on Backed, not a share: holders get no voting rights. Part of Backed Finance AG; Kraken announced in December 2025 that it will acquire Backed. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
             "showDescription": true,
             "seq": 6
           },
@@ -6093,7 +6093,7 @@
             "imageId": null,
             "tags": [],
             "hue": null,
-            "description": "The broker and custodian holding the real shares behind xStocks (Kraken names Alpaca Securities LLC, with InCore Bank as a secondary custodian).",
+            "description": "The custodian holding the real shares behind xStocks (Kraken names Alpaca Securities LLC, with InCore Bank as a secondary custodian).",
             "showDescription": true,
             "seq": 7
           },
@@ -6183,8 +6183,8 @@
             "tags": [],
             "messages": [
               {
-                "id": "msg-pay-broker",
-                "label": "pay broker",
+                "id": "msg-fund-purchase",
+                "label": "fund purchase",
                 "actions": [
                   {
                     "kind": "move",
@@ -6323,7 +6323,7 @@
                     "from": {
                       "kind": "target"
                     },
-                    "message": "pay broker"
+                    "message": "fund purchase"
                   }
                 ]
               }

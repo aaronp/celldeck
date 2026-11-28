@@ -53,7 +53,7 @@ test('buying before depositing buys nothing: your cash starts in your bank, not 
 });
 
 const mm = { kind: 'element', id: 'el-mm' };
-test('minting: cash reaches the broker, a share is held at Alpaca, a backed token lands in the market maker\'s wallet', () => {
+test('minting: cash reaches custody, a share is held at Alpaca, a backed token lands in the market maker\'s wallet', () => {
   const d = decks['mint-xstock'];
   const s = play(d.scene, mm, actionId(d.scene, 'el-mm', 'subscribe'));
   assert.equal(inBubble(s, 'bb-alpaca', 'usd'), 1);
@@ -84,5 +84,15 @@ test('withdrawing: the real token moves to your wallet, your record ghosts, a li
   assert.ok(d.scene.elements.some((e) => e.id === moved.id), 'the token that landed is one that was in Kraken\'s wallet');
   assert.equal(s.elements.find((e) => e.id === 'el-rec-you-xstock-1').ghost, true);
   assert.ok(s.links.some((l) => l.label === 'withdrawn as' && l.from === 'el-rec-you-xstock-1' && l.to === moved.id));
-  assert.throws(() => play(s, acct, actionId(s, 'el-kraken-you-acct', 'withdraw')), UserError);
+  assert.throws(() => play(s, acct, actionId(s, 'el-kraken-you-acct', 'withdraw')), (e) => e instanceof UserError && /nothing matched/.test(e.message) && !/every pair/.test(e.message));
+});
+
+test('the cast says what it simplifies and what is true', () => {
+  const said = (id) => CAST.elements.find((e) => e.id === id).description ?? '';
+  assert.match(said('el-you'), /amounts simplified/i);
+  assert.match(said('el-mm'), /amounts simplified/i);
+  assert.match(said('el-backed'), /not a share/);
+  assert.match(said('el-kraken'), /nothing moves on-chain/);
+  assert.doesNotMatch(said('el-alpaca'), /broker/);
+  assert.ok(!CAST.links.some((l) => (l.messages ?? []).some((m) => /broker/.test(m.label))), 'no message calls Alpaca the broker');
 });

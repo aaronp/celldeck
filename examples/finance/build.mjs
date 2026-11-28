@@ -32,24 +32,24 @@ export const CAST = {
   ],
   elements: [
     element('el-you', 'bb-you', 'You', 'user', [], {
-      ...say('A retail investor. Your cash starts in your bank. <b>deposit</b> moves $100 into your Kraken account; <b>buy stock</b> buys one AAPLx there.'),
+      ...say('A retail investor. Your cash starts in your bank. <b>deposit</b> moves $100 into your Kraken account; <b>buy stock</b> buys one AAPLx there. (Amounts simplified: each $100 chip stands for one share\'s worth.)'),
       messages: [
         msg('msg-deposit', 'deposit', [{ kind: 'send', from: { kind: 'source' }, message: 'deposit $100' }]),
         msg('msg-buy-stock', 'buy stock', [{ kind: 'send', from: { kind: 'query', q: '', tags: ['acct-you'], icons: [] }, message: 'pay' }]),
       ],
     }),
-    element('el-kraken', 'bb-kraken', 'Kraken', 'store', [], say(`An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken sells xStocks; it does not issue them. ${SOURCES}`)),
+    element('el-kraken', 'bb-kraken', 'Kraken', 'store', [], say(`An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken lists xStocks for trading; it does not issue them. Buying here changes only Kraken\'s ledger: nothing moves on-chain. ${SOURCES}`)),
     element('el-kraken-you-acct', 'bb-kraken-you', 'Your account', 'doc', ['acct-you'], {
       ...say("Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet."),
       messages: [msg('msg-withdraw', 'withdraw', [{ kind: 'send', from: { kind: 'source' }, message: 'withdraw to wallet' }])],
     }),
     element('el-kraken-mm-acct', 'bb-kraken-mm', "Seller's account", 'doc', ['acct-mm'], say("A seller's account in Kraken's ledger, here the market maker's.")),
     element('el-mm', 'bb-mm', 'Market maker', 'users', [], {
-      ...say('A professional firm. Firms like this mint and redeem xStocks directly with the issuer (reportedly only vetted firms can) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx.'),
+      ...say('A professional firm. Firms like this mint, and reportedly redeem, xStocks directly with the issuer (reportedly only vetted firms) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx. (Amounts simplified: each $100 chip stands for one share\'s worth.)'),
       messages: [msg('msg-subscribe', 'subscribe', [{ kind: 'send', from: { kind: 'source' }, message: 'pay for shares' }])],
     }),
-    element('el-backed', 'bb-backed', 'Backed Assets (JE) Ltd', 'shield', [], say(`The issuer: a Jersey company that exists only to issue and redeem xStocks. It buys each share through a broker, has it held by a custodian, and mints one token per share held. Part of Backed Finance AG; Kraken announced in December 2025 that it will acquire Backed. ${SOURCES}`)),
-    element('el-alpaca', 'bb-alpaca', 'Alpaca Securities', 'office', [], say('The broker and custodian holding the real shares behind xStocks (Kraken names Alpaca Securities LLC, with InCore Bank as a secondary custodian).')),
+    element('el-backed', 'bb-backed', 'Backed Assets (JE) Ltd', 'shield', [], say(`The issuer: a Jersey company that exists only to issue and redeem xStocks. It buys each share through a broker, has it held by a custodian, and mints one token per share held. A token is a claim on Backed, not a share: holders get no voting rights. Part of Backed Finance AG; Kraken announced in December 2025 that it will acquire Backed. ${SOURCES}`)),
+    element('el-alpaca', 'bb-alpaca', 'Alpaca Securities', 'office', [], say('The custodian holding the real shares behind xStocks (Kraken names Alpaca Securities LLC, with InCore Bank as a secondary custodian).')),
     element('el-custody-acct', 'bb-alpaca-backed', "Backed's account", 'lock', ['acct-custody']),
     element('el-solana', 'bb-solana', 'Solana', 'globe', [], say('A public blockchain, and the main home of xStocks tokens (there are Ethereum versions too). A wallet is an address on the chain; a token in it belongs to whoever holds that address\'s key.')),
     element('el-sol-kraken-addr', 'bb-sol-kraken', "Kraken's address", 'key', ['addr-kraken'], say("Kraken's own wallet: it holds the tokens behind its customers' records. Sellers deposited these.")),
@@ -59,8 +59,8 @@ export const CAST = {
   ],
   links: [
     newLink({ id: 'ln-backed-alpaca', from: 'el-backed', to: 'el-alpaca', label: 'holds shares at', messages: [
-      // The issuer spends the cash through the broker, then the share lands in its custody account.
-      msg('msg-pay-broker', 'pay broker', [
+      // The issuer pays the cash into custody to buy the share, which lands in its custody account.
+      msg('msg-fund-purchase', 'fund purchase', [
         { kind: 'move', which: q(['usd', 'backed']), into: 'target', leave: 'nothing', trail: false },
         { kind: 'send', from: { kind: 'source' }, message: 'buy share' },
       ]),
@@ -77,7 +77,7 @@ export const CAST = {
     newLink({ id: 'ln-mm-backed', from: 'el-mm', to: 'el-backed', label: 'subscribes with', messages: [
       msg('msg-pay-for-shares', 'pay for shares', [
         { kind: 'move', which: q(['usd', 'mm']), into: 'target', leave: 'nothing', trail: false },
-        { kind: 'send', from: { kind: 'target' }, message: 'pay broker' },
+        { kind: 'send', from: { kind: 'target' }, message: 'fund purchase' },
       ]),
     ] }),
     newLink({ id: 'ln-backed-custody', from: 'el-backed', to: 'el-custody-acct', label: 'buys shares into', messages: [
