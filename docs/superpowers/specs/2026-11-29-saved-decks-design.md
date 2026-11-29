@@ -24,6 +24,8 @@ behave like documents in a desktop app:
 - Folders, tags or sorting options beyond newest first.
 - Moving to IndexedDB (approach 2). Revisit if the space limit starts to bite.
 - Changing how Download, links or `?src=` examples work, apart from the menu label below.
+- Several tabs editing at once. The working copy is one shared key, as it is today, so two tabs still overwrite each
+  other's working copy. Saved documents are only written by Save, so they are safe. *(My call: same as today.)*
 
 ## Anti-goals
 
@@ -53,10 +55,18 @@ Save as.
 - **The working copy** stays where it is today (`celldeck:deck:v1`) and keeps autosaving every edit.
   - Existing users' decks therefore load unchanged, as an untitled working copy.
   - It is the deck you're editing, whichever document it came from.
-- **The current-document marker** is a new key, `celldeck:current`, holding `{ docId: string | null, dirty: boolean }`:
+- **The current-document marker** is a new key, `celldeck:current`, holding `{ docId: string | null }`:
   - `docId` is the document the working copy was opened from or last saved to;
   - `null` means Untitled;
-  - `dirty` is true once the working copy has changed since it was opened or saved.
+  - a `docId` whose document no longer exists counts as `null`.
+- **Unsaved changes ("dirty") are computed, not stored.** *(My call. Moving the camera or watching bubbles orbit must
+  not count, and undoing back to the saved state should clear it.)*
+  - The working copy is dirty when its views or its scene differ from the current document as last saved. The
+    comparison ignores the camera and orbiting bubbles' x/y, as the slide Save button already does (`sceneSig`).
+  - An Untitled working copy is dirty unless it is empty (no bubbles and no views).
+  - It is re-checked whenever the working copy autosaves.
+  - So a reload shows the right state. An existing user's deck, with no marker, is Untitled and dirty unless empty,
+    so their only copy is never discarded without asking.
 - **Each document** is stored at `celldeck:doc:<id>` as deck JSON, validated with `parseDeck` like every store write.
   - Ids are generated, never derived from the name, so renaming never moves data.
 - **The index** lives at `celldeck:docs`: `[{ id, name, savedAt }]`. `savedAt` is ISO time.
@@ -76,8 +86,9 @@ Save as.
 
 - **Save:** writes the working copy to the current document and clears `dirty`. With no current document (Untitled),
   it behaves as Save as.
-- **Save as…:** asks for a name, prefilled with the current document's name plus " copy", or the example or file
-  title for an Untitled deck. It writes a new document (or replaces one, after the prompt above), makes it current,
+- **Save as…:** asks for a name, prefilled with the current document's name plus " copy". For an Untitled deck it
+  uses the example's menu title (looked up from its `?src` path), else the opened file's name without `.json`, else
+  "Untitled". It writes a new document (or replaces one, after the prompt above), makes it current,
   and clears `dirty`.
 - **Open:** a submenu with:
   - a filter box (case-insensitive, matching anywhere in the name);
@@ -86,13 +97,23 @@ Save as.
   - per row, **Rename** and **Delete** (with confirmation);
   - at the bottom, **From file or link…**, today's Open dialog.
 - Choosing a document loads it into the working copy and makes it current. If the working copy is dirty, it first
-  asks "Discard unsaved changes to “<current name or Untitled>”?".
+  asks "Discard unsaved changes to “<current name or Untitled>”?". This one prompt replaces today's "Replace the deck
+  saved in this browser?" confirm, everywhere the working copy is replaced: Open, New, From file or link, and Save as
+  from an example. Only one prompt ever shows.
+- A document that fails to load (broken data) shows the error, and the working copy and current document stay as they
+  were. It stays in the list so it can be deleted.
 - **New** asks the same when dirty, and starts an Untitled deck.
 - **From file or link** works as today and gives an Untitled working copy (dirty). Save as names it.
-- Today's **Save as…** (download with a file picker) is renamed **Download as…**. **Download deck.json** is
-  unchanged.
+- Today's **Save as…** (download with a file picker) is renamed **Download as…**. **Download deck.json**, and its
+  write-back to an opened file ("Save to foo.json"), are unchanged and independent of Save.
+- **Menu order:** New, Open ▸, Save, Save as…, then a separator, Download deck.json, Download as…, the copy-link items,
+  and Examples.
+- **The slide buttons are renamed** to avoid two different "Save" buttons: the view editor's **Save** becomes
+  **Save slide** and **Save as new** becomes **New slide**. *(My call.)*
 - **Status** (where "Saved in this browser" shows today): `<name> · Saved`, `<name> · Unsaved changes`, or
-  `Untitled · Unsaved changes`.
+  `Untitled · Unsaved changes`. For an example or link in memory: `<title> · Example — Save as to keep`.
+- **A failed save** (storage full) shows "Save failed", leaves the document and the dirty state as they were, and
+  says: "This browser's storage is full (about 5 MB for all decks). Delete some saved decks, or Download this one."
 - **Keyboard:** ⌘S stays "save this slide". ⌘⇧S opens Save as…. *(My call: ⌘S is already taken by slides.)*
 
 ### Examples and links (`?src=`, `#deck=`)
@@ -107,7 +128,7 @@ Save as.
 
 - **Renaming** the current document updates the status.
 - **Deleting** the current document leaves the working copy as it is, now Untitled and dirty, so nothing is lost
-  until you choose to.
+  until you choose to. Deleting any other document leaves the current one alone.
 
 ### Tests
 
