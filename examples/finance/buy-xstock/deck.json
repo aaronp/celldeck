@@ -4,7 +4,9 @@
     "stage": {
       "grid": true,
       "color": null,
-      "opacity": 1
+      "opacity": 1,
+      "description": "Your account now holds the AAPLx record, and the seller has your $100. Kraken's wallet on Solana holds the same tokens as before: buying on Kraken moves nothing on-chain.",
+      "showDescription": true
     },
     "bubbles": [
       {
@@ -82,6 +84,132 @@
     ],
     "elements": [
       {
+        "id": "el-solana",
+        "bubbleId": "bb-solana",
+        "label": "Solana",
+        "icon": "globe",
+        "imageId": null,
+        "tags": [],
+        "hue": null,
+        "description": "A public blockchain, and the main home of xStocks tokens (there are Ethereum versions too). A wallet is an address on the chain; a token in it belongs to whoever holds that address's key.",
+        "showDescription": true,
+        "seq": 9
+      },
+      {
+        "id": "el-sol-kraken-addr",
+        "bubbleId": "bb-sol-kraken",
+        "label": "Kraken's address",
+        "icon": "key",
+        "imageId": null,
+        "tags": [
+          "addr-kraken"
+        ],
+        "hue": null,
+        "description": "Kraken's own wallet: it holds the tokens behind its customers' records. Sellers deposited these.",
+        "showDescription": true,
+        "seq": 10
+      },
+      {
+        "id": "el-tok-kraken-1",
+        "bubbleId": "bb-sol-kraken",
+        "label": "AAPLx",
+        "icon": "chart",
+        "imageId": null,
+        "tags": [
+          "xstock"
+        ],
+        "hue": "violet",
+        "seq": 18
+      },
+      {
+        "id": "el-tok-kraken-2",
+        "bubbleId": "bb-sol-kraken",
+        "label": "AAPLx",
+        "icon": "chart",
+        "imageId": null,
+        "tags": [
+          "xstock"
+        ],
+        "hue": "violet",
+        "seq": 19
+      },
+      {
+        "id": "el-tok-kraken-3",
+        "bubbleId": "bb-sol-kraken",
+        "label": "AAPLx",
+        "icon": "chart",
+        "imageId": null,
+        "tags": [
+          "xstock"
+        ],
+        "hue": "violet",
+        "seq": 20
+      },
+      {
+        "id": "el-kraken-mm-acct",
+        "bubbleId": "bb-kraken-mm",
+        "label": "Seller's account",
+        "icon": "doc",
+        "imageId": null,
+        "tags": [
+          "acct-mm"
+        ],
+        "hue": null,
+        "description": "A seller's account in Kraken's ledger, here the market maker's.",
+        "showDescription": true,
+        "seq": 4
+      },
+      {
+        "id": "el-rec-mm-xstock-2",
+        "bubbleId": "bb-kraken-mm",
+        "label": "AAPLx",
+        "icon": "doc",
+        "imageId": null,
+        "tags": [
+          "xstock"
+        ],
+        "hue": null,
+        "seq": 16
+      },
+      {
+        "id": "el-rec-mm-xstock-3",
+        "bubbleId": "bb-kraken-mm",
+        "label": "AAPLx",
+        "icon": "doc",
+        "imageId": null,
+        "tags": [
+          "xstock"
+        ],
+        "hue": null,
+        "seq": 17
+      },
+      {
+        "id": "el-kraken",
+        "bubbleId": "bb-kraken",
+        "label": "Kraken",
+        "icon": "store",
+        "imageId": null,
+        "tags": [],
+        "hue": null,
+        "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken lists xStocks for trading; it does not issue them. Buying here changes only Kraken's ledger: nothing moves on-chain. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+        "showDescription": true,
+        "seq": 2
+      },
+      {
+        "id": "el-kraken-you-acct",
+        "bubbleId": "bb-kraken-you",
+        "label": "Your account",
+        "icon": "doc",
+        "imageId": null,
+        "tags": [
+          "acct-you"
+        ],
+        "hue": null,
+        "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
+        "showDescription": true,
+        "seq": 3
+      },
+      {
         "id": "el-you",
         "bubbleId": "bb-you",
         "label": "You",
@@ -127,74 +255,8 @@
         "seq": 1
       },
       {
-        "id": "el-kraken",
-        "bubbleId": "bb-kraken",
-        "label": "Kraken",
-        "icon": "store",
-        "imageId": null,
-        "tags": [],
-        "hue": null,
-        "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken lists xStocks for trading; it does not issue them. Buying here changes only Kraken's ledger: nothing moves on-chain. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
-        "showDescription": true,
-        "seq": 2
-      },
-      {
-        "id": "el-kraken-you-acct",
-        "bubbleId": "bb-kraken-you",
-        "label": "Your account",
-        "icon": "doc",
-        "imageId": null,
-        "tags": [
-          "acct-you"
-        ],
-        "hue": null,
-        "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
-        "showDescription": true,
-        "seq": 3
-      },
-      {
-        "id": "el-kraken-mm-acct",
-        "bubbleId": "bb-kraken-mm",
-        "label": "Seller's account",
-        "icon": "doc",
-        "imageId": null,
-        "tags": [
-          "acct-mm"
-        ],
-        "hue": null,
-        "description": "A seller's account in Kraken's ledger, here the market maker's.",
-        "showDescription": true,
-        "seq": 4
-      },
-      {
-        "id": "el-solana",
-        "bubbleId": "bb-solana",
-        "label": "Solana",
-        "icon": "globe",
-        "imageId": null,
-        "tags": [],
-        "hue": null,
-        "description": "A public blockchain, and the main home of xStocks tokens (there are Ethereum versions too). A wallet is an address on the chain; a token in it belongs to whoever holds that address's key.",
-        "showDescription": true,
-        "seq": 9
-      },
-      {
-        "id": "el-sol-kraken-addr",
-        "bubbleId": "bb-sol-kraken",
-        "label": "Kraken's address",
-        "icon": "key",
-        "imageId": null,
-        "tags": [
-          "addr-kraken"
-        ],
-        "hue": null,
-        "description": "Kraken's own wallet: it holds the tokens behind its customers' records. Sellers deposited these.",
-        "showDescription": true,
-        "seq": 10
-      },
-      {
         "id": "el-usd-you-1",
-        "bubbleId": "bb-you",
+        "bubbleId": "bb-kraken-mm",
         "label": "$100",
         "icon": null,
         "imageId": null,
@@ -206,7 +268,7 @@
       },
       {
         "id": "el-rec-mm-xstock-1",
-        "bubbleId": "bb-kraken-mm",
+        "bubbleId": "bb-kraken-you",
         "label": "AAPLx",
         "icon": "doc",
         "imageId": null,
@@ -215,66 +277,6 @@
         ],
         "hue": null,
         "seq": 15
-      },
-      {
-        "id": "el-rec-mm-xstock-2",
-        "bubbleId": "bb-kraken-mm",
-        "label": "AAPLx",
-        "icon": "doc",
-        "imageId": null,
-        "tags": [
-          "xstock"
-        ],
-        "hue": null,
-        "seq": 16
-      },
-      {
-        "id": "el-rec-mm-xstock-3",
-        "bubbleId": "bb-kraken-mm",
-        "label": "AAPLx",
-        "icon": "doc",
-        "imageId": null,
-        "tags": [
-          "xstock"
-        ],
-        "hue": null,
-        "seq": 17
-      },
-      {
-        "id": "el-tok-kraken-1",
-        "bubbleId": "bb-sol-kraken",
-        "label": "AAPLx",
-        "icon": "chart",
-        "imageId": null,
-        "tags": [
-          "xstock"
-        ],
-        "hue": "violet",
-        "seq": 18
-      },
-      {
-        "id": "el-tok-kraken-2",
-        "bubbleId": "bb-sol-kraken",
-        "label": "AAPLx",
-        "icon": "chart",
-        "imageId": null,
-        "tags": [
-          "xstock"
-        ],
-        "hue": "violet",
-        "seq": 19
-      },
-      {
-        "id": "el-tok-kraken-3",
-        "bubbleId": "bb-sol-kraken",
-        "label": "AAPLx",
-        "icon": "chart",
-        "imageId": null,
-        "tags": [
-          "xstock"
-        ],
-        "hue": "violet",
-        "seq": 20
       }
     ],
     "links": [
@@ -413,7 +415,9 @@
         "stage": {
           "grid": true,
           "color": null,
-          "opacity": 1
+          "opacity": 1,
+          "description": "You are a retail investor, with $100 in your bank. (Amounts simplified: each $100 chip stands for one share's worth.)",
+          "showDescription": true
         },
         "bubbles": [
           {
@@ -502,7 +506,9 @@
         "stage": {
           "grid": true,
           "color": null,
-          "opacity": 1
+          "opacity": 1,
+          "description": "Kraken is an exchange. Your account there lives in Kraken's own ledger: records of what Kraken owes you.",
+          "showDescription": true
         },
         "bubbles": [
           {
@@ -542,6 +548,32 @@
           }
         ],
         "elements": [
+          {
+            "id": "el-kraken",
+            "bubbleId": "bb-kraken",
+            "label": "Kraken",
+            "icon": "store",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken lists xStocks for trading; it does not issue them. Buying here changes only Kraken's ledger: nothing moves on-chain. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+            "showDescription": true,
+            "seq": 2
+          },
+          {
+            "id": "el-kraken-you-acct",
+            "bubbleId": "bb-kraken-you",
+            "label": "Your account",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "acct-you"
+            ],
+            "hue": null,
+            "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
+            "showDescription": true,
+            "seq": 3
+          },
           {
             "id": "el-you",
             "bubbleId": "bb-you",
@@ -586,32 +618,6 @@
               }
             ],
             "seq": 1
-          },
-          {
-            "id": "el-kraken",
-            "bubbleId": "bb-kraken",
-            "label": "Kraken",
-            "icon": "store",
-            "imageId": null,
-            "tags": [],
-            "hue": null,
-            "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken lists xStocks for trading; it does not issue them. Buying here changes only Kraken's ledger: nothing moves on-chain. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
-            "showDescription": true,
-            "seq": 2
-          },
-          {
-            "id": "el-kraken-you-acct",
-            "bubbleId": "bb-kraken-you",
-            "label": "Your account",
-            "icon": "doc",
-            "imageId": null,
-            "tags": [
-              "acct-you"
-            ],
-            "hue": null,
-            "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
-            "showDescription": true,
-            "seq": 3
           },
           {
             "id": "el-usd-you-1",
@@ -676,7 +682,9 @@
         "stage": {
           "grid": true,
           "color": null,
-          "opacity": 1
+          "opacity": 1,
+          "description": "A seller, here a market maker, has an account in the same ledger, holding AAPLx records. Trades match on Kraken's own order book, in USD.",
+          "showDescription": true
         },
         "bubbles": [
           {
@@ -730,6 +738,82 @@
         ],
         "elements": [
           {
+            "id": "el-kraken-mm-acct",
+            "bubbleId": "bb-kraken-mm",
+            "label": "Seller's account",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "acct-mm"
+            ],
+            "hue": null,
+            "description": "A seller's account in Kraken's ledger, here the market maker's.",
+            "showDescription": true,
+            "seq": 4
+          },
+          {
+            "id": "el-rec-mm-xstock-1",
+            "bubbleId": "bb-kraken-mm",
+            "label": "AAPLx",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": null,
+            "seq": 15
+          },
+          {
+            "id": "el-rec-mm-xstock-2",
+            "bubbleId": "bb-kraken-mm",
+            "label": "AAPLx",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": null,
+            "seq": 16
+          },
+          {
+            "id": "el-rec-mm-xstock-3",
+            "bubbleId": "bb-kraken-mm",
+            "label": "AAPLx",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": null,
+            "seq": 17
+          },
+          {
+            "id": "el-kraken",
+            "bubbleId": "bb-kraken",
+            "label": "Kraken",
+            "icon": "store",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken lists xStocks for trading; it does not issue them. Buying here changes only Kraken's ledger: nothing moves on-chain. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+            "showDescription": true,
+            "seq": 2
+          },
+          {
+            "id": "el-kraken-you-acct",
+            "bubbleId": "bb-kraken-you",
+            "label": "Your account",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "acct-you"
+            ],
+            "hue": null,
+            "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
+            "showDescription": true,
+            "seq": 3
+          },
+          {
             "id": "el-you",
             "bubbleId": "bb-you",
             "label": "You",
@@ -775,46 +859,6 @@
             "seq": 1
           },
           {
-            "id": "el-kraken",
-            "bubbleId": "bb-kraken",
-            "label": "Kraken",
-            "icon": "store",
-            "imageId": null,
-            "tags": [],
-            "hue": null,
-            "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken lists xStocks for trading; it does not issue them. Buying here changes only Kraken's ledger: nothing moves on-chain. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
-            "showDescription": true,
-            "seq": 2
-          },
-          {
-            "id": "el-kraken-you-acct",
-            "bubbleId": "bb-kraken-you",
-            "label": "Your account",
-            "icon": "doc",
-            "imageId": null,
-            "tags": [
-              "acct-you"
-            ],
-            "hue": null,
-            "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
-            "showDescription": true,
-            "seq": 3
-          },
-          {
-            "id": "el-kraken-mm-acct",
-            "bubbleId": "bb-kraken-mm",
-            "label": "Seller's account",
-            "icon": "doc",
-            "imageId": null,
-            "tags": [
-              "acct-mm"
-            ],
-            "hue": null,
-            "description": "A seller's account in Kraken's ledger, here the market maker's.",
-            "showDescription": true,
-            "seq": 4
-          },
-          {
             "id": "el-usd-you-1",
             "bubbleId": "bb-you",
             "label": "$100",
@@ -825,42 +869,6 @@
             ],
             "hue": "green",
             "seq": 14
-          },
-          {
-            "id": "el-rec-mm-xstock-1",
-            "bubbleId": "bb-kraken-mm",
-            "label": "AAPLx",
-            "icon": "doc",
-            "imageId": null,
-            "tags": [
-              "xstock"
-            ],
-            "hue": null,
-            "seq": 15
-          },
-          {
-            "id": "el-rec-mm-xstock-2",
-            "bubbleId": "bb-kraken-mm",
-            "label": "AAPLx",
-            "icon": "doc",
-            "imageId": null,
-            "tags": [
-              "xstock"
-            ],
-            "hue": null,
-            "seq": 16
-          },
-          {
-            "id": "el-rec-mm-xstock-3",
-            "bubbleId": "bb-kraken-mm",
-            "label": "AAPLx",
-            "icon": "doc",
-            "imageId": null,
-            "tags": [
-              "xstock"
-            ],
-            "hue": null,
-            "seq": 17
           }
         ],
         "links": [
@@ -989,7 +997,7 @@
           "grid": true,
           "color": null,
           "opacity": 1,
-          "description": "Select <b>You</b>, press <b>deposit</b>, then <b>buy stock</b>.",
+          "description": "You deposit $100, then buy one AAPLx. Kraken moves your cash to the seller's account and the seller's record to yours.",
           "showDescription": true
         },
         "bubbles": [
@@ -1044,6 +1052,82 @@
         ],
         "elements": [
           {
+            "id": "el-kraken-mm-acct",
+            "bubbleId": "bb-kraken-mm",
+            "label": "Seller's account",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "acct-mm"
+            ],
+            "hue": null,
+            "description": "A seller's account in Kraken's ledger, here the market maker's.",
+            "showDescription": true,
+            "seq": 4
+          },
+          {
+            "id": "el-rec-mm-xstock-1",
+            "bubbleId": "bb-kraken-mm",
+            "label": "AAPLx",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": null,
+            "seq": 15
+          },
+          {
+            "id": "el-rec-mm-xstock-2",
+            "bubbleId": "bb-kraken-mm",
+            "label": "AAPLx",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": null,
+            "seq": 16
+          },
+          {
+            "id": "el-rec-mm-xstock-3",
+            "bubbleId": "bb-kraken-mm",
+            "label": "AAPLx",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": null,
+            "seq": 17
+          },
+          {
+            "id": "el-kraken",
+            "bubbleId": "bb-kraken",
+            "label": "Kraken",
+            "icon": "store",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken lists xStocks for trading; it does not issue them. Buying here changes only Kraken's ledger: nothing moves on-chain. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+            "showDescription": true,
+            "seq": 2
+          },
+          {
+            "id": "el-kraken-you-acct",
+            "bubbleId": "bb-kraken-you",
+            "label": "Your account",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "acct-you"
+            ],
+            "hue": null,
+            "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
+            "showDescription": true,
+            "seq": 3
+          },
+          {
             "id": "el-you",
             "bubbleId": "bb-you",
             "label": "You",
@@ -1089,46 +1173,6 @@
             "seq": 1
           },
           {
-            "id": "el-kraken",
-            "bubbleId": "bb-kraken",
-            "label": "Kraken",
-            "icon": "store",
-            "imageId": null,
-            "tags": [],
-            "hue": null,
-            "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken lists xStocks for trading; it does not issue them. Buying here changes only Kraken's ledger: nothing moves on-chain. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
-            "showDescription": true,
-            "seq": 2
-          },
-          {
-            "id": "el-kraken-you-acct",
-            "bubbleId": "bb-kraken-you",
-            "label": "Your account",
-            "icon": "doc",
-            "imageId": null,
-            "tags": [
-              "acct-you"
-            ],
-            "hue": null,
-            "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
-            "showDescription": true,
-            "seq": 3
-          },
-          {
-            "id": "el-kraken-mm-acct",
-            "bubbleId": "bb-kraken-mm",
-            "label": "Seller's account",
-            "icon": "doc",
-            "imageId": null,
-            "tags": [
-              "acct-mm"
-            ],
-            "hue": null,
-            "description": "A seller's account in Kraken's ledger, here the market maker's.",
-            "showDescription": true,
-            "seq": 4
-          },
-          {
             "id": "el-usd-you-1",
             "bubbleId": "bb-you",
             "label": "$100",
@@ -1139,42 +1183,6 @@
             ],
             "hue": "green",
             "seq": 14
-          },
-          {
-            "id": "el-rec-mm-xstock-1",
-            "bubbleId": "bb-kraken-mm",
-            "label": "AAPLx",
-            "icon": "doc",
-            "imageId": null,
-            "tags": [
-              "xstock"
-            ],
-            "hue": null,
-            "seq": 15
-          },
-          {
-            "id": "el-rec-mm-xstock-2",
-            "bubbleId": "bb-kraken-mm",
-            "label": "AAPLx",
-            "icon": "doc",
-            "imageId": null,
-            "tags": [
-              "xstock"
-            ],
-            "hue": null,
-            "seq": 16
-          },
-          {
-            "id": "el-rec-mm-xstock-3",
-            "bubbleId": "bb-kraken-mm",
-            "label": "AAPLx",
-            "icon": "doc",
-            "imageId": null,
-            "tags": [
-              "xstock"
-            ],
-            "hue": null,
-            "seq": 17
           }
         ],
         "links": [
@@ -1293,7 +1301,23 @@
         "x": -670,
         "y": 320,
         "zoom": 1.1
-      }
+      },
+      "presses": [
+        {
+          "at": {
+            "kind": "element",
+            "id": "el-you"
+          },
+          "messageId": "msg-deposit"
+        },
+        {
+          "at": {
+            "kind": "element",
+            "id": "el-you"
+          },
+          "messageId": "msg-buy-stock"
+        }
+      ]
     },
     {
       "id": "v-onchain",
@@ -1302,7 +1326,9 @@
         "stage": {
           "grid": true,
           "color": null,
-          "opacity": 1
+          "opacity": 1,
+          "description": "Your account now holds the AAPLx record, and the seller has your $100. Kraken's wallet on Solana holds the same tokens as before: buying on Kraken moves nothing on-chain.",
+          "showDescription": true
         },
         "bubbles": [
           {
@@ -1380,6 +1406,132 @@
         ],
         "elements": [
           {
+            "id": "el-solana",
+            "bubbleId": "bb-solana",
+            "label": "Solana",
+            "icon": "globe",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "A public blockchain, and the main home of xStocks tokens (there are Ethereum versions too). A wallet is an address on the chain; a token in it belongs to whoever holds that address's key.",
+            "showDescription": true,
+            "seq": 9
+          },
+          {
+            "id": "el-sol-kraken-addr",
+            "bubbleId": "bb-sol-kraken",
+            "label": "Kraken's address",
+            "icon": "key",
+            "imageId": null,
+            "tags": [
+              "addr-kraken"
+            ],
+            "hue": null,
+            "description": "Kraken's own wallet: it holds the tokens behind its customers' records. Sellers deposited these.",
+            "showDescription": true,
+            "seq": 10
+          },
+          {
+            "id": "el-tok-kraken-1",
+            "bubbleId": "bb-sol-kraken",
+            "label": "AAPLx",
+            "icon": "chart",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": "violet",
+            "seq": 18
+          },
+          {
+            "id": "el-tok-kraken-2",
+            "bubbleId": "bb-sol-kraken",
+            "label": "AAPLx",
+            "icon": "chart",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": "violet",
+            "seq": 19
+          },
+          {
+            "id": "el-tok-kraken-3",
+            "bubbleId": "bb-sol-kraken",
+            "label": "AAPLx",
+            "icon": "chart",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": "violet",
+            "seq": 20
+          },
+          {
+            "id": "el-kraken-mm-acct",
+            "bubbleId": "bb-kraken-mm",
+            "label": "Seller's account",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "acct-mm"
+            ],
+            "hue": null,
+            "description": "A seller's account in Kraken's ledger, here the market maker's.",
+            "showDescription": true,
+            "seq": 4
+          },
+          {
+            "id": "el-rec-mm-xstock-2",
+            "bubbleId": "bb-kraken-mm",
+            "label": "AAPLx",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": null,
+            "seq": 16
+          },
+          {
+            "id": "el-rec-mm-xstock-3",
+            "bubbleId": "bb-kraken-mm",
+            "label": "AAPLx",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": null,
+            "seq": 17
+          },
+          {
+            "id": "el-kraken",
+            "bubbleId": "bb-kraken",
+            "label": "Kraken",
+            "icon": "store",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken lists xStocks for trading; it does not issue them. Buying here changes only Kraken's ledger: nothing moves on-chain. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+            "showDescription": true,
+            "seq": 2
+          },
+          {
+            "id": "el-kraken-you-acct",
+            "bubbleId": "bb-kraken-you",
+            "label": "Your account",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "acct-you"
+            ],
+            "hue": null,
+            "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
+            "showDescription": true,
+            "seq": 3
+          },
+          {
             "id": "el-you",
             "bubbleId": "bb-you",
             "label": "You",
@@ -1425,74 +1577,8 @@
             "seq": 1
           },
           {
-            "id": "el-kraken",
-            "bubbleId": "bb-kraken",
-            "label": "Kraken",
-            "icon": "store",
-            "imageId": null,
-            "tags": [],
-            "hue": null,
-            "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken lists xStocks for trading; it does not issue them. Buying here changes only Kraken's ledger: nothing moves on-chain. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
-            "showDescription": true,
-            "seq": 2
-          },
-          {
-            "id": "el-kraken-you-acct",
-            "bubbleId": "bb-kraken-you",
-            "label": "Your account",
-            "icon": "doc",
-            "imageId": null,
-            "tags": [
-              "acct-you"
-            ],
-            "hue": null,
-            "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
-            "showDescription": true,
-            "seq": 3
-          },
-          {
-            "id": "el-kraken-mm-acct",
-            "bubbleId": "bb-kraken-mm",
-            "label": "Seller's account",
-            "icon": "doc",
-            "imageId": null,
-            "tags": [
-              "acct-mm"
-            ],
-            "hue": null,
-            "description": "A seller's account in Kraken's ledger, here the market maker's.",
-            "showDescription": true,
-            "seq": 4
-          },
-          {
-            "id": "el-solana",
-            "bubbleId": "bb-solana",
-            "label": "Solana",
-            "icon": "globe",
-            "imageId": null,
-            "tags": [],
-            "hue": null,
-            "description": "A public blockchain, and the main home of xStocks tokens (there are Ethereum versions too). A wallet is an address on the chain; a token in it belongs to whoever holds that address's key.",
-            "showDescription": true,
-            "seq": 9
-          },
-          {
-            "id": "el-sol-kraken-addr",
-            "bubbleId": "bb-sol-kraken",
-            "label": "Kraken's address",
-            "icon": "key",
-            "imageId": null,
-            "tags": [
-              "addr-kraken"
-            ],
-            "hue": null,
-            "description": "Kraken's own wallet: it holds the tokens behind its customers' records. Sellers deposited these.",
-            "showDescription": true,
-            "seq": 10
-          },
-          {
             "id": "el-usd-you-1",
-            "bubbleId": "bb-you",
+            "bubbleId": "bb-kraken-mm",
             "label": "$100",
             "icon": null,
             "imageId": null,
@@ -1504,7 +1590,7 @@
           },
           {
             "id": "el-rec-mm-xstock-1",
-            "bubbleId": "bb-kraken-mm",
+            "bubbleId": "bb-kraken-you",
             "label": "AAPLx",
             "icon": "doc",
             "imageId": null,
@@ -1513,66 +1599,6 @@
             ],
             "hue": null,
             "seq": 15
-          },
-          {
-            "id": "el-rec-mm-xstock-2",
-            "bubbleId": "bb-kraken-mm",
-            "label": "AAPLx",
-            "icon": "doc",
-            "imageId": null,
-            "tags": [
-              "xstock"
-            ],
-            "hue": null,
-            "seq": 16
-          },
-          {
-            "id": "el-rec-mm-xstock-3",
-            "bubbleId": "bb-kraken-mm",
-            "label": "AAPLx",
-            "icon": "doc",
-            "imageId": null,
-            "tags": [
-              "xstock"
-            ],
-            "hue": null,
-            "seq": 17
-          },
-          {
-            "id": "el-tok-kraken-1",
-            "bubbleId": "bb-sol-kraken",
-            "label": "AAPLx",
-            "icon": "chart",
-            "imageId": null,
-            "tags": [
-              "xstock"
-            ],
-            "hue": "violet",
-            "seq": 18
-          },
-          {
-            "id": "el-tok-kraken-2",
-            "bubbleId": "bb-sol-kraken",
-            "label": "AAPLx",
-            "icon": "chart",
-            "imageId": null,
-            "tags": [
-              "xstock"
-            ],
-            "hue": "violet",
-            "seq": 19
-          },
-          {
-            "id": "el-tok-kraken-3",
-            "bubbleId": "bb-sol-kraken",
-            "label": "AAPLx",
-            "icon": "chart",
-            "imageId": null,
-            "tags": [
-              "xstock"
-            ],
-            "hue": "violet",
-            "seq": 20
           }
         ],
         "links": [

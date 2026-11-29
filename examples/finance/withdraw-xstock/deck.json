@@ -5,7 +5,7 @@
       "grid": true,
       "color": null,
       "opacity": 1,
-      "description": "Select <b>Your account</b>, press <b>withdraw</b>.",
+      "description": "Kraken sends a real token from its wallet to yours. Your record at Kraken turns into a ghost.",
       "showDescription": true
     },
     "bubbles": [
@@ -73,6 +73,82 @@
     ],
     "elements": [
       {
+        "id": "el-sol-you-addr",
+        "bubbleId": "bb-sol-you",
+        "label": "Your address",
+        "icon": "key",
+        "imageId": null,
+        "tags": [
+          "addr-you"
+        ],
+        "hue": null,
+        "description": "Your own wallet. A token here is yours on-chain, not a record at Kraken.",
+        "showDescription": true,
+        "seq": 11
+      },
+      {
+        "id": "el-solana",
+        "bubbleId": "bb-solana",
+        "label": "Solana",
+        "icon": "globe",
+        "imageId": null,
+        "tags": [],
+        "hue": null,
+        "description": "A public blockchain, and the main home of xStocks tokens (there are Ethereum versions too). A wallet is an address on the chain; a token in it belongs to whoever holds that address's key.",
+        "showDescription": true,
+        "seq": 9
+      },
+      {
+        "id": "el-sol-kraken-addr",
+        "bubbleId": "bb-sol-kraken",
+        "label": "Kraken's address",
+        "icon": "key",
+        "imageId": null,
+        "tags": [
+          "addr-kraken"
+        ],
+        "hue": null,
+        "description": "Kraken's own wallet: it holds the tokens behind its customers' records. Sellers deposited these.",
+        "showDescription": true,
+        "seq": 10
+      },
+      {
+        "id": "el-tok-kraken-1",
+        "bubbleId": "bb-sol-kraken",
+        "label": "AAPLx",
+        "icon": "chart",
+        "imageId": null,
+        "tags": [
+          "xstock"
+        ],
+        "hue": "violet",
+        "seq": 15
+      },
+      {
+        "id": "el-tok-kraken-2",
+        "bubbleId": "bb-sol-kraken",
+        "label": "AAPLx",
+        "icon": "chart",
+        "imageId": null,
+        "tags": [
+          "xstock"
+        ],
+        "hue": "violet",
+        "seq": 16
+      },
+      {
+        "id": "el-tok-kraken-3",
+        "bubbleId": "bb-sol-kraken",
+        "label": "AAPLx",
+        "icon": "chart",
+        "imageId": null,
+        "tags": [
+          "xstock"
+        ],
+        "hue": "violet",
+        "seq": 17
+      },
+      {
         "id": "el-kraken",
         "bubbleId": "bb-kraken",
         "label": "Kraken",
@@ -114,46 +190,6 @@
         "seq": 3
       },
       {
-        "id": "el-solana",
-        "bubbleId": "bb-solana",
-        "label": "Solana",
-        "icon": "globe",
-        "imageId": null,
-        "tags": [],
-        "hue": null,
-        "description": "A public blockchain, and the main home of xStocks tokens (there are Ethereum versions too). A wallet is an address on the chain; a token in it belongs to whoever holds that address's key.",
-        "showDescription": true,
-        "seq": 9
-      },
-      {
-        "id": "el-sol-kraken-addr",
-        "bubbleId": "bb-sol-kraken",
-        "label": "Kraken's address",
-        "icon": "key",
-        "imageId": null,
-        "tags": [
-          "addr-kraken"
-        ],
-        "hue": null,
-        "description": "Kraken's own wallet: it holds the tokens behind its customers' records. Sellers deposited these.",
-        "showDescription": true,
-        "seq": 10
-      },
-      {
-        "id": "el-sol-you-addr",
-        "bubbleId": "bb-sol-you",
-        "label": "Your address",
-        "icon": "key",
-        "imageId": null,
-        "tags": [
-          "addr-you"
-        ],
-        "hue": null,
-        "description": "Your own wallet. A token here is yours on-chain, not a record at Kraken.",
-        "showDescription": true,
-        "seq": 11
-      },
-      {
         "id": "el-rec-you-xstock-1",
         "bubbleId": "bb-kraken-you",
         "label": "AAPLx",
@@ -164,42 +200,6 @@
         ],
         "hue": null,
         "seq": 14
-      },
-      {
-        "id": "el-tok-kraken-1",
-        "bubbleId": "bb-sol-kraken",
-        "label": "AAPLx",
-        "icon": "chart",
-        "imageId": null,
-        "tags": [
-          "xstock"
-        ],
-        "hue": "violet",
-        "seq": 15
-      },
-      {
-        "id": "el-tok-kraken-2",
-        "bubbleId": "bb-sol-kraken",
-        "label": "AAPLx",
-        "icon": "chart",
-        "imageId": null,
-        "tags": [
-          "xstock"
-        ],
-        "hue": "violet",
-        "seq": 16
-      },
-      {
-        "id": "el-tok-kraken-3",
-        "bubbleId": "bb-sol-kraken",
-        "label": "AAPLx",
-        "icon": "chart",
-        "imageId": null,
-        "tags": [
-          "xstock"
-        ],
-        "hue": "violet",
-        "seq": 17
       }
     ],
     "links": [
@@ -304,7 +304,9 @@
         "stage": {
           "grid": true,
           "color": null,
-          "opacity": 1
+          "opacity": 1,
+          "description": "Your Kraken account holds an AAPLx record: Kraken's ledger saying what it owes you. A record is not a token.",
+          "showDescription": true
         },
         "bubbles": [
           {
@@ -402,7 +404,9 @@
         "stage": {
           "grid": true,
           "color": null,
-          "opacity": 1
+          "opacity": 1,
+          "description": "The real tokens sit on Solana in Kraken's own wallet, behind its customers' records.",
+          "showDescription": true
         },
         "bubbles": [
           {
@@ -456,6 +460,68 @@
         ],
         "elements": [
           {
+            "id": "el-solana",
+            "bubbleId": "bb-solana",
+            "label": "Solana",
+            "icon": "globe",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "A public blockchain, and the main home of xStocks tokens (there are Ethereum versions too). A wallet is an address on the chain; a token in it belongs to whoever holds that address's key.",
+            "showDescription": true,
+            "seq": 9
+          },
+          {
+            "id": "el-sol-kraken-addr",
+            "bubbleId": "bb-sol-kraken",
+            "label": "Kraken's address",
+            "icon": "key",
+            "imageId": null,
+            "tags": [
+              "addr-kraken"
+            ],
+            "hue": null,
+            "description": "Kraken's own wallet: it holds the tokens behind its customers' records. Sellers deposited these.",
+            "showDescription": true,
+            "seq": 10
+          },
+          {
+            "id": "el-tok-kraken-1",
+            "bubbleId": "bb-sol-kraken",
+            "label": "AAPLx",
+            "icon": "chart",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": "violet",
+            "seq": 15
+          },
+          {
+            "id": "el-tok-kraken-2",
+            "bubbleId": "bb-sol-kraken",
+            "label": "AAPLx",
+            "icon": "chart",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": "violet",
+            "seq": 16
+          },
+          {
+            "id": "el-tok-kraken-3",
+            "bubbleId": "bb-sol-kraken",
+            "label": "AAPLx",
+            "icon": "chart",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": "violet",
+            "seq": 17
+          },
+          {
             "id": "el-kraken",
             "bubbleId": "bb-kraken",
             "label": "Kraken",
@@ -497,32 +563,6 @@
             "seq": 3
           },
           {
-            "id": "el-solana",
-            "bubbleId": "bb-solana",
-            "label": "Solana",
-            "icon": "globe",
-            "imageId": null,
-            "tags": [],
-            "hue": null,
-            "description": "A public blockchain, and the main home of xStocks tokens (there are Ethereum versions too). A wallet is an address on the chain; a token in it belongs to whoever holds that address's key.",
-            "showDescription": true,
-            "seq": 9
-          },
-          {
-            "id": "el-sol-kraken-addr",
-            "bubbleId": "bb-sol-kraken",
-            "label": "Kraken's address",
-            "icon": "key",
-            "imageId": null,
-            "tags": [
-              "addr-kraken"
-            ],
-            "hue": null,
-            "description": "Kraken's own wallet: it holds the tokens behind its customers' records. Sellers deposited these.",
-            "showDescription": true,
-            "seq": 10
-          },
-          {
             "id": "el-rec-you-xstock-1",
             "bubbleId": "bb-kraken-you",
             "label": "AAPLx",
@@ -533,42 +573,6 @@
             ],
             "hue": null,
             "seq": 14
-          },
-          {
-            "id": "el-tok-kraken-1",
-            "bubbleId": "bb-sol-kraken",
-            "label": "AAPLx",
-            "icon": "chart",
-            "imageId": null,
-            "tags": [
-              "xstock"
-            ],
-            "hue": "violet",
-            "seq": 15
-          },
-          {
-            "id": "el-tok-kraken-2",
-            "bubbleId": "bb-sol-kraken",
-            "label": "AAPLx",
-            "icon": "chart",
-            "imageId": null,
-            "tags": [
-              "xstock"
-            ],
-            "hue": "violet",
-            "seq": 16
-          },
-          {
-            "id": "el-tok-kraken-3",
-            "bubbleId": "bb-sol-kraken",
-            "label": "AAPLx",
-            "icon": "chart",
-            "imageId": null,
-            "tags": [
-              "xstock"
-            ],
-            "hue": "violet",
-            "seq": 17
           }
         ],
         "links": [
@@ -598,7 +602,9 @@
         "stage": {
           "grid": true,
           "color": null,
-          "opacity": 1
+          "opacity": 1,
+          "description": "You also have your own Solana wallet. A token there is yours on-chain, not a record at Kraken.",
+          "showDescription": true
         },
         "bubbles": [
           {
@@ -665,6 +671,82 @@
         ],
         "elements": [
           {
+            "id": "el-sol-you-addr",
+            "bubbleId": "bb-sol-you",
+            "label": "Your address",
+            "icon": "key",
+            "imageId": null,
+            "tags": [
+              "addr-you"
+            ],
+            "hue": null,
+            "description": "Your own wallet. A token here is yours on-chain, not a record at Kraken.",
+            "showDescription": true,
+            "seq": 11
+          },
+          {
+            "id": "el-solana",
+            "bubbleId": "bb-solana",
+            "label": "Solana",
+            "icon": "globe",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "A public blockchain, and the main home of xStocks tokens (there are Ethereum versions too). A wallet is an address on the chain; a token in it belongs to whoever holds that address's key.",
+            "showDescription": true,
+            "seq": 9
+          },
+          {
+            "id": "el-sol-kraken-addr",
+            "bubbleId": "bb-sol-kraken",
+            "label": "Kraken's address",
+            "icon": "key",
+            "imageId": null,
+            "tags": [
+              "addr-kraken"
+            ],
+            "hue": null,
+            "description": "Kraken's own wallet: it holds the tokens behind its customers' records. Sellers deposited these.",
+            "showDescription": true,
+            "seq": 10
+          },
+          {
+            "id": "el-tok-kraken-1",
+            "bubbleId": "bb-sol-kraken",
+            "label": "AAPLx",
+            "icon": "chart",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": "violet",
+            "seq": 15
+          },
+          {
+            "id": "el-tok-kraken-2",
+            "bubbleId": "bb-sol-kraken",
+            "label": "AAPLx",
+            "icon": "chart",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": "violet",
+            "seq": 16
+          },
+          {
+            "id": "el-tok-kraken-3",
+            "bubbleId": "bb-sol-kraken",
+            "label": "AAPLx",
+            "icon": "chart",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": "violet",
+            "seq": 17
+          },
+          {
             "id": "el-kraken",
             "bubbleId": "bb-kraken",
             "label": "Kraken",
@@ -706,46 +788,6 @@
             "seq": 3
           },
           {
-            "id": "el-solana",
-            "bubbleId": "bb-solana",
-            "label": "Solana",
-            "icon": "globe",
-            "imageId": null,
-            "tags": [],
-            "hue": null,
-            "description": "A public blockchain, and the main home of xStocks tokens (there are Ethereum versions too). A wallet is an address on the chain; a token in it belongs to whoever holds that address's key.",
-            "showDescription": true,
-            "seq": 9
-          },
-          {
-            "id": "el-sol-kraken-addr",
-            "bubbleId": "bb-sol-kraken",
-            "label": "Kraken's address",
-            "icon": "key",
-            "imageId": null,
-            "tags": [
-              "addr-kraken"
-            ],
-            "hue": null,
-            "description": "Kraken's own wallet: it holds the tokens behind its customers' records. Sellers deposited these.",
-            "showDescription": true,
-            "seq": 10
-          },
-          {
-            "id": "el-sol-you-addr",
-            "bubbleId": "bb-sol-you",
-            "label": "Your address",
-            "icon": "key",
-            "imageId": null,
-            "tags": [
-              "addr-you"
-            ],
-            "hue": null,
-            "description": "Your own wallet. A token here is yours on-chain, not a record at Kraken.",
-            "showDescription": true,
-            "seq": 11
-          },
-          {
             "id": "el-rec-you-xstock-1",
             "bubbleId": "bb-kraken-you",
             "label": "AAPLx",
@@ -756,42 +798,6 @@
             ],
             "hue": null,
             "seq": 14
-          },
-          {
-            "id": "el-tok-kraken-1",
-            "bubbleId": "bb-sol-kraken",
-            "label": "AAPLx",
-            "icon": "chart",
-            "imageId": null,
-            "tags": [
-              "xstock"
-            ],
-            "hue": "violet",
-            "seq": 15
-          },
-          {
-            "id": "el-tok-kraken-2",
-            "bubbleId": "bb-sol-kraken",
-            "label": "AAPLx",
-            "icon": "chart",
-            "imageId": null,
-            "tags": [
-              "xstock"
-            ],
-            "hue": "violet",
-            "seq": 16
-          },
-          {
-            "id": "el-tok-kraken-3",
-            "bubbleId": "bb-sol-kraken",
-            "label": "AAPLx",
-            "icon": "chart",
-            "imageId": null,
-            "tags": [
-              "xstock"
-            ],
-            "hue": "violet",
-            "seq": 17
           }
         ],
         "links": [
@@ -897,7 +903,7 @@
           "grid": true,
           "color": null,
           "opacity": 1,
-          "description": "Select <b>Your account</b>, press <b>withdraw</b>.",
+          "description": "Kraken sends a real token from its wallet to yours. Your record at Kraken turns into a ghost.",
           "showDescription": true
         },
         "bubbles": [
@@ -965,6 +971,82 @@
         ],
         "elements": [
           {
+            "id": "el-sol-you-addr",
+            "bubbleId": "bb-sol-you",
+            "label": "Your address",
+            "icon": "key",
+            "imageId": null,
+            "tags": [
+              "addr-you"
+            ],
+            "hue": null,
+            "description": "Your own wallet. A token here is yours on-chain, not a record at Kraken.",
+            "showDescription": true,
+            "seq": 11
+          },
+          {
+            "id": "el-solana",
+            "bubbleId": "bb-solana",
+            "label": "Solana",
+            "icon": "globe",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "A public blockchain, and the main home of xStocks tokens (there are Ethereum versions too). A wallet is an address on the chain; a token in it belongs to whoever holds that address's key.",
+            "showDescription": true,
+            "seq": 9
+          },
+          {
+            "id": "el-sol-kraken-addr",
+            "bubbleId": "bb-sol-kraken",
+            "label": "Kraken's address",
+            "icon": "key",
+            "imageId": null,
+            "tags": [
+              "addr-kraken"
+            ],
+            "hue": null,
+            "description": "Kraken's own wallet: it holds the tokens behind its customers' records. Sellers deposited these.",
+            "showDescription": true,
+            "seq": 10
+          },
+          {
+            "id": "el-tok-kraken-1",
+            "bubbleId": "bb-sol-kraken",
+            "label": "AAPLx",
+            "icon": "chart",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": "violet",
+            "seq": 15
+          },
+          {
+            "id": "el-tok-kraken-2",
+            "bubbleId": "bb-sol-kraken",
+            "label": "AAPLx",
+            "icon": "chart",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": "violet",
+            "seq": 16
+          },
+          {
+            "id": "el-tok-kraken-3",
+            "bubbleId": "bb-sol-kraken",
+            "label": "AAPLx",
+            "icon": "chart",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": "violet",
+            "seq": 17
+          },
+          {
             "id": "el-kraken",
             "bubbleId": "bb-kraken",
             "label": "Kraken",
@@ -1006,46 +1088,6 @@
             "seq": 3
           },
           {
-            "id": "el-solana",
-            "bubbleId": "bb-solana",
-            "label": "Solana",
-            "icon": "globe",
-            "imageId": null,
-            "tags": [],
-            "hue": null,
-            "description": "A public blockchain, and the main home of xStocks tokens (there are Ethereum versions too). A wallet is an address on the chain; a token in it belongs to whoever holds that address's key.",
-            "showDescription": true,
-            "seq": 9
-          },
-          {
-            "id": "el-sol-kraken-addr",
-            "bubbleId": "bb-sol-kraken",
-            "label": "Kraken's address",
-            "icon": "key",
-            "imageId": null,
-            "tags": [
-              "addr-kraken"
-            ],
-            "hue": null,
-            "description": "Kraken's own wallet: it holds the tokens behind its customers' records. Sellers deposited these.",
-            "showDescription": true,
-            "seq": 10
-          },
-          {
-            "id": "el-sol-you-addr",
-            "bubbleId": "bb-sol-you",
-            "label": "Your address",
-            "icon": "key",
-            "imageId": null,
-            "tags": [
-              "addr-you"
-            ],
-            "hue": null,
-            "description": "Your own wallet. A token here is yours on-chain, not a record at Kraken.",
-            "showDescription": true,
-            "seq": 11
-          },
-          {
             "id": "el-rec-you-xstock-1",
             "bubbleId": "bb-kraken-you",
             "label": "AAPLx",
@@ -1056,42 +1098,6 @@
             ],
             "hue": null,
             "seq": 14
-          },
-          {
-            "id": "el-tok-kraken-1",
-            "bubbleId": "bb-sol-kraken",
-            "label": "AAPLx",
-            "icon": "chart",
-            "imageId": null,
-            "tags": [
-              "xstock"
-            ],
-            "hue": "violet",
-            "seq": 15
-          },
-          {
-            "id": "el-tok-kraken-2",
-            "bubbleId": "bb-sol-kraken",
-            "label": "AAPLx",
-            "icon": "chart",
-            "imageId": null,
-            "tags": [
-              "xstock"
-            ],
-            "hue": "violet",
-            "seq": 16
-          },
-          {
-            "id": "el-tok-kraken-3",
-            "bubbleId": "bb-sol-kraken",
-            "label": "AAPLx",
-            "icon": "chart",
-            "imageId": null,
-            "tags": [
-              "xstock"
-            ],
-            "hue": "violet",
-            "seq": 17
           }
         ],
         "links": [
@@ -1187,7 +1193,16 @@
         "x": 0,
         "y": 320,
         "zoom": 0.85
-      }
+      },
+      "presses": [
+        {
+          "at": {
+            "kind": "element",
+            "id": "el-kraken-you-acct"
+          },
+          "messageId": "msg-withdraw"
+        }
+      ]
     }
   ]
 }

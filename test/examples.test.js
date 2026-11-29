@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { UserError, parseDeck, playPress } from '../lib/core.js';
-import { CAST, SCRIPTS, buildDecks } from '../examples/finance/build.mjs';
+import { CAST, buildDecks } from '../examples/finance/build.mjs';
 
 // Plays a message and every send it sets off. New element ids come from the seed, so every play needs its own.
 let plays = 0;
@@ -34,19 +34,19 @@ test('every finance deck parses, and agrees with the cast', () => {
 test('the committed finance decks are what the generator makes', () => {
   for (const [slug, d] of Object.entries(decks)) assert.equal(readFileSync(`examples/finance/${slug}/deck.json`, 'utf8'), JSON.stringify(d, null, 2) + '\n', slug);
 });
+const slide = (slug, id) => ({ scene: decks[slug].views.find((v) => v.id === id).scene });
 test('buying on Kraken: cash and token swap inside the ledger; nothing moves on Solana', () => {
-  const d = decks['buy-xstock'];
+  const d = slide('buy-xstock', 'v-buy');
   let s = play(d.scene, you, actionId(d.scene, 'el-you', 'deposit'));
   s = play(s, you, actionId(s, 'el-you', 'buy stock'));
   assert.equal(inBubble(s, 'bb-kraken-you', 'xstock'), 1);
   assert.equal(inBubble(s, 'bb-kraken-you', 'usd'), 0);
   assert.equal(inBubble(s, 'bb-kraken-mm', 'usd'), 1);
-  const onChain = (sc) => sc.elements.filter((e) => e.bubbleId === 'bb-sol-kraken').map((e) => e.id);
-  assert.deepEqual(onChain(s), onChain(d.scene));
-  assert.ok(onChain(d.scene).length > 1);
+  const onChain = slide('buy-xstock', 'v-onchain').scene.elements.filter((e) => e.bubbleId === 'bb-sol-kraken' && e.tags.includes('xstock')).map((e) => e.id);
+  assert.deepEqual(onChain, [1, 2, 3].map((i) => `el-tok-kraken-${i}`), "Kraken's wallet is as it started");
 });
 test('buying before depositing buys nothing: your cash starts in your bank, not at Kraken', () => {
-  const d = decks['buy-xstock'];
+  const d = slide('buy-xstock', 'v-buy');
   assert.throws(() => play(d.scene, you, actionId(d.scene, 'el-you', 'buy stock')), UserError);
 });
 
@@ -95,20 +95,22 @@ test('the cast says what it simplifies and what is true', () => {
   assert.ok(!CAST.links.some((l) => (l.messages ?? []).some((m) => /broker/.test(m.label))), 'no message calls Alpaca the broker');
 });
 
-// The presenter's script: each slide lists the buttons to press, in order, and its notes say so.
+// Each slide carries its presses: they play from that slide, and the next slide starts where they ended.
 const buttonsOf = (sc) => [...sc.elements, ...sc.links].flatMap((o) => o.messages ?? []);
-test('every slide\'s script plays without a problem, from that slide', () => {
-  for (const [slug, d] of Object.entries(decks)) for (const v of d.views) {
+const exampleDecks = readdirSync('examples', { recursive: true }).filter((f) => f.endsWith('deck.json')).sort()
+  .map((f) => [f, JSON.parse(readFileSync(`examples/${f}`, 'utf8'))]);
+test('every example deck plays', () => {
+  let pressed = 0;
+  for (const [file, raw] of exampleDecks) for (const v of parseDeck(raw, file).views) {
     let s = v.scene;
-    for (const [el, label] of SCRIPTS[slug][v.id] ?? []) {
-      assert.ok(s.elements.some((e) => e.id === el && e.messages?.some((m) => m.label === label)), `${slug} ${v.id}: ${el} has “${label}”`);
-      assert.doesNotThrow(() => { s = play(s, { kind: 'element', id: el }, actionId(s, el, label)); }, `${slug} ${v.id}: ${el} “${label}”`);
-    }
+    pressed += v.presses?.length ?? 0;
+    (v.presses ?? []).forEach((p, k) => assert.doesNotThrow(() => { s = playPress(s, p, `${file}-${v.id}-`); }, `${file} ${v.id}: press ${k}`));
   }
+  assert.ok(pressed >= 4, 'the finance decks record their presses');
 });
-test('a deck shows only buttons its script presses or sets off', () => {
+test('a deck shows only buttons its presses use or set off', () => {
   for (const [slug, d] of Object.entries(decks)) {
-    const live = new Set(Object.values(SCRIPTS[slug]).flat().map(([, label]) => label));
+    const live = new Set(d.views.flatMap((v) => (v.presses ?? []).map((p) => buttonsOf(v.scene).find((m) => m.id === p.messageId).label)));
     const all = [d.scene, ...d.views.map((v) => v.scene)].flatMap(buttonsOf);
     for (let grew = true; grew;) {
       grew = false;
@@ -118,11 +120,30 @@ test('a deck shows only buttons its script presses or sets off', () => {
   }
   assert.equal(buttonsOf(decks['xstocks-cast'].scene).length, 0, "who's who shows no buttons");
 });
-test('a slide with a script tells the presenter what to press', () => {
+test('the slide after a recorded slide starts where it ended', () => {
+  const s = decks['buy-xstock'].views.find((v) => v.id === 'v-onchain').scene;
+  assert.equal(inBubble(s, 'bb-kraken-you', 'xstock'), 1);
+  assert.equal(inBubble(s, 'bb-kraken-you', 'usd'), 0);
+  assert.equal(inBubble(s, 'bb-kraken-mm', 'usd'), 1);
+});
+test('the cast introduces itself, one party per slide', () => {
+  const vs = decks['xstocks-cast'].views;
+  assert.deepEqual(vs.map((v) => v.id), ['v-you', 'v-kraken', 'v-mm', 'v-backed', 'v-alpaca', 'v-solana', 'v-ethereum', 'v-who']);
+  const ids = (v) => v.scene.bubbles.map((b) => b.id);
+  // Each party slide adds to the one before; who's who repeats the full stage at zoom 0.46.
+  vs.slice(1, -1).forEach((v, i) => {
+    assert.ok(ids(vs[i]).every((b) => ids(v).includes(b)) && ids(v).length > ids(vs[i]).length, `${v.id} adds a party`);
+  });
+  for (const v of vs.slice(0, -1)) {
+    assert.equal(v.scene.stage.showDescription, true, v.id);
+    assert.ok(v.scene.stage.description, v.id);
+  }
+  assert.deepEqual(ids(vs.at(-1)).sort(), CAST.bubbles.map((b) => b.id).sort());
+});
+test('a slide with presses has notes', () => {
   for (const [slug, d] of Object.entries(decks)) for (const v of d.views) {
-    const press = SCRIPTS[slug][v.id] ?? [];
-    if (!press.length) continue;
+    if (!v.presses?.length) continue;
     assert.equal(v.scene.stage.showDescription, true, `${slug} ${v.id}`);
-    for (const [, label] of press) assert.ok(v.scene.stage.description.includes(`<b>${label}</b>`), `${slug} ${v.id} names “${label}”`);
+    assert.ok(v.scene.stage.description, `${slug} ${v.id}`);
   }
 });

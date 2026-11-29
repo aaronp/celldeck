@@ -4,7 +4,7 @@
 // Facts and sources: docs/superpowers/specs/2026-11-28-xstocks-accurate-design.md
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { DECK_VERSION, newLink } from '../../lib/core.js';
+import { DECK_VERSION, newLink, playPress } from '../../lib/core.js';
 
 const SOURCES = 'Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition';
 const q = (tags, over = {}) => ({ kind: 'query', q: '', tags, icons: [], count: 1, ...over });
@@ -130,37 +130,48 @@ function liveLabels(press) {
   return live;
 }
 
-/** Slide notes from a script: "Select <b>You</b>, press <b>deposit</b>, then <b>buy stock</b>." */
-function notesFor(press) {
-  const runs = [];
-  for (const [el, label] of press) runs.at(-1)?.el === el ? runs.at(-1).labels.push(label) : runs.push({ el, labels: [label] });
-  const name = (el) => CAST.elements.find((e) => e.id === el).label;
-  return runs.map(({ el, labels }, i) => `${i ? 'Then select' : 'Select'} <b>${name(el)}</b>, press ${labels.map((l) => `<b>${l}</b>`).join(', then ')}.`).join(' ');
-}
+/** A view's presses, [elementId, action label][], as the deck stores them: { at, messageId }. */
+const resolve = (press) => press.map(([id, label]) => {
+  const m = CAST.elements.find((e) => e.id === id)?.messages?.find((x) => x.label === label);
+  if (!m) throw new Error(`build: ${id} has no action “${label}”`);
+  return { at: { kind: /** @type {const} */ ('element'), id }, messageId: m.id };
+});
 
 /**
- * One deck: views show the listed bubbles, their cast elements, the deck's chips in them, and every cast link whose
- * two ends are both present. A view may list presses ([elementId, action label] in order): its notes say them, and the
- * deck keeps only the buttons its presses use or set off. The deck's own scene and camera are its last view.
+ * One deck: views show the listed bubbles, their elements, and every link whose two ends are both present. A view may
+ * list presses ([elementId, action label] in order) and must then have notes (HTML) saying what happens. The presses
+ * play from that view's scene, and later views start from the result. The deck keeps only the buttons its presses use
+ * or set off. The deck's own scene and camera are its last view.
  */
-function deck(chips, views) {
+function deck(slug, chips, views) {
   const live = liveLabels(views.flatMap((v) => v[4] ?? []));
   const keep = (o) => {
     const messages = (o.messages ?? []).filter((m) => live.has(m.label));
     const { messages: _, ...rest } = o;
     return messages.length ? { ...rest, messages } : 'from' in o ? { ...rest, messages } : rest;
   };
+  const castLinks = CAST.links.map(keep), castIds = new Set(castLinks.map((l) => l.id));
   let seq = 0;
-  const all = [...CAST.elements, ...chips].map((e) => ({ ...keep(e), seq: ++seq }));
-  const links = CAST.links.map(keep);
-  const sceneOf = (show, press = []) => {
+  // The running world: every element, plus links that presses added. Each view is cut from it.
+  let world = [...CAST.elements, ...chips].map((e) => ({ ...keep(e), seq: ++seq }));
+  let added = [];
+  const sceneOf = (show, notes) => {
     const bubbles = CAST.bubbles.filter((b) => show.includes(b.id));
-    const elements = all.filter((e) => show.includes(e.bubbleId));
+    const elements = world.filter((e) => show.includes(e.bubbleId));
     const ids = new Set(elements.map((e) => e.id));
-    const notes = press.length ? { description: notesFor(press), showDescription: true } : {};
-    return { stage: { grid: true, color: null, opacity: 1, ...notes }, bubbles, elements, links: links.filter((l) => ids.has(l.from) && ids.has(l.to)) };
+    const stage = { grid: true, color: null, opacity: 1, ...(notes ? { description: notes, showDescription: true } : {}) };
+    return { stage, bubbles, elements, links: [...castLinks, ...added].filter((l) => ids.has(l.from) && ids.has(l.to)) };
   };
-  const vs = views.map(([id, name, show, camera, press]) => ({ id, name, scene: sceneOf(show, press), camera }));
+  const vs = views.map(([id, name, show, camera, press = [], notes]) => {
+    if (press.length && !notes) throw new Error(`build: ${slug} ${id} has presses but no notes`);
+    const presses = resolve(press);
+    const scene = sceneOf(show, notes);
+    // ponytail: new elements take seq from this scene only, so they can tie with an off-stage element; harmless today.
+    const end = presses.reduce((s, p, k) => playPress(s, p, `${slug}-${id}-${k}-`), scene);
+    world = [...world.filter((e) => !show.includes(e.bubbleId)), ...end.elements];
+    added = [...added.filter((l) => !scene.links.includes(l)), ...end.links.filter((l) => !castIds.has(l.id))];
+    return { id, name, scene, camera, ...(presses.length ? { presses } : {}) };
+  });
   return { version: DECK_VERSION, scene: vs.at(-1).scene, camera: vs.at(-1).camera, views: vs };
 }
 const hub = (id) => CAST.bubbles.find((b) => b.id === id);
@@ -169,49 +180,68 @@ const between = (a, b, zoom) => ({ x: (hub(a).x + hub(b).x) / 2, y: (hub(a).y + 
 const withSatellites = (...ids) => CAST.bubbles.filter((b) => ids.includes(b.id) || ids.includes(b.orbit?.hubId)).map((b) => b.id);
 
 const everyone = CAST.bubbles.map((b) => b.id);
+// The cast, one party per slide: each adds its bubbles to the stage, with the party's description as the notes.
+const parties = [
+  ['v-you', 'You', 'el-you', ['bb-you']],
+  ['v-kraken', 'Kraken: the exchange', 'el-kraken', ['bb-kraken', 'bb-kraken-you', 'bb-kraken-mm'], 1.1],
+  ['v-mm', 'A market maker', 'el-mm', ['bb-mm']],
+  ['v-backed', 'Backed: the issuer', 'el-backed', ['bb-backed']],
+  ['v-alpaca', 'Alpaca: the custodian', 'el-alpaca', ['bb-alpaca', 'bb-alpaca-backed'], 1.1],
+  ['v-solana', 'Solana: where tokens live', 'el-solana', withSatellites('bb-solana'), 1],
+  ['v-ethereum', 'Ethereum', 'el-ethereum', ['bb-ethereum']],
+];
+const said = (id) => CAST.elements.find((e) => e.id === id).description.replace(` ${SOURCES}`, '');
+const castViews = parties.map(([id, name, el, bubbles, zoom], i) => [id, name, parties.slice(0, i + 1).flatMap((p) => p[3]), on(bubbles[0], zoom), [], said(el)]);
+
 const DECKS = {
     'xstocks-cast': [[], [
+      ...castViews,
       ["v-who", "Who's who", everyone, { x: 0, y: 0, zoom: 0.46 }],
-      ['v-you', 'You', everyone, on('bb-you')],
-      ['v-kraken', 'Kraken: the exchange', everyone, on('bb-kraken', 1.1)],
-      ['v-mm', 'A market maker', everyone, on('bb-mm')],
-      ['v-backed', 'Backed: the issuer', everyone, on('bb-backed')],
-      ['v-alpaca', 'Alpaca: the custodian', everyone, on('bb-alpaca', 1.1)],
-      ['v-solana', 'Solana: where tokens live', everyone, on('bb-solana', 1)],
     ]],
     'mint-xstock': [[
       cash('el-usd-mm-1', 'bb-mm'), cash('el-usd-mm-2', 'bb-mm'),
     ], [
-      ['v-issuer', 'The issuer', ['bb-mm', 'bb-backed'], between('bb-mm', 'bb-backed', 1.1)],
-      ['v-custodian', 'Shares are held at a custodian', ['bb-mm', 'bb-backed', ...withSatellites('bb-alpaca')], between('bb-mm', 'bb-alpaca', 0.8)],
-      ['v-chain', 'Tokens live on Solana', ['bb-mm', 'bb-backed', ...withSatellites('bb-alpaca'), 'bb-solana', 'bb-sol-mm'], { x: 300, y: 0, zoom: 0.62 }],
-      ['v-mint', 'Mint one', ['bb-mm', 'bb-backed', ...withSatellites('bb-alpaca'), 'bb-solana', 'bb-sol-mm'], { x: 300, y: 0, zoom: 0.62 }, [['el-mm', 'subscribe']]],
+      ['v-issuer', 'The issuer', ['bb-mm', 'bb-backed'], between('bb-mm', 'bb-backed', 1.1), [],
+        'New AAPLx are made by Backed, the issuer, which exists only to issue and redeem xStocks. Firms like this market maker mint directly with Backed (reportedly only vetted firms).'],
+      ['v-custodian', 'Shares are held at a custodian', ['bb-mm', 'bb-backed', ...withSatellites('bb-alpaca')], between('bb-mm', 'bb-alpaca', 0.8), [],
+        "Backed buys each real share through a broker and has it held by a custodian: Alpaca Securities, in Backed's account there."],
+      ['v-chain', 'Tokens live on Solana', ['bb-mm', 'bb-backed', ...withSatellites('bb-alpaca'), 'bb-solana', 'bb-sol-mm'], { x: 300, y: 0, zoom: 0.62 }, [],
+        "The tokens live on Solana, the main chain for xStocks, in the market maker's wallet. Backed mints one token per share held."],
+      ['v-mint', 'Mint one', ['bb-mm', 'bb-backed', ...withSatellites('bb-alpaca'), 'bb-solana', 'bb-sol-mm'], { x: 300, y: 0, zoom: 0.62 }, [['el-mm', 'subscribe']],
+        "The market maker pays Backed. Backed funds a share purchase at Alpaca, the share lands in custody, and a new AAPLx is minted to the market maker's wallet, backed by that share."],
     ]],
     'withdraw-xstock': [[
       record('el-rec-you-xstock-1', 'bb-kraken-you', 'AAPLx', 'xstock'),
       ...[1, 2, 3].map((i) => token(`el-tok-kraken-${i}`, 'bb-sol-kraken')),
     ], [
-      ['v-claim', 'Your claim at Kraken', ['bb-kraken', 'bb-kraken-you'], on('bb-kraken', 1.3)],
-      ['v-tokens', 'Kraken holds the tokens', ['bb-kraken', 'bb-kraken-you', 'bb-solana', 'bb-sol-kraken'], between('bb-kraken', 'bb-solana', 0.85)],
-      ['v-wallet', 'Your own wallet', ['bb-kraken', 'bb-kraken-you', 'bb-solana', 'bb-sol-kraken', 'bb-sol-you'], between('bb-kraken', 'bb-solana', 0.85)],
-      ['v-withdraw', 'Withdraw', ['bb-kraken', 'bb-kraken-you', 'bb-solana', 'bb-sol-kraken', 'bb-sol-you'], between('bb-kraken', 'bb-solana', 0.85), [['el-kraken-you-acct', 'withdraw']]],
+      ['v-claim', 'Your claim at Kraken', ['bb-kraken', 'bb-kraken-you'], on('bb-kraken', 1.3), [],
+        "Your Kraken account holds an AAPLx record: Kraken's ledger saying what it owes you. A record is not a token."],
+      ['v-tokens', 'Kraken holds the tokens', ['bb-kraken', 'bb-kraken-you', 'bb-solana', 'bb-sol-kraken'], between('bb-kraken', 'bb-solana', 0.85), [],
+        "The real tokens sit on Solana in Kraken's own wallet, behind its customers' records."],
+      ['v-wallet', 'Your own wallet', ['bb-kraken', 'bb-kraken-you', 'bb-solana', 'bb-sol-kraken', 'bb-sol-you'], between('bb-kraken', 'bb-solana', 0.85), [],
+        'You also have your own Solana wallet. A token there is yours on-chain, not a record at Kraken.'],
+      ['v-withdraw', 'Withdraw', ['bb-kraken', 'bb-kraken-you', 'bb-solana', 'bb-sol-kraken', 'bb-sol-you'], between('bb-kraken', 'bb-solana', 0.85), [['el-kraken-you-acct', 'withdraw']],
+        'Kraken sends a real token from its wallet to yours. Your record at Kraken turns into a ghost.'],
     ]],
     'buy-xstock': [[
       cash('el-usd-you-1', 'bb-you'),
       ...[1, 2, 3].map((i) => record(`el-rec-mm-xstock-${i}`, 'bb-kraken-mm', 'AAPLx', 'xstock')),
       ...[1, 2, 3].map((i) => token(`el-tok-kraken-${i}`, 'bb-sol-kraken')),
     ], [
-      ['v-you', 'You', ['bb-you'], on('bb-you', 1.6)],
-      ['v-account', 'Your Kraken account', ['bb-you', 'bb-kraken', 'bb-kraken-you'], between('bb-you', 'bb-kraken', 1.1)],
-      ['v-seller', 'A seller', ['bb-you', ...withSatellites('bb-kraken')], between('bb-you', 'bb-kraken', 1.1)],
-      ['v-buy', 'Buy one', ['bb-you', ...withSatellites('bb-kraken')], between('bb-you', 'bb-kraken', 1.1), [['el-you', 'deposit'], ['el-you', 'buy stock']]],
-      ['v-onchain', 'Nothing moved on-chain', ['bb-you', ...withSatellites('bb-kraken'), 'bb-solana', 'bb-sol-kraken'], between('bb-you', 'bb-solana', 0.75)],
+      ['v-you', 'You', ['bb-you'], on('bb-you', 1.6), [],
+        "You are a retail investor, with $100 in your bank. (Amounts simplified: each $100 chip stands for one share's worth.)"],
+      ['v-account', 'Your Kraken account', ['bb-you', 'bb-kraken', 'bb-kraken-you'], between('bb-you', 'bb-kraken', 1.1), [],
+        "Kraken is an exchange. Your account there lives in Kraken's own ledger: records of what Kraken owes you."],
+      ['v-seller', 'A seller', ['bb-you', ...withSatellites('bb-kraken')], between('bb-you', 'bb-kraken', 1.1), [],
+        "A seller, here a market maker, has an account in the same ledger, holding AAPLx records. Trades match on Kraken's own order book, in USD."],
+      ['v-buy', 'Buy one', ['bb-you', ...withSatellites('bb-kraken')], between('bb-you', 'bb-kraken', 1.1), [['el-you', 'deposit'], ['el-you', 'buy stock']],
+        "You deposit $100, then buy one AAPLx. Kraken moves your cash to the seller's account and the seller's record to yours."],
+      ['v-onchain', 'Nothing moved on-chain', ['bb-you', ...withSatellites('bb-kraken'), 'bb-solana', 'bb-sol-kraken'], between('bb-you', 'bb-solana', 0.75), [],
+        "Your account now holds the AAPLx record, and the seller has your $100. Kraken's wallet on Solana holds the same tokens as before: buying on Kraken moves nothing on-chain."],
     ]],
 };
 
-/** Per deck, per view: the buttons the presenter presses on that slide, in order. */
-export const SCRIPTS = Object.fromEntries(Object.entries(DECKS).map(([slug, [, views]]) => [slug, Object.fromEntries(views.filter((v) => v[4]).map((v) => [v[0], v[4]]))]));
-export const buildDecks = () => Object.fromEntries(Object.entries(DECKS).map(([slug, [chips, views]]) => [slug, deck(chips, views)]));
+export const buildDecks = () => Object.fromEntries(Object.entries(DECKS).map(([slug, [chips, views]]) => [slug, deck(slug, chips, views)]));
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const here = fileURLToPath(new URL('.', import.meta.url));
