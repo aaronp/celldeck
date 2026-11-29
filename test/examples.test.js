@@ -1,22 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { LIMITS, UserError, applyCommand, createRuntime, messageCommand, parseDeck } from '../lib/core.js';
+import { UserError, parseDeck, playPress } from '../lib/core.js';
 import { CAST, SCRIPTS, buildDecks } from '../examples/finance/build.mjs';
 
-// Plays a message and every send it sets off, in order, ignoring travel time.
-let plays = 0; // new element ids come from the seed, so every play needs its own (as newId gives the page)
-function play(scene, at, messageId) {
-  plays++;
-  let s = scene; const queue = [{ at, messageId, values: {} }]; let hops = 0;
-  while (queue.length && hops++ < LIMITS.chain) {
-    const { at: a, messageId: m, values } = queue.shift();
-    const r = messageCommand(s, createRuntime(s, { x: 0, y: 0, zoom: 1 }), a, m, `p${plays}-${hops}-`, values);
-    if (r.notes?.length) throw new UserError(r.notes.join(' '));
-    s = applyCommand(s, r.cmd); queue.push(...r.sends);
-  }
-  return s;
-}
+// Plays a message and every send it sets off. New element ids come from the seed, so every play needs its own.
+let plays = 0;
+const play = (scene, at, messageId) => playPress(scene, { at, messageId }, `p${++plays}-`);
 const decks = buildDecks();
 const inBubble = (s, b, tag) => s.elements.filter((e) => e.bubbleId === b && e.tags.includes(tag) && !e.ghost).length;
 const actionId = (s, el, label) => s.elements.find((e) => e.id === el).messages.find((m) => m.label === label).id;
