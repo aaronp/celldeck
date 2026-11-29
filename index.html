@@ -133,7 +133,7 @@
         <li><b>Add around.</b> Select a bubble, then Add around. New bubbles bud off and the ring re-spaces itself evenly.</li>
         <li><b>Tags &amp; filter.</b> Tag bubbles and elements in this panel. Type in the filter bar (<span class="kbd">/</span>) or use the funnel to pick tags and icons; everything else fades back.</li>
         <li><b>Connect.</b> Turn on Connect (<span class="kbd">C</span>), then drag from one element to another. Click a line to label and style it.</li>
-        <li><b>Views.</b> Save as new snapshots the stage into a new view; Save updates the selected one. In Present, <span class="kbd">→</span> morphs to the next one.</li>
+        <li><b>Views.</b> New slide snapshots the stage into a new view; Save slide (<span class="kbd">⌘S</span>) updates the selected one. In Present, <span class="kbd">→</span> morphs to the next one.</li>
       </ul>
     </section>
     <section id="inspBubble" hidden>
@@ -268,7 +268,7 @@
   <dialog class="modal" id="nameDlg" aria-labelledby="nameDlgTitle">
     <form method="dialog">
       <header class="mhead"><h2 id="nameDlgTitle">Save as</h2></header>
-      <div class="mbody"><div class="field"><label for="nameIn">Name</label><input type="text" id="nameIn" required maxlength="60" autocomplete="off"></div></div>
+      <div class="mbody"><div class="field"><label for="nameIn">Name</label><input type="text" id="nameIn" required maxlength="60" pattern=".*\S.*" title="A name can’t be only spaces." autocomplete="off"></div></div>
       <footer class="mfoot"><button type="button" class="btn" id="nameCancel">Cancel</button><button type="submit" class="btn primary" id="nameOk" value="ok">OK</button></footer>
     </form>
   </dialog>
