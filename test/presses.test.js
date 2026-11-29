@@ -43,3 +43,10 @@ test('playPress throws a UserError when a step can do nothing', () => {
   d.scene.elements[0].messages = [{ id: 'm-hi', label: 'go', actions: [{ kind: 'move', which: { kind: 'query', q: 'zzz-nothing', tags: [], icons: [] }, into: 'target', leave: 'nothing', trail: false }] }];
   assert.throws(() => playPress(d.scene, { at, messageId: 'm-hi' }, 'a-'), UserError);
 });
+test('fitPresses names a missing owner and message from labelsFrom', () => {
+  const old = mk().scene;
+  const now = { ...old, elements: old.elements.filter((e) => e.id !== 'el-ui') };
+  const label = old.elements.find((e) => e.id === 'el-ui').label;
+  const { dropped } = fitPresses(now, [good], old);
+  assert.equal(dropped[0].note, `Dropped press “hello” on ${label}: ${label} is no longer on this slide.`);
+});
