@@ -75,6 +75,8 @@ button { cursor: pointer; }
 .menu a:hover, .menu a:focus-visible { background: var(--surface-2); }
 .menu button:disabled { opacity: 0.5; background: transparent; }
 .menu svg { width: 16px; height: 16px; flex: none; }
+.menu .msep { height: 1px; margin: 6px 4px; background: var(--line); }
+#nameDlg { width: min(400px, calc(100vw - 32px)); }
 .split { display: inline-flex; }
 body.cmd-held .mn { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; } /* ⌘/Ctrl shortcut letters */
 .split > .btn:first-child { border-radius: 8px 0 0 8px; }

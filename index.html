@@ -16,8 +16,11 @@
     <div class="menu" id="fileMenu" popover role="menu" aria-label="File">
       <button type="button" role="menuitem" id="newBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M12 11v6M9 14h6"/></svg>New</button>
       <button type="button" role="menuitem" id="openBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Open…</button>
+      <button type="button" role="menuitem" id="saveDocBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM8 4v5h7V4M8 20v-6h8v6"/></svg>Save</button>
+      <button type="button" role="menuitem" id="saveDocAsBtn" aria-keyshortcuts="Meta+Shift+S Control+Shift+S"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM8 4v5h7V4M8 20v-6h8v6"/></svg>Save as…</button>
+      <div class="msep" role="separator"></div>
       <button type="button" role="menuitem" id="downloadBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span id="downloadTxt">Download deck.json</span></button>
-      <button type="button" role="menuitem" id="saveAsBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Save as…</button>
+      <button type="button" role="menuitem" id="downloadAsBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download as…</button>
       <button type="button" role="menuitem" id="linkBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span id="linkTxt">Copy edit link</span></button>
       <button type="button" role="menuitem" id="linkPresentBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v12H3zM8 20h8M12 16v4"/></svg>Copy present link</button>
       <div class="mgroup" role="group" aria-labelledby="exFinLbl">
@@ -248,10 +251,18 @@
         <div class="field">
           <label for="openUrl">Or open from a URL</label>
           <div class="urlrow"><input type="url" id="openUrl" placeholder="https://…/deck.json" autocomplete="off"><button type="submit" class="btn primary" id="openGo">Open</button></div>
-          <p class="note">Opening replaces the deck saved in this browser. To share a deck, link to it with <code>?src=</code> instead.</p>
+          <p class="note">Opening replaces the deck you are editing (it asks first if it has unsaved changes); Save as keeps it as a named deck. To share a deck, link to it with <code>?src=</code> instead.</p>
         </div>
         <p class="err" id="openErr" role="alert" hidden></p>
       </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="nameDlg" aria-labelledby="nameDlgTitle">
+    <form method="dialog">
+      <header class="mhead"><h2 id="nameDlgTitle">Save as</h2></header>
+      <div class="mbody"><div class="field"><label for="nameIn">Name</label><input type="text" id="nameIn" required maxlength="60" autocomplete="off"></div></div>
+      <footer class="mfoot"><button type="button" class="btn" id="nameCancel">Cancel</button><button type="submit" class="btn primary" id="nameOk" value="ok">OK</button></footer>
     </form>
   </dialog>
 
@@ -274,13 +285,13 @@
       <input type="text" id="vName" maxlength="60" aria-label="View name">
       <button class="btn icon" type="button" id="vLeft" aria-label="Move view earlier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
       <button class="btn icon" type="button" id="vRight" aria-label="Move view later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-      <button class="btn" type="button" id="vUpdate" title="Save the stage into this view (⌘S)">Save</button>
+      <button class="btn" type="button" id="vUpdate" title="Save the stage into this view (⌘S)">Save slide</button>
       <button class="btn rec" type="button" id="vRec" aria-pressed="false" title="Record button presses onto this slide; presenting plays them one per →">Record</button>
       <span class="recn" id="vRecN" aria-live="polite"></span>
       <button class="btn" type="button" id="vClear">Clear presses</button>
       <button class="btn danger" type="button" id="vDel">Delete</button>
     </div>
-    <button class="btn primary" type="button" id="vSave" title="Save the stage as a new view (Ctrl/Cmd+S updates the selected view)">Save as new</button>
+    <button class="btn primary" type="button" id="vSave" title="Save the stage as a new view (Ctrl/Cmd+S updates the selected view)">New slide</button>
   </footer>
 </div>
 
