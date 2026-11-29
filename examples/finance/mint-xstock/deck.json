@@ -1,0 +1,1630 @@
+{
+  "version": 1,
+  "scene": {
+    "stage": {
+      "grid": true,
+      "color": null,
+      "opacity": 1,
+      "description": "The market maker pays Backed. Backed funds a share purchase at Alpaca, the share lands in custody, and a new AAPLx is minted to the market maker's wallet, backed by that share.",
+      "showDescription": true
+    },
+    "bubbles": [
+      {
+        "id": "bb-mm",
+        "title": "Market maker",
+        "hue": "orange",
+        "x": -400,
+        "y": -340,
+        "orbit": null,
+        "tags": [
+          "mm"
+        ]
+      },
+      {
+        "id": "bb-backed",
+        "title": "Backed (issuer)",
+        "hue": "blue",
+        "x": 220,
+        "y": -340,
+        "orbit": null,
+        "tags": [
+          "backed"
+        ]
+      },
+      {
+        "id": "bb-alpaca",
+        "title": "Alpaca (custodian)",
+        "hue": "amber",
+        "x": 780,
+        "y": -340,
+        "orbit": null,
+        "tags": [
+          "alpaca"
+        ]
+      },
+      {
+        "id": "bb-alpaca-backed",
+        "title": "Backed's custody account",
+        "hue": "amber",
+        "x": 780,
+        "y": -340,
+        "orbit": {
+          "hubId": "bb-alpaca"
+        },
+        "tags": [
+          "custody"
+        ]
+      },
+      {
+        "id": "bb-solana",
+        "title": "Solana",
+        "hue": "green",
+        "x": 400,
+        "y": 320,
+        "orbit": null,
+        "tags": [
+          "solana"
+        ]
+      },
+      {
+        "id": "bb-sol-mm",
+        "title": "Market maker's wallet",
+        "hue": "green",
+        "x": 400,
+        "y": 320,
+        "orbit": {
+          "hubId": "bb-solana"
+        },
+        "tags": [
+          "sol-mm"
+        ]
+      }
+    ],
+    "elements": [
+      {
+        "id": "el-solana",
+        "bubbleId": "bb-solana",
+        "label": "Solana",
+        "icon": "globe",
+        "imageId": null,
+        "tags": [],
+        "hue": null,
+        "description": "A public blockchain, and the main home of xStocks tokens (there are Ethereum versions too). A wallet is an address on the chain; a token in it belongs to whoever holds that address's key.",
+        "showDescription": true,
+        "seq": 9
+      },
+      {
+        "id": "el-sol-mm-addr",
+        "bubbleId": "bb-sol-mm",
+        "label": "Market maker's address",
+        "icon": "key",
+        "imageId": null,
+        "tags": [
+          "addr-mm"
+        ],
+        "hue": null,
+        "seq": 12
+      },
+      {
+        "id": "el-alpaca",
+        "bubbleId": "bb-alpaca",
+        "label": "Alpaca Securities",
+        "icon": "office",
+        "imageId": null,
+        "tags": [],
+        "hue": null,
+        "description": "The custodian holding the real shares behind xStocks (Kraken names Alpaca Securities LLC, with InCore Bank as a secondary custodian).",
+        "showDescription": true,
+        "seq": 7
+      },
+      {
+        "id": "el-custody-acct",
+        "bubbleId": "bb-alpaca-backed",
+        "label": "Backed's account",
+        "icon": "lock",
+        "imageId": null,
+        "tags": [
+          "acct-custody"
+        ],
+        "hue": null,
+        "seq": 8
+      },
+      {
+        "id": "el-mm",
+        "bubbleId": "bb-mm",
+        "label": "Market maker",
+        "icon": "users",
+        "imageId": null,
+        "tags": [],
+        "hue": null,
+        "description": "A professional firm. Firms like this mint, and reportedly redeem, xStocks directly with the issuer (reportedly only vetted firms) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx. (Amounts simplified: each $100 chip stands for one share's worth.)",
+        "showDescription": true,
+        "messages": [
+          {
+            "id": "msg-subscribe",
+            "label": "subscribe",
+            "actions": [
+              {
+                "kind": "send",
+                "from": {
+                  "kind": "source"
+                },
+                "message": "pay for shares"
+              }
+            ]
+          }
+        ],
+        "seq": 5
+      },
+      {
+        "id": "el-backed",
+        "bubbleId": "bb-backed",
+        "label": "Backed Assets (JE) Ltd",
+        "icon": "shield",
+        "imageId": null,
+        "tags": [],
+        "hue": null,
+        "description": "The issuer: a Jersey company that exists only to issue and redeem xStocks. It buys each share through a broker, has it held by a custodian, and mints one token per share held. A token is a claim on Backed, not a share: holders get no voting rights. Part of Backed Finance AG; Kraken announced in December 2025 that it will acquire Backed. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+        "showDescription": true,
+        "seq": 6
+      },
+      {
+        "id": "el-usd-mm-1",
+        "bubbleId": "bb-mm",
+        "label": "$100",
+        "icon": null,
+        "imageId": null,
+        "tags": [
+          "usd"
+        ],
+        "hue": "green",
+        "seq": 14
+      },
+      {
+        "id": "el-usd-mm-2",
+        "bubbleId": "bb-mm",
+        "label": "$100",
+        "icon": null,
+        "imageId": null,
+        "tags": [
+          "usd"
+        ],
+        "hue": "green",
+        "seq": 15
+      }
+    ],
+    "links": [
+      {
+        "label": "holds shares at",
+        "head": "end",
+        "dash": "solid",
+        "elasticity": 0,
+        "tags": [],
+        "id": "ln-backed-alpaca",
+        "from": "el-backed",
+        "to": "el-alpaca",
+        "messages": [
+          {
+            "id": "msg-fund-purchase",
+            "label": "fund purchase",
+            "actions": [
+              {
+                "kind": "move",
+                "which": {
+                  "kind": "query",
+                  "q": "",
+                  "tags": [
+                    "usd",
+                    "backed"
+                  ],
+                  "icons": [],
+                  "count": 1
+                },
+                "into": "target",
+                "leave": "nothing",
+                "trail": false
+              },
+              {
+                "kind": "send",
+                "from": {
+                  "kind": "source"
+                },
+                "message": "buy share"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "subscribes with",
+        "head": "end",
+        "dash": "solid",
+        "elasticity": 0,
+        "tags": [],
+        "id": "ln-mm-backed",
+        "from": "el-mm",
+        "to": "el-backed",
+        "messages": [
+          {
+            "id": "msg-pay-for-shares",
+            "label": "pay for shares",
+            "actions": [
+              {
+                "kind": "move",
+                "which": {
+                  "kind": "query",
+                  "q": "",
+                  "tags": [
+                    "usd",
+                    "mm"
+                  ],
+                  "icons": [],
+                  "count": 1
+                },
+                "into": "target",
+                "leave": "nothing",
+                "trail": false
+              },
+              {
+                "kind": "send",
+                "from": {
+                  "kind": "target"
+                },
+                "message": "fund purchase"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "buys shares into",
+        "head": "end",
+        "dash": "solid",
+        "elasticity": 0,
+        "tags": [],
+        "id": "ln-backed-custody",
+        "from": "el-backed",
+        "to": "el-custody-acct",
+        "messages": [
+          {
+            "id": "msg-buy-share",
+            "label": "buy share",
+            "actions": [
+              {
+                "kind": "add",
+                "label": "AAPL share",
+                "icon": "apple",
+                "tags": [
+                  "share"
+                ],
+                "hue": "amber"
+              },
+              {
+                "kind": "send",
+                "from": {
+                  "kind": "source"
+                },
+                "message": "mint"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "mints to",
+        "head": "end",
+        "dash": "solid",
+        "elasticity": 0,
+        "tags": [],
+        "id": "ln-backed-mmaddr",
+        "from": "el-backed",
+        "to": "el-sol-mm-addr",
+        "messages": [
+          {
+            "id": "msg-mint",
+            "label": "mint",
+            "actions": [
+              {
+                "kind": "add",
+                "label": "AAPLx",
+                "icon": "chart",
+                "tags": [
+                  "xstock"
+                ],
+                "hue": "violet"
+              },
+              {
+                "kind": "connect",
+                "from": {
+                  "kind": "query",
+                  "q": "",
+                  "tags": [
+                    "share",
+                    "custody"
+                  ],
+                  "icons": [],
+                  "count": 1,
+                  "order": "newest"
+                },
+                "to": {
+                  "kind": "query",
+                  "q": "",
+                  "tags": [
+                    "xstock",
+                    "sol-mm"
+                  ],
+                  "icons": [],
+                  "count": 1,
+                  "order": "newest"
+                },
+                "label": "backs",
+                "head": "end",
+                "dash": "dashed",
+                "elasticity": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "mints AAPLx on",
+        "head": "end",
+        "dash": "solid",
+        "elasticity": 0,
+        "tags": [],
+        "id": "ln-backed-solana",
+        "from": "el-backed",
+        "to": "el-solana",
+        "messages": []
+      },
+      {
+        "label": "owns",
+        "head": "end",
+        "dash": "solid",
+        "elasticity": 0,
+        "tags": [],
+        "id": "ln-mm-addr",
+        "from": "el-mm",
+        "to": "el-sol-mm-addr",
+        "messages": []
+      }
+    ]
+  },
+  "camera": {
+    "x": 300,
+    "y": 0,
+    "zoom": 0.62
+  },
+  "views": [
+    {
+      "id": "v-issuer",
+      "name": "The issuer",
+      "scene": {
+        "stage": {
+          "grid": true,
+          "color": null,
+          "opacity": 1,
+          "description": "New AAPLx are made by Backed, the issuer, which exists only to issue and redeem xStocks. Firms like this market maker mint directly with Backed (reportedly only vetted firms).",
+          "showDescription": true
+        },
+        "bubbles": [
+          {
+            "id": "bb-mm",
+            "title": "Market maker",
+            "hue": "orange",
+            "x": -400,
+            "y": -340,
+            "orbit": null,
+            "tags": [
+              "mm"
+            ]
+          },
+          {
+            "id": "bb-backed",
+            "title": "Backed (issuer)",
+            "hue": "blue",
+            "x": 220,
+            "y": -340,
+            "orbit": null,
+            "tags": [
+              "backed"
+            ]
+          }
+        ],
+        "elements": [
+          {
+            "id": "el-mm",
+            "bubbleId": "bb-mm",
+            "label": "Market maker",
+            "icon": "users",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "A professional firm. Firms like this mint, and reportedly redeem, xStocks directly with the issuer (reportedly only vetted firms) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx. (Amounts simplified: each $100 chip stands for one share's worth.)",
+            "showDescription": true,
+            "messages": [
+              {
+                "id": "msg-subscribe",
+                "label": "subscribe",
+                "actions": [
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "pay for shares"
+                  }
+                ]
+              }
+            ],
+            "seq": 5
+          },
+          {
+            "id": "el-backed",
+            "bubbleId": "bb-backed",
+            "label": "Backed Assets (JE) Ltd",
+            "icon": "shield",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "The issuer: a Jersey company that exists only to issue and redeem xStocks. It buys each share through a broker, has it held by a custodian, and mints one token per share held. A token is a claim on Backed, not a share: holders get no voting rights. Part of Backed Finance AG; Kraken announced in December 2025 that it will acquire Backed. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+            "showDescription": true,
+            "seq": 6
+          },
+          {
+            "id": "el-usd-mm-1",
+            "bubbleId": "bb-mm",
+            "label": "$100",
+            "icon": null,
+            "imageId": null,
+            "tags": [
+              "usd"
+            ],
+            "hue": "green",
+            "seq": 14
+          },
+          {
+            "id": "el-usd-mm-2",
+            "bubbleId": "bb-mm",
+            "label": "$100",
+            "icon": null,
+            "imageId": null,
+            "tags": [
+              "usd"
+            ],
+            "hue": "green",
+            "seq": 15
+          }
+        ],
+        "links": [
+          {
+            "label": "subscribes with",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "id": "ln-mm-backed",
+            "from": "el-mm",
+            "to": "el-backed",
+            "messages": [
+              {
+                "id": "msg-pay-for-shares",
+                "label": "pay for shares",
+                "actions": [
+                  {
+                    "kind": "move",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "usd",
+                        "mm"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "into": "target",
+                    "leave": "nothing",
+                    "trail": false
+                  },
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "target"
+                    },
+                    "message": "fund purchase"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "camera": {
+        "x": -90,
+        "y": -340,
+        "zoom": 1.1
+      }
+    },
+    {
+      "id": "v-custodian",
+      "name": "Shares are held at a custodian",
+      "scene": {
+        "stage": {
+          "grid": true,
+          "color": null,
+          "opacity": 1,
+          "description": "Backed buys each real share through a broker and has it held by a custodian: Alpaca Securities, in Backed's account there.",
+          "showDescription": true
+        },
+        "bubbles": [
+          {
+            "id": "bb-mm",
+            "title": "Market maker",
+            "hue": "orange",
+            "x": -400,
+            "y": -340,
+            "orbit": null,
+            "tags": [
+              "mm"
+            ]
+          },
+          {
+            "id": "bb-backed",
+            "title": "Backed (issuer)",
+            "hue": "blue",
+            "x": 220,
+            "y": -340,
+            "orbit": null,
+            "tags": [
+              "backed"
+            ]
+          },
+          {
+            "id": "bb-alpaca",
+            "title": "Alpaca (custodian)",
+            "hue": "amber",
+            "x": 780,
+            "y": -340,
+            "orbit": null,
+            "tags": [
+              "alpaca"
+            ]
+          },
+          {
+            "id": "bb-alpaca-backed",
+            "title": "Backed's custody account",
+            "hue": "amber",
+            "x": 780,
+            "y": -340,
+            "orbit": {
+              "hubId": "bb-alpaca"
+            },
+            "tags": [
+              "custody"
+            ]
+          }
+        ],
+        "elements": [
+          {
+            "id": "el-alpaca",
+            "bubbleId": "bb-alpaca",
+            "label": "Alpaca Securities",
+            "icon": "office",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "The custodian holding the real shares behind xStocks (Kraken names Alpaca Securities LLC, with InCore Bank as a secondary custodian).",
+            "showDescription": true,
+            "seq": 7
+          },
+          {
+            "id": "el-custody-acct",
+            "bubbleId": "bb-alpaca-backed",
+            "label": "Backed's account",
+            "icon": "lock",
+            "imageId": null,
+            "tags": [
+              "acct-custody"
+            ],
+            "hue": null,
+            "seq": 8
+          },
+          {
+            "id": "el-mm",
+            "bubbleId": "bb-mm",
+            "label": "Market maker",
+            "icon": "users",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "A professional firm. Firms like this mint, and reportedly redeem, xStocks directly with the issuer (reportedly only vetted firms) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx. (Amounts simplified: each $100 chip stands for one share's worth.)",
+            "showDescription": true,
+            "messages": [
+              {
+                "id": "msg-subscribe",
+                "label": "subscribe",
+                "actions": [
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "pay for shares"
+                  }
+                ]
+              }
+            ],
+            "seq": 5
+          },
+          {
+            "id": "el-backed",
+            "bubbleId": "bb-backed",
+            "label": "Backed Assets (JE) Ltd",
+            "icon": "shield",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "The issuer: a Jersey company that exists only to issue and redeem xStocks. It buys each share through a broker, has it held by a custodian, and mints one token per share held. A token is a claim on Backed, not a share: holders get no voting rights. Part of Backed Finance AG; Kraken announced in December 2025 that it will acquire Backed. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+            "showDescription": true,
+            "seq": 6
+          },
+          {
+            "id": "el-usd-mm-1",
+            "bubbleId": "bb-mm",
+            "label": "$100",
+            "icon": null,
+            "imageId": null,
+            "tags": [
+              "usd"
+            ],
+            "hue": "green",
+            "seq": 14
+          },
+          {
+            "id": "el-usd-mm-2",
+            "bubbleId": "bb-mm",
+            "label": "$100",
+            "icon": null,
+            "imageId": null,
+            "tags": [
+              "usd"
+            ],
+            "hue": "green",
+            "seq": 15
+          }
+        ],
+        "links": [
+          {
+            "label": "holds shares at",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "id": "ln-backed-alpaca",
+            "from": "el-backed",
+            "to": "el-alpaca",
+            "messages": [
+              {
+                "id": "msg-fund-purchase",
+                "label": "fund purchase",
+                "actions": [
+                  {
+                    "kind": "move",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "usd",
+                        "backed"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "into": "target",
+                    "leave": "nothing",
+                    "trail": false
+                  },
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "buy share"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "subscribes with",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "id": "ln-mm-backed",
+            "from": "el-mm",
+            "to": "el-backed",
+            "messages": [
+              {
+                "id": "msg-pay-for-shares",
+                "label": "pay for shares",
+                "actions": [
+                  {
+                    "kind": "move",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "usd",
+                        "mm"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "into": "target",
+                    "leave": "nothing",
+                    "trail": false
+                  },
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "target"
+                    },
+                    "message": "fund purchase"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "buys shares into",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "id": "ln-backed-custody",
+            "from": "el-backed",
+            "to": "el-custody-acct",
+            "messages": [
+              {
+                "id": "msg-buy-share",
+                "label": "buy share",
+                "actions": [
+                  {
+                    "kind": "add",
+                    "label": "AAPL share",
+                    "icon": "apple",
+                    "tags": [
+                      "share"
+                    ],
+                    "hue": "amber"
+                  },
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "mint"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "camera": {
+        "x": 190,
+        "y": -340,
+        "zoom": 0.8
+      }
+    },
+    {
+      "id": "v-chain",
+      "name": "Tokens live on Solana",
+      "scene": {
+        "stage": {
+          "grid": true,
+          "color": null,
+          "opacity": 1,
+          "description": "The tokens live on Solana, the main chain for xStocks, in the market maker's wallet. Backed mints one token per share held.",
+          "showDescription": true
+        },
+        "bubbles": [
+          {
+            "id": "bb-mm",
+            "title": "Market maker",
+            "hue": "orange",
+            "x": -400,
+            "y": -340,
+            "orbit": null,
+            "tags": [
+              "mm"
+            ]
+          },
+          {
+            "id": "bb-backed",
+            "title": "Backed (issuer)",
+            "hue": "blue",
+            "x": 220,
+            "y": -340,
+            "orbit": null,
+            "tags": [
+              "backed"
+            ]
+          },
+          {
+            "id": "bb-alpaca",
+            "title": "Alpaca (custodian)",
+            "hue": "amber",
+            "x": 780,
+            "y": -340,
+            "orbit": null,
+            "tags": [
+              "alpaca"
+            ]
+          },
+          {
+            "id": "bb-alpaca-backed",
+            "title": "Backed's custody account",
+            "hue": "amber",
+            "x": 780,
+            "y": -340,
+            "orbit": {
+              "hubId": "bb-alpaca"
+            },
+            "tags": [
+              "custody"
+            ]
+          },
+          {
+            "id": "bb-solana",
+            "title": "Solana",
+            "hue": "green",
+            "x": 400,
+            "y": 320,
+            "orbit": null,
+            "tags": [
+              "solana"
+            ]
+          },
+          {
+            "id": "bb-sol-mm",
+            "title": "Market maker's wallet",
+            "hue": "green",
+            "x": 400,
+            "y": 320,
+            "orbit": {
+              "hubId": "bb-solana"
+            },
+            "tags": [
+              "sol-mm"
+            ]
+          }
+        ],
+        "elements": [
+          {
+            "id": "el-solana",
+            "bubbleId": "bb-solana",
+            "label": "Solana",
+            "icon": "globe",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "A public blockchain, and the main home of xStocks tokens (there are Ethereum versions too). A wallet is an address on the chain; a token in it belongs to whoever holds that address's key.",
+            "showDescription": true,
+            "seq": 9
+          },
+          {
+            "id": "el-sol-mm-addr",
+            "bubbleId": "bb-sol-mm",
+            "label": "Market maker's address",
+            "icon": "key",
+            "imageId": null,
+            "tags": [
+              "addr-mm"
+            ],
+            "hue": null,
+            "seq": 12
+          },
+          {
+            "id": "el-alpaca",
+            "bubbleId": "bb-alpaca",
+            "label": "Alpaca Securities",
+            "icon": "office",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "The custodian holding the real shares behind xStocks (Kraken names Alpaca Securities LLC, with InCore Bank as a secondary custodian).",
+            "showDescription": true,
+            "seq": 7
+          },
+          {
+            "id": "el-custody-acct",
+            "bubbleId": "bb-alpaca-backed",
+            "label": "Backed's account",
+            "icon": "lock",
+            "imageId": null,
+            "tags": [
+              "acct-custody"
+            ],
+            "hue": null,
+            "seq": 8
+          },
+          {
+            "id": "el-mm",
+            "bubbleId": "bb-mm",
+            "label": "Market maker",
+            "icon": "users",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "A professional firm. Firms like this mint, and reportedly redeem, xStocks directly with the issuer (reportedly only vetted firms) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx. (Amounts simplified: each $100 chip stands for one share's worth.)",
+            "showDescription": true,
+            "messages": [
+              {
+                "id": "msg-subscribe",
+                "label": "subscribe",
+                "actions": [
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "pay for shares"
+                  }
+                ]
+              }
+            ],
+            "seq": 5
+          },
+          {
+            "id": "el-backed",
+            "bubbleId": "bb-backed",
+            "label": "Backed Assets (JE) Ltd",
+            "icon": "shield",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "The issuer: a Jersey company that exists only to issue and redeem xStocks. It buys each share through a broker, has it held by a custodian, and mints one token per share held. A token is a claim on Backed, not a share: holders get no voting rights. Part of Backed Finance AG; Kraken announced in December 2025 that it will acquire Backed. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+            "showDescription": true,
+            "seq": 6
+          },
+          {
+            "id": "el-usd-mm-1",
+            "bubbleId": "bb-mm",
+            "label": "$100",
+            "icon": null,
+            "imageId": null,
+            "tags": [
+              "usd"
+            ],
+            "hue": "green",
+            "seq": 14
+          },
+          {
+            "id": "el-usd-mm-2",
+            "bubbleId": "bb-mm",
+            "label": "$100",
+            "icon": null,
+            "imageId": null,
+            "tags": [
+              "usd"
+            ],
+            "hue": "green",
+            "seq": 15
+          }
+        ],
+        "links": [
+          {
+            "label": "holds shares at",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "id": "ln-backed-alpaca",
+            "from": "el-backed",
+            "to": "el-alpaca",
+            "messages": [
+              {
+                "id": "msg-fund-purchase",
+                "label": "fund purchase",
+                "actions": [
+                  {
+                    "kind": "move",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "usd",
+                        "backed"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "into": "target",
+                    "leave": "nothing",
+                    "trail": false
+                  },
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "buy share"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "subscribes with",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "id": "ln-mm-backed",
+            "from": "el-mm",
+            "to": "el-backed",
+            "messages": [
+              {
+                "id": "msg-pay-for-shares",
+                "label": "pay for shares",
+                "actions": [
+                  {
+                    "kind": "move",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "usd",
+                        "mm"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "into": "target",
+                    "leave": "nothing",
+                    "trail": false
+                  },
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "target"
+                    },
+                    "message": "fund purchase"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "buys shares into",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "id": "ln-backed-custody",
+            "from": "el-backed",
+            "to": "el-custody-acct",
+            "messages": [
+              {
+                "id": "msg-buy-share",
+                "label": "buy share",
+                "actions": [
+                  {
+                    "kind": "add",
+                    "label": "AAPL share",
+                    "icon": "apple",
+                    "tags": [
+                      "share"
+                    ],
+                    "hue": "amber"
+                  },
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "mint"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "mints to",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "id": "ln-backed-mmaddr",
+            "from": "el-backed",
+            "to": "el-sol-mm-addr",
+            "messages": [
+              {
+                "id": "msg-mint",
+                "label": "mint",
+                "actions": [
+                  {
+                    "kind": "add",
+                    "label": "AAPLx",
+                    "icon": "chart",
+                    "tags": [
+                      "xstock"
+                    ],
+                    "hue": "violet"
+                  },
+                  {
+                    "kind": "connect",
+                    "from": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "share",
+                        "custody"
+                      ],
+                      "icons": [],
+                      "count": 1,
+                      "order": "newest"
+                    },
+                    "to": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "xstock",
+                        "sol-mm"
+                      ],
+                      "icons": [],
+                      "count": 1,
+                      "order": "newest"
+                    },
+                    "label": "backs",
+                    "head": "end",
+                    "dash": "dashed",
+                    "elasticity": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "mints AAPLx on",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "id": "ln-backed-solana",
+            "from": "el-backed",
+            "to": "el-solana",
+            "messages": []
+          },
+          {
+            "label": "owns",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "id": "ln-mm-addr",
+            "from": "el-mm",
+            "to": "el-sol-mm-addr",
+            "messages": []
+          }
+        ]
+      },
+      "camera": {
+        "x": 300,
+        "y": 0,
+        "zoom": 0.62
+      }
+    },
+    {
+      "id": "v-mint",
+      "name": "Mint one",
+      "scene": {
+        "stage": {
+          "grid": true,
+          "color": null,
+          "opacity": 1,
+          "description": "The market maker pays Backed. Backed funds a share purchase at Alpaca, the share lands in custody, and a new AAPLx is minted to the market maker's wallet, backed by that share.",
+          "showDescription": true
+        },
+        "bubbles": [
+          {
+            "id": "bb-mm",
+            "title": "Market maker",
+            "hue": "orange",
+            "x": -400,
+            "y": -340,
+            "orbit": null,
+            "tags": [
+              "mm"
+            ]
+          },
+          {
+            "id": "bb-backed",
+            "title": "Backed (issuer)",
+            "hue": "blue",
+            "x": 220,
+            "y": -340,
+            "orbit": null,
+            "tags": [
+              "backed"
+            ]
+          },
+          {
+            "id": "bb-alpaca",
+            "title": "Alpaca (custodian)",
+            "hue": "amber",
+            "x": 780,
+            "y": -340,
+            "orbit": null,
+            "tags": [
+              "alpaca"
+            ]
+          },
+          {
+            "id": "bb-alpaca-backed",
+            "title": "Backed's custody account",
+            "hue": "amber",
+            "x": 780,
+            "y": -340,
+            "orbit": {
+              "hubId": "bb-alpaca"
+            },
+            "tags": [
+              "custody"
+            ]
+          },
+          {
+            "id": "bb-solana",
+            "title": "Solana",
+            "hue": "green",
+            "x": 400,
+            "y": 320,
+            "orbit": null,
+            "tags": [
+              "solana"
+            ]
+          },
+          {
+            "id": "bb-sol-mm",
+            "title": "Market maker's wallet",
+            "hue": "green",
+            "x": 400,
+            "y": 320,
+            "orbit": {
+              "hubId": "bb-solana"
+            },
+            "tags": [
+              "sol-mm"
+            ]
+          }
+        ],
+        "elements": [
+          {
+            "id": "el-solana",
+            "bubbleId": "bb-solana",
+            "label": "Solana",
+            "icon": "globe",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "A public blockchain, and the main home of xStocks tokens (there are Ethereum versions too). A wallet is an address on the chain; a token in it belongs to whoever holds that address's key.",
+            "showDescription": true,
+            "seq": 9
+          },
+          {
+            "id": "el-sol-mm-addr",
+            "bubbleId": "bb-sol-mm",
+            "label": "Market maker's address",
+            "icon": "key",
+            "imageId": null,
+            "tags": [
+              "addr-mm"
+            ],
+            "hue": null,
+            "seq": 12
+          },
+          {
+            "id": "el-alpaca",
+            "bubbleId": "bb-alpaca",
+            "label": "Alpaca Securities",
+            "icon": "office",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "The custodian holding the real shares behind xStocks (Kraken names Alpaca Securities LLC, with InCore Bank as a secondary custodian).",
+            "showDescription": true,
+            "seq": 7
+          },
+          {
+            "id": "el-custody-acct",
+            "bubbleId": "bb-alpaca-backed",
+            "label": "Backed's account",
+            "icon": "lock",
+            "imageId": null,
+            "tags": [
+              "acct-custody"
+            ],
+            "hue": null,
+            "seq": 8
+          },
+          {
+            "id": "el-mm",
+            "bubbleId": "bb-mm",
+            "label": "Market maker",
+            "icon": "users",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "A professional firm. Firms like this mint, and reportedly redeem, xStocks directly with the issuer (reportedly only vetted firms) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx. (Amounts simplified: each $100 chip stands for one share's worth.)",
+            "showDescription": true,
+            "messages": [
+              {
+                "id": "msg-subscribe",
+                "label": "subscribe",
+                "actions": [
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "pay for shares"
+                  }
+                ]
+              }
+            ],
+            "seq": 5
+          },
+          {
+            "id": "el-backed",
+            "bubbleId": "bb-backed",
+            "label": "Backed Assets (JE) Ltd",
+            "icon": "shield",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "The issuer: a Jersey company that exists only to issue and redeem xStocks. It buys each share through a broker, has it held by a custodian, and mints one token per share held. A token is a claim on Backed, not a share: holders get no voting rights. Part of Backed Finance AG; Kraken announced in December 2025 that it will acquire Backed. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+            "showDescription": true,
+            "seq": 6
+          },
+          {
+            "id": "el-usd-mm-1",
+            "bubbleId": "bb-mm",
+            "label": "$100",
+            "icon": null,
+            "imageId": null,
+            "tags": [
+              "usd"
+            ],
+            "hue": "green",
+            "seq": 14
+          },
+          {
+            "id": "el-usd-mm-2",
+            "bubbleId": "bb-mm",
+            "label": "$100",
+            "icon": null,
+            "imageId": null,
+            "tags": [
+              "usd"
+            ],
+            "hue": "green",
+            "seq": 15
+          }
+        ],
+        "links": [
+          {
+            "label": "holds shares at",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "id": "ln-backed-alpaca",
+            "from": "el-backed",
+            "to": "el-alpaca",
+            "messages": [
+              {
+                "id": "msg-fund-purchase",
+                "label": "fund purchase",
+                "actions": [
+                  {
+                    "kind": "move",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "usd",
+                        "backed"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "into": "target",
+                    "leave": "nothing",
+                    "trail": false
+                  },
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "buy share"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "subscribes with",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "id": "ln-mm-backed",
+            "from": "el-mm",
+            "to": "el-backed",
+            "messages": [
+              {
+                "id": "msg-pay-for-shares",
+                "label": "pay for shares",
+                "actions": [
+                  {
+                    "kind": "move",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "usd",
+                        "mm"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "into": "target",
+                    "leave": "nothing",
+                    "trail": false
+                  },
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "target"
+                    },
+                    "message": "fund purchase"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "buys shares into",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "id": "ln-backed-custody",
+            "from": "el-backed",
+            "to": "el-custody-acct",
+            "messages": [
+              {
+                "id": "msg-buy-share",
+                "label": "buy share",
+                "actions": [
+                  {
+                    "kind": "add",
+                    "label": "AAPL share",
+                    "icon": "apple",
+                    "tags": [
+                      "share"
+                    ],
+                    "hue": "amber"
+                  },
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "mint"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "mints to",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "id": "ln-backed-mmaddr",
+            "from": "el-backed",
+            "to": "el-sol-mm-addr",
+            "messages": [
+              {
+                "id": "msg-mint",
+                "label": "mint",
+                "actions": [
+                  {
+                    "kind": "add",
+                    "label": "AAPLx",
+                    "icon": "chart",
+                    "tags": [
+                      "xstock"
+                    ],
+                    "hue": "violet"
+                  },
+                  {
+                    "kind": "connect",
+                    "from": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "share",
+                        "custody"
+                      ],
+                      "icons": [],
+                      "count": 1,
+                      "order": "newest"
+                    },
+                    "to": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "xstock",
+                        "sol-mm"
+                      ],
+                      "icons": [],
+                      "count": 1,
+                      "order": "newest"
+                    },
+                    "label": "backs",
+                    "head": "end",
+                    "dash": "dashed",
+                    "elasticity": 0
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "mints AAPLx on",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "id": "ln-backed-solana",
+            "from": "el-backed",
+            "to": "el-solana",
+            "messages": []
+          },
+          {
+            "label": "owns",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "id": "ln-mm-addr",
+            "from": "el-mm",
+            "to": "el-sol-mm-addr",
+            "messages": []
+          }
+        ]
+      },
+      "camera": {
+        "x": 300,
+        "y": 0,
+        "zoom": 0.62
+      },
+      "presses": [
+        {
+          "at": {
+            "kind": "element",
+            "id": "el-mm"
+          },
+          "messageId": "msg-subscribe"
+        }
+      ]
+    }
+  ]
+}

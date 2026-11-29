@@ -18,10 +18,13 @@
     "deck.schema.json"
   ],
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "typecheck": "tsc -p .",
+    "examples": "node examples/finance/build.mjs"
   },
   "devDependencies": {
-    "@sinclair/typebox": "0.32.35"
+    "@sinclair/typebox": "0.32.35",
+    "typescript": "^5.9.3"
   },
   "publishConfig": {
     "access": "public"

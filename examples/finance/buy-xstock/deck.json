@@ -1,0 +1,1734 @@
+{
+  "version": 1,
+  "scene": {
+    "stage": {
+      "grid": true,
+      "color": null,
+      "opacity": 1,
+      "description": "Your account now holds the AAPLx record, and the seller has your $100. Kraken's wallet on Solana holds the same tokens as before: buying on Kraken moves nothing on-chain.",
+      "showDescription": true
+    },
+    "bubbles": [
+      {
+        "id": "bb-you",
+        "title": "You",
+        "hue": "teal",
+        "x": -940,
+        "y": 320,
+        "orbit": null,
+        "tags": [
+          "you"
+        ]
+      },
+      {
+        "id": "bb-kraken",
+        "title": "Kraken",
+        "hue": "violet",
+        "x": -400,
+        "y": 320,
+        "orbit": null,
+        "tags": [
+          "kraken"
+        ]
+      },
+      {
+        "id": "bb-kraken-you",
+        "title": "Your Kraken account",
+        "hue": "violet",
+        "x": -400,
+        "y": 320,
+        "orbit": {
+          "hubId": "bb-kraken"
+        },
+        "tags": [
+          "kraken-you"
+        ]
+      },
+      {
+        "id": "bb-kraken-mm",
+        "title": "Seller's Kraken account",
+        "hue": "violet",
+        "x": -400,
+        "y": 320,
+        "orbit": {
+          "hubId": "bb-kraken"
+        },
+        "tags": [
+          "kraken-mm"
+        ]
+      },
+      {
+        "id": "bb-solana",
+        "title": "Solana",
+        "hue": "green",
+        "x": 400,
+        "y": 320,
+        "orbit": null,
+        "tags": [
+          "solana"
+        ]
+      },
+      {
+        "id": "bb-sol-kraken",
+        "title": "Kraken's wallet",
+        "hue": "green",
+        "x": 400,
+        "y": 320,
+        "orbit": {
+          "hubId": "bb-solana"
+        },
+        "tags": [
+          "sol-kraken"
+        ]
+      }
+    ],
+    "elements": [
+      {
+        "id": "el-solana",
+        "bubbleId": "bb-solana",
+        "label": "Solana",
+        "icon": "globe",
+        "imageId": null,
+        "tags": [],
+        "hue": null,
+        "description": "A public blockchain, and the main home of xStocks tokens (there are Ethereum versions too). A wallet is an address on the chain; a token in it belongs to whoever holds that address's key.",
+        "showDescription": true,
+        "seq": 9
+      },
+      {
+        "id": "el-sol-kraken-addr",
+        "bubbleId": "bb-sol-kraken",
+        "label": "Kraken's address",
+        "icon": "key",
+        "imageId": null,
+        "tags": [
+          "addr-kraken"
+        ],
+        "hue": null,
+        "description": "Kraken's own wallet: it holds the tokens behind its customers' records. Sellers deposited these.",
+        "showDescription": true,
+        "seq": 10
+      },
+      {
+        "id": "el-tok-kraken-1",
+        "bubbleId": "bb-sol-kraken",
+        "label": "AAPLx",
+        "icon": "chart",
+        "imageId": null,
+        "tags": [
+          "xstock"
+        ],
+        "hue": "violet",
+        "seq": 18
+      },
+      {
+        "id": "el-tok-kraken-2",
+        "bubbleId": "bb-sol-kraken",
+        "label": "AAPLx",
+        "icon": "chart",
+        "imageId": null,
+        "tags": [
+          "xstock"
+        ],
+        "hue": "violet",
+        "seq": 19
+      },
+      {
+        "id": "el-tok-kraken-3",
+        "bubbleId": "bb-sol-kraken",
+        "label": "AAPLx",
+        "icon": "chart",
+        "imageId": null,
+        "tags": [
+          "xstock"
+        ],
+        "hue": "violet",
+        "seq": 20
+      },
+      {
+        "id": "el-kraken-mm-acct",
+        "bubbleId": "bb-kraken-mm",
+        "label": "Seller's account",
+        "icon": "doc",
+        "imageId": null,
+        "tags": [
+          "acct-mm"
+        ],
+        "hue": null,
+        "description": "A seller's account in Kraken's ledger, here the market maker's.",
+        "showDescription": true,
+        "seq": 4
+      },
+      {
+        "id": "el-rec-mm-xstock-2",
+        "bubbleId": "bb-kraken-mm",
+        "label": "AAPLx",
+        "icon": "doc",
+        "imageId": null,
+        "tags": [
+          "xstock"
+        ],
+        "hue": null,
+        "seq": 16
+      },
+      {
+        "id": "el-rec-mm-xstock-3",
+        "bubbleId": "bb-kraken-mm",
+        "label": "AAPLx",
+        "icon": "doc",
+        "imageId": null,
+        "tags": [
+          "xstock"
+        ],
+        "hue": null,
+        "seq": 17
+      },
+      {
+        "id": "el-kraken",
+        "bubbleId": "bb-kraken",
+        "label": "Kraken",
+        "icon": "store",
+        "imageId": null,
+        "tags": [],
+        "hue": null,
+        "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken lists xStocks for trading; it does not issue them. Buying here changes only Kraken's ledger: nothing moves on-chain. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+        "showDescription": true,
+        "seq": 2
+      },
+      {
+        "id": "el-kraken-you-acct",
+        "bubbleId": "bb-kraken-you",
+        "label": "Your account",
+        "icon": "doc",
+        "imageId": null,
+        "tags": [
+          "acct-you"
+        ],
+        "hue": null,
+        "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
+        "showDescription": true,
+        "seq": 3
+      },
+      {
+        "id": "el-you",
+        "bubbleId": "bb-you",
+        "label": "You",
+        "icon": "user",
+        "imageId": null,
+        "tags": [],
+        "hue": null,
+        "description": "A retail investor. Your cash starts in your bank. <b>deposit</b> moves $100 into your Kraken account; <b>buy stock</b> buys one AAPLx there. (Amounts simplified: each $100 chip stands for one share's worth.)",
+        "showDescription": true,
+        "messages": [
+          {
+            "id": "msg-deposit",
+            "label": "deposit",
+            "actions": [
+              {
+                "kind": "send",
+                "from": {
+                  "kind": "source"
+                },
+                "message": "deposit $100"
+              }
+            ]
+          },
+          {
+            "id": "msg-buy-stock",
+            "label": "buy stock",
+            "actions": [
+              {
+                "kind": "send",
+                "from": {
+                  "kind": "query",
+                  "q": "",
+                  "tags": [
+                    "acct-you"
+                  ],
+                  "icons": []
+                },
+                "message": "pay"
+              }
+            ]
+          }
+        ],
+        "seq": 1
+      },
+      {
+        "id": "el-usd-you-1",
+        "bubbleId": "bb-kraken-mm",
+        "label": "$100",
+        "icon": null,
+        "imageId": null,
+        "tags": [
+          "usd"
+        ],
+        "hue": "green",
+        "seq": 14
+      },
+      {
+        "id": "el-rec-mm-xstock-1",
+        "bubbleId": "bb-kraken-you",
+        "label": "AAPLx",
+        "icon": "doc",
+        "imageId": null,
+        "tags": [
+          "xstock"
+        ],
+        "hue": null,
+        "seq": 15
+      }
+    ],
+    "links": [
+      {
+        "label": "controls",
+        "head": "end",
+        "dash": "solid",
+        "elasticity": 0,
+        "tags": [],
+        "id": "ln-kraken-wallet",
+        "from": "el-kraken",
+        "to": "el-sol-kraken-addr",
+        "messages": []
+      },
+      {
+        "label": "owns",
+        "head": "end",
+        "dash": "solid",
+        "elasticity": 0,
+        "tags": [],
+        "id": "ln-you-acct",
+        "from": "el-you",
+        "to": "el-kraken-you-acct",
+        "messages": [
+          {
+            "id": "msg-deposit-move",
+            "label": "deposit $100",
+            "actions": [
+              {
+                "kind": "move",
+                "which": {
+                  "kind": "query",
+                  "q": "",
+                  "tags": [
+                    "usd",
+                    "you"
+                  ],
+                  "icons": [],
+                  "count": 1
+                },
+                "into": "target",
+                "leave": "nothing",
+                "trail": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "pays",
+        "head": "end",
+        "dash": "solid",
+        "elasticity": 0,
+        "tags": [],
+        "id": "ln-acct-pay",
+        "from": "el-kraken-you-acct",
+        "to": "el-kraken-mm-acct",
+        "messages": [
+          {
+            "id": "msg-pay",
+            "label": "pay",
+            "actions": [
+              {
+                "kind": "move",
+                "which": {
+                  "kind": "query",
+                  "q": "",
+                  "tags": [
+                    "usd",
+                    "kraken-you"
+                  ],
+                  "icons": [],
+                  "count": 1
+                },
+                "into": "target",
+                "leave": "nothing",
+                "trail": false
+              },
+              {
+                "kind": "send",
+                "from": {
+                  "kind": "target"
+                },
+                "message": "deliver"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "delivers",
+        "head": "end",
+        "dash": "solid",
+        "elasticity": 0,
+        "tags": [],
+        "id": "ln-acct-deliver",
+        "from": "el-kraken-mm-acct",
+        "to": "el-kraken-you-acct",
+        "messages": [
+          {
+            "id": "msg-deliver",
+            "label": "deliver",
+            "actions": [
+              {
+                "kind": "move",
+                "which": {
+                  "kind": "query",
+                  "q": "",
+                  "tags": [
+                    "xstock",
+                    "kraken-mm"
+                  ],
+                  "icons": [],
+                  "count": 1
+                },
+                "into": "target",
+                "leave": "nothing",
+                "trail": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "camera": {
+    "x": -270,
+    "y": 320,
+    "zoom": 0.75
+  },
+  "views": [
+    {
+      "id": "v-you",
+      "name": "You",
+      "scene": {
+        "stage": {
+          "grid": true,
+          "color": null,
+          "opacity": 1,
+          "description": "You are a retail investor, with $100 in your bank. (Amounts simplified: each $100 chip stands for one share's worth.)",
+          "showDescription": true
+        },
+        "bubbles": [
+          {
+            "id": "bb-you",
+            "title": "You",
+            "hue": "teal",
+            "x": -940,
+            "y": 320,
+            "orbit": null,
+            "tags": [
+              "you"
+            ]
+          }
+        ],
+        "elements": [
+          {
+            "id": "el-you",
+            "bubbleId": "bb-you",
+            "label": "You",
+            "icon": "user",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "A retail investor. Your cash starts in your bank. <b>deposit</b> moves $100 into your Kraken account; <b>buy stock</b> buys one AAPLx there. (Amounts simplified: each $100 chip stands for one share's worth.)",
+            "showDescription": true,
+            "messages": [
+              {
+                "id": "msg-deposit",
+                "label": "deposit",
+                "actions": [
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "deposit $100"
+                  }
+                ]
+              },
+              {
+                "id": "msg-buy-stock",
+                "label": "buy stock",
+                "actions": [
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "acct-you"
+                      ],
+                      "icons": []
+                    },
+                    "message": "pay"
+                  }
+                ]
+              }
+            ],
+            "seq": 1
+          },
+          {
+            "id": "el-usd-you-1",
+            "bubbleId": "bb-you",
+            "label": "$100",
+            "icon": null,
+            "imageId": null,
+            "tags": [
+              "usd"
+            ],
+            "hue": "green",
+            "seq": 14
+          }
+        ],
+        "links": []
+      },
+      "camera": {
+        "x": -940,
+        "y": 320,
+        "zoom": 1.6
+      }
+    },
+    {
+      "id": "v-account",
+      "name": "Your Kraken account",
+      "scene": {
+        "stage": {
+          "grid": true,
+          "color": null,
+          "opacity": 1,
+          "description": "Kraken is an exchange. Your account there lives in Kraken's own ledger: records of what Kraken owes you.",
+          "showDescription": true
+        },
+        "bubbles": [
+          {
+            "id": "bb-you",
+            "title": "You",
+            "hue": "teal",
+            "x": -940,
+            "y": 320,
+            "orbit": null,
+            "tags": [
+              "you"
+            ]
+          },
+          {
+            "id": "bb-kraken",
+            "title": "Kraken",
+            "hue": "violet",
+            "x": -400,
+            "y": 320,
+            "orbit": null,
+            "tags": [
+              "kraken"
+            ]
+          },
+          {
+            "id": "bb-kraken-you",
+            "title": "Your Kraken account",
+            "hue": "violet",
+            "x": -400,
+            "y": 320,
+            "orbit": {
+              "hubId": "bb-kraken"
+            },
+            "tags": [
+              "kraken-you"
+            ]
+          }
+        ],
+        "elements": [
+          {
+            "id": "el-kraken",
+            "bubbleId": "bb-kraken",
+            "label": "Kraken",
+            "icon": "store",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken lists xStocks for trading; it does not issue them. Buying here changes only Kraken's ledger: nothing moves on-chain. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+            "showDescription": true,
+            "seq": 2
+          },
+          {
+            "id": "el-kraken-you-acct",
+            "bubbleId": "bb-kraken-you",
+            "label": "Your account",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "acct-you"
+            ],
+            "hue": null,
+            "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
+            "showDescription": true,
+            "seq": 3
+          },
+          {
+            "id": "el-you",
+            "bubbleId": "bb-you",
+            "label": "You",
+            "icon": "user",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "A retail investor. Your cash starts in your bank. <b>deposit</b> moves $100 into your Kraken account; <b>buy stock</b> buys one AAPLx there. (Amounts simplified: each $100 chip stands for one share's worth.)",
+            "showDescription": true,
+            "messages": [
+              {
+                "id": "msg-deposit",
+                "label": "deposit",
+                "actions": [
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "deposit $100"
+                  }
+                ]
+              },
+              {
+                "id": "msg-buy-stock",
+                "label": "buy stock",
+                "actions": [
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "acct-you"
+                      ],
+                      "icons": []
+                    },
+                    "message": "pay"
+                  }
+                ]
+              }
+            ],
+            "seq": 1
+          },
+          {
+            "id": "el-usd-you-1",
+            "bubbleId": "bb-you",
+            "label": "$100",
+            "icon": null,
+            "imageId": null,
+            "tags": [
+              "usd"
+            ],
+            "hue": "green",
+            "seq": 14
+          }
+        ],
+        "links": [
+          {
+            "label": "owns",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "id": "ln-you-acct",
+            "from": "el-you",
+            "to": "el-kraken-you-acct",
+            "messages": [
+              {
+                "id": "msg-deposit-move",
+                "label": "deposit $100",
+                "actions": [
+                  {
+                    "kind": "move",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "usd",
+                        "you"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "into": "target",
+                    "leave": "nothing",
+                    "trail": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "camera": {
+        "x": -670,
+        "y": 320,
+        "zoom": 1.1
+      }
+    },
+    {
+      "id": "v-seller",
+      "name": "A seller",
+      "scene": {
+        "stage": {
+          "grid": true,
+          "color": null,
+          "opacity": 1,
+          "description": "A seller, here a market maker, has an account in the same ledger, holding AAPLx records. Trades match on Kraken's own order book, in USD.",
+          "showDescription": true
+        },
+        "bubbles": [
+          {
+            "id": "bb-you",
+            "title": "You",
+            "hue": "teal",
+            "x": -940,
+            "y": 320,
+            "orbit": null,
+            "tags": [
+              "you"
+            ]
+          },
+          {
+            "id": "bb-kraken",
+            "title": "Kraken",
+            "hue": "violet",
+            "x": -400,
+            "y": 320,
+            "orbit": null,
+            "tags": [
+              "kraken"
+            ]
+          },
+          {
+            "id": "bb-kraken-you",
+            "title": "Your Kraken account",
+            "hue": "violet",
+            "x": -400,
+            "y": 320,
+            "orbit": {
+              "hubId": "bb-kraken"
+            },
+            "tags": [
+              "kraken-you"
+            ]
+          },
+          {
+            "id": "bb-kraken-mm",
+            "title": "Seller's Kraken account",
+            "hue": "violet",
+            "x": -400,
+            "y": 320,
+            "orbit": {
+              "hubId": "bb-kraken"
+            },
+            "tags": [
+              "kraken-mm"
+            ]
+          }
+        ],
+        "elements": [
+          {
+            "id": "el-kraken-mm-acct",
+            "bubbleId": "bb-kraken-mm",
+            "label": "Seller's account",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "acct-mm"
+            ],
+            "hue": null,
+            "description": "A seller's account in Kraken's ledger, here the market maker's.",
+            "showDescription": true,
+            "seq": 4
+          },
+          {
+            "id": "el-rec-mm-xstock-1",
+            "bubbleId": "bb-kraken-mm",
+            "label": "AAPLx",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": null,
+            "seq": 15
+          },
+          {
+            "id": "el-rec-mm-xstock-2",
+            "bubbleId": "bb-kraken-mm",
+            "label": "AAPLx",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": null,
+            "seq": 16
+          },
+          {
+            "id": "el-rec-mm-xstock-3",
+            "bubbleId": "bb-kraken-mm",
+            "label": "AAPLx",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": null,
+            "seq": 17
+          },
+          {
+            "id": "el-kraken",
+            "bubbleId": "bb-kraken",
+            "label": "Kraken",
+            "icon": "store",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken lists xStocks for trading; it does not issue them. Buying here changes only Kraken's ledger: nothing moves on-chain. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+            "showDescription": true,
+            "seq": 2
+          },
+          {
+            "id": "el-kraken-you-acct",
+            "bubbleId": "bb-kraken-you",
+            "label": "Your account",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "acct-you"
+            ],
+            "hue": null,
+            "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
+            "showDescription": true,
+            "seq": 3
+          },
+          {
+            "id": "el-you",
+            "bubbleId": "bb-you",
+            "label": "You",
+            "icon": "user",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "A retail investor. Your cash starts in your bank. <b>deposit</b> moves $100 into your Kraken account; <b>buy stock</b> buys one AAPLx there. (Amounts simplified: each $100 chip stands for one share's worth.)",
+            "showDescription": true,
+            "messages": [
+              {
+                "id": "msg-deposit",
+                "label": "deposit",
+                "actions": [
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "deposit $100"
+                  }
+                ]
+              },
+              {
+                "id": "msg-buy-stock",
+                "label": "buy stock",
+                "actions": [
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "acct-you"
+                      ],
+                      "icons": []
+                    },
+                    "message": "pay"
+                  }
+                ]
+              }
+            ],
+            "seq": 1
+          },
+          {
+            "id": "el-usd-you-1",
+            "bubbleId": "bb-you",
+            "label": "$100",
+            "icon": null,
+            "imageId": null,
+            "tags": [
+              "usd"
+            ],
+            "hue": "green",
+            "seq": 14
+          }
+        ],
+        "links": [
+          {
+            "label": "owns",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "id": "ln-you-acct",
+            "from": "el-you",
+            "to": "el-kraken-you-acct",
+            "messages": [
+              {
+                "id": "msg-deposit-move",
+                "label": "deposit $100",
+                "actions": [
+                  {
+                    "kind": "move",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "usd",
+                        "you"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "into": "target",
+                    "leave": "nothing",
+                    "trail": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "pays",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "id": "ln-acct-pay",
+            "from": "el-kraken-you-acct",
+            "to": "el-kraken-mm-acct",
+            "messages": [
+              {
+                "id": "msg-pay",
+                "label": "pay",
+                "actions": [
+                  {
+                    "kind": "move",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "usd",
+                        "kraken-you"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "into": "target",
+                    "leave": "nothing",
+                    "trail": false
+                  },
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "target"
+                    },
+                    "message": "deliver"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "delivers",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "id": "ln-acct-deliver",
+            "from": "el-kraken-mm-acct",
+            "to": "el-kraken-you-acct",
+            "messages": [
+              {
+                "id": "msg-deliver",
+                "label": "deliver",
+                "actions": [
+                  {
+                    "kind": "move",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "xstock",
+                        "kraken-mm"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "into": "target",
+                    "leave": "nothing",
+                    "trail": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "camera": {
+        "x": -670,
+        "y": 320,
+        "zoom": 1.1
+      }
+    },
+    {
+      "id": "v-buy",
+      "name": "Buy one",
+      "scene": {
+        "stage": {
+          "grid": true,
+          "color": null,
+          "opacity": 1,
+          "description": "You deposit $100, then buy one AAPLx. Kraken moves your cash to the seller's account and the seller's record to yours.",
+          "showDescription": true
+        },
+        "bubbles": [
+          {
+            "id": "bb-you",
+            "title": "You",
+            "hue": "teal",
+            "x": -940,
+            "y": 320,
+            "orbit": null,
+            "tags": [
+              "you"
+            ]
+          },
+          {
+            "id": "bb-kraken",
+            "title": "Kraken",
+            "hue": "violet",
+            "x": -400,
+            "y": 320,
+            "orbit": null,
+            "tags": [
+              "kraken"
+            ]
+          },
+          {
+            "id": "bb-kraken-you",
+            "title": "Your Kraken account",
+            "hue": "violet",
+            "x": -400,
+            "y": 320,
+            "orbit": {
+              "hubId": "bb-kraken"
+            },
+            "tags": [
+              "kraken-you"
+            ]
+          },
+          {
+            "id": "bb-kraken-mm",
+            "title": "Seller's Kraken account",
+            "hue": "violet",
+            "x": -400,
+            "y": 320,
+            "orbit": {
+              "hubId": "bb-kraken"
+            },
+            "tags": [
+              "kraken-mm"
+            ]
+          }
+        ],
+        "elements": [
+          {
+            "id": "el-kraken-mm-acct",
+            "bubbleId": "bb-kraken-mm",
+            "label": "Seller's account",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "acct-mm"
+            ],
+            "hue": null,
+            "description": "A seller's account in Kraken's ledger, here the market maker's.",
+            "showDescription": true,
+            "seq": 4
+          },
+          {
+            "id": "el-rec-mm-xstock-1",
+            "bubbleId": "bb-kraken-mm",
+            "label": "AAPLx",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": null,
+            "seq": 15
+          },
+          {
+            "id": "el-rec-mm-xstock-2",
+            "bubbleId": "bb-kraken-mm",
+            "label": "AAPLx",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": null,
+            "seq": 16
+          },
+          {
+            "id": "el-rec-mm-xstock-3",
+            "bubbleId": "bb-kraken-mm",
+            "label": "AAPLx",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": null,
+            "seq": 17
+          },
+          {
+            "id": "el-kraken",
+            "bubbleId": "bb-kraken",
+            "label": "Kraken",
+            "icon": "store",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken lists xStocks for trading; it does not issue them. Buying here changes only Kraken's ledger: nothing moves on-chain. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+            "showDescription": true,
+            "seq": 2
+          },
+          {
+            "id": "el-kraken-you-acct",
+            "bubbleId": "bb-kraken-you",
+            "label": "Your account",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "acct-you"
+            ],
+            "hue": null,
+            "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
+            "showDescription": true,
+            "seq": 3
+          },
+          {
+            "id": "el-you",
+            "bubbleId": "bb-you",
+            "label": "You",
+            "icon": "user",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "A retail investor. Your cash starts in your bank. <b>deposit</b> moves $100 into your Kraken account; <b>buy stock</b> buys one AAPLx there. (Amounts simplified: each $100 chip stands for one share's worth.)",
+            "showDescription": true,
+            "messages": [
+              {
+                "id": "msg-deposit",
+                "label": "deposit",
+                "actions": [
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "deposit $100"
+                  }
+                ]
+              },
+              {
+                "id": "msg-buy-stock",
+                "label": "buy stock",
+                "actions": [
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "acct-you"
+                      ],
+                      "icons": []
+                    },
+                    "message": "pay"
+                  }
+                ]
+              }
+            ],
+            "seq": 1
+          },
+          {
+            "id": "el-usd-you-1",
+            "bubbleId": "bb-you",
+            "label": "$100",
+            "icon": null,
+            "imageId": null,
+            "tags": [
+              "usd"
+            ],
+            "hue": "green",
+            "seq": 14
+          }
+        ],
+        "links": [
+          {
+            "label": "owns",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "id": "ln-you-acct",
+            "from": "el-you",
+            "to": "el-kraken-you-acct",
+            "messages": [
+              {
+                "id": "msg-deposit-move",
+                "label": "deposit $100",
+                "actions": [
+                  {
+                    "kind": "move",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "usd",
+                        "you"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "into": "target",
+                    "leave": "nothing",
+                    "trail": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "pays",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "id": "ln-acct-pay",
+            "from": "el-kraken-you-acct",
+            "to": "el-kraken-mm-acct",
+            "messages": [
+              {
+                "id": "msg-pay",
+                "label": "pay",
+                "actions": [
+                  {
+                    "kind": "move",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "usd",
+                        "kraken-you"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "into": "target",
+                    "leave": "nothing",
+                    "trail": false
+                  },
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "target"
+                    },
+                    "message": "deliver"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "delivers",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "id": "ln-acct-deliver",
+            "from": "el-kraken-mm-acct",
+            "to": "el-kraken-you-acct",
+            "messages": [
+              {
+                "id": "msg-deliver",
+                "label": "deliver",
+                "actions": [
+                  {
+                    "kind": "move",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "xstock",
+                        "kraken-mm"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "into": "target",
+                    "leave": "nothing",
+                    "trail": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "camera": {
+        "x": -670,
+        "y": 320,
+        "zoom": 1.1
+      },
+      "presses": [
+        {
+          "at": {
+            "kind": "element",
+            "id": "el-you"
+          },
+          "messageId": "msg-deposit"
+        },
+        {
+          "at": {
+            "kind": "element",
+            "id": "el-you"
+          },
+          "messageId": "msg-buy-stock"
+        }
+      ]
+    },
+    {
+      "id": "v-onchain",
+      "name": "Nothing moved on-chain",
+      "scene": {
+        "stage": {
+          "grid": true,
+          "color": null,
+          "opacity": 1,
+          "description": "Your account now holds the AAPLx record, and the seller has your $100. Kraken's wallet on Solana holds the same tokens as before: buying on Kraken moves nothing on-chain.",
+          "showDescription": true
+        },
+        "bubbles": [
+          {
+            "id": "bb-you",
+            "title": "You",
+            "hue": "teal",
+            "x": -940,
+            "y": 320,
+            "orbit": null,
+            "tags": [
+              "you"
+            ]
+          },
+          {
+            "id": "bb-kraken",
+            "title": "Kraken",
+            "hue": "violet",
+            "x": -400,
+            "y": 320,
+            "orbit": null,
+            "tags": [
+              "kraken"
+            ]
+          },
+          {
+            "id": "bb-kraken-you",
+            "title": "Your Kraken account",
+            "hue": "violet",
+            "x": -400,
+            "y": 320,
+            "orbit": {
+              "hubId": "bb-kraken"
+            },
+            "tags": [
+              "kraken-you"
+            ]
+          },
+          {
+            "id": "bb-kraken-mm",
+            "title": "Seller's Kraken account",
+            "hue": "violet",
+            "x": -400,
+            "y": 320,
+            "orbit": {
+              "hubId": "bb-kraken"
+            },
+            "tags": [
+              "kraken-mm"
+            ]
+          },
+          {
+            "id": "bb-solana",
+            "title": "Solana",
+            "hue": "green",
+            "x": 400,
+            "y": 320,
+            "orbit": null,
+            "tags": [
+              "solana"
+            ]
+          },
+          {
+            "id": "bb-sol-kraken",
+            "title": "Kraken's wallet",
+            "hue": "green",
+            "x": 400,
+            "y": 320,
+            "orbit": {
+              "hubId": "bb-solana"
+            },
+            "tags": [
+              "sol-kraken"
+            ]
+          }
+        ],
+        "elements": [
+          {
+            "id": "el-solana",
+            "bubbleId": "bb-solana",
+            "label": "Solana",
+            "icon": "globe",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "A public blockchain, and the main home of xStocks tokens (there are Ethereum versions too). A wallet is an address on the chain; a token in it belongs to whoever holds that address's key.",
+            "showDescription": true,
+            "seq": 9
+          },
+          {
+            "id": "el-sol-kraken-addr",
+            "bubbleId": "bb-sol-kraken",
+            "label": "Kraken's address",
+            "icon": "key",
+            "imageId": null,
+            "tags": [
+              "addr-kraken"
+            ],
+            "hue": null,
+            "description": "Kraken's own wallet: it holds the tokens behind its customers' records. Sellers deposited these.",
+            "showDescription": true,
+            "seq": 10
+          },
+          {
+            "id": "el-tok-kraken-1",
+            "bubbleId": "bb-sol-kraken",
+            "label": "AAPLx",
+            "icon": "chart",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": "violet",
+            "seq": 18
+          },
+          {
+            "id": "el-tok-kraken-2",
+            "bubbleId": "bb-sol-kraken",
+            "label": "AAPLx",
+            "icon": "chart",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": "violet",
+            "seq": 19
+          },
+          {
+            "id": "el-tok-kraken-3",
+            "bubbleId": "bb-sol-kraken",
+            "label": "AAPLx",
+            "icon": "chart",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": "violet",
+            "seq": 20
+          },
+          {
+            "id": "el-kraken-mm-acct",
+            "bubbleId": "bb-kraken-mm",
+            "label": "Seller's account",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "acct-mm"
+            ],
+            "hue": null,
+            "description": "A seller's account in Kraken's ledger, here the market maker's.",
+            "showDescription": true,
+            "seq": 4
+          },
+          {
+            "id": "el-rec-mm-xstock-2",
+            "bubbleId": "bb-kraken-mm",
+            "label": "AAPLx",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": null,
+            "seq": 16
+          },
+          {
+            "id": "el-rec-mm-xstock-3",
+            "bubbleId": "bb-kraken-mm",
+            "label": "AAPLx",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": null,
+            "seq": 17
+          },
+          {
+            "id": "el-kraken",
+            "bubbleId": "bb-kraken",
+            "label": "Kraken",
+            "icon": "store",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "An exchange: it matches buyers and sellers on its own order book, in USD, and keeps who-owns-what in its own ledger (the accounts orbiting it). On-chain, the tokens sit in Kraken's own wallet. Kraken lists xStocks for trading; it does not issue them. Buying here changes only Kraken's ledger: nothing moves on-chain. Sources: support.kraken.com/articles/xstocks-faq · kraken.com/xstocks · blog.kraken.com/news/backed-acquisition",
+            "showDescription": true,
+            "seq": 2
+          },
+          {
+            "id": "el-kraken-you-acct",
+            "bubbleId": "bb-kraken-you",
+            "label": "Your account",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "acct-you"
+            ],
+            "hue": null,
+            "description": "Your account in Kraken's ledger: records of what Kraken owes you. A record is not a token. <b>withdraw</b> asks Kraken to send a real token to your own wallet.",
+            "showDescription": true,
+            "seq": 3
+          },
+          {
+            "id": "el-you",
+            "bubbleId": "bb-you",
+            "label": "You",
+            "icon": "user",
+            "imageId": null,
+            "tags": [],
+            "hue": null,
+            "description": "A retail investor. Your cash starts in your bank. <b>deposit</b> moves $100 into your Kraken account; <b>buy stock</b> buys one AAPLx there. (Amounts simplified: each $100 chip stands for one share's worth.)",
+            "showDescription": true,
+            "messages": [
+              {
+                "id": "msg-deposit",
+                "label": "deposit",
+                "actions": [
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "source"
+                    },
+                    "message": "deposit $100"
+                  }
+                ]
+              },
+              {
+                "id": "msg-buy-stock",
+                "label": "buy stock",
+                "actions": [
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "acct-you"
+                      ],
+                      "icons": []
+                    },
+                    "message": "pay"
+                  }
+                ]
+              }
+            ],
+            "seq": 1
+          },
+          {
+            "id": "el-usd-you-1",
+            "bubbleId": "bb-kraken-mm",
+            "label": "$100",
+            "icon": null,
+            "imageId": null,
+            "tags": [
+              "usd"
+            ],
+            "hue": "green",
+            "seq": 14
+          },
+          {
+            "id": "el-rec-mm-xstock-1",
+            "bubbleId": "bb-kraken-you",
+            "label": "AAPLx",
+            "icon": "doc",
+            "imageId": null,
+            "tags": [
+              "xstock"
+            ],
+            "hue": null,
+            "seq": 15
+          }
+        ],
+        "links": [
+          {
+            "label": "controls",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "id": "ln-kraken-wallet",
+            "from": "el-kraken",
+            "to": "el-sol-kraken-addr",
+            "messages": []
+          },
+          {
+            "label": "owns",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "id": "ln-you-acct",
+            "from": "el-you",
+            "to": "el-kraken-you-acct",
+            "messages": [
+              {
+                "id": "msg-deposit-move",
+                "label": "deposit $100",
+                "actions": [
+                  {
+                    "kind": "move",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "usd",
+                        "you"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "into": "target",
+                    "leave": "nothing",
+                    "trail": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "pays",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "id": "ln-acct-pay",
+            "from": "el-kraken-you-acct",
+            "to": "el-kraken-mm-acct",
+            "messages": [
+              {
+                "id": "msg-pay",
+                "label": "pay",
+                "actions": [
+                  {
+                    "kind": "move",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "usd",
+                        "kraken-you"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "into": "target",
+                    "leave": "nothing",
+                    "trail": false
+                  },
+                  {
+                    "kind": "send",
+                    "from": {
+                      "kind": "target"
+                    },
+                    "message": "deliver"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "delivers",
+            "head": "end",
+            "dash": "solid",
+            "elasticity": 0,
+            "tags": [],
+            "id": "ln-acct-deliver",
+            "from": "el-kraken-mm-acct",
+            "to": "el-kraken-you-acct",
+            "messages": [
+              {
+                "id": "msg-deliver",
+                "label": "deliver",
+                "actions": [
+                  {
+                    "kind": "move",
+                    "which": {
+                      "kind": "query",
+                      "q": "",
+                      "tags": [
+                        "xstock",
+                        "kraken-mm"
+                      ],
+                      "icons": [],
+                      "count": 1
+                    },
+                    "into": "target",
+                    "leave": "nothing",
+                    "trail": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "camera": {
+        "x": -270,
+        "y": 320,
+        "zoom": 0.75
+      }
+    }
+  ]
+}
