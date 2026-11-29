@@ -104,7 +104,7 @@ test('every example deck plays', () => {
   for (const [file, raw] of exampleDecks) for (const v of parseDeck(raw, file).views) {
     let s = v.scene;
     pressed += v.presses?.length ?? 0;
-    (v.presses ?? []).forEach((p, k) => assert.doesNotThrow(() => { s = playPress(s, p, `${file}-${v.id}-`); }, `${file} ${v.id}: press ${k}`));
+    (v.presses ?? []).forEach((p, k) => assert.doesNotThrow(() => { s = playPress(s, p, `${file}-${v.id}-${k}-`); }, `${file} ${v.id}: press ${k}`));
   }
   assert.ok(pressed >= 4, 'the finance decks record their presses');
 });
