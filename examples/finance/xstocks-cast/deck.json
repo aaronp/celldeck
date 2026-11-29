@@ -500,7 +500,7 @@
           "grid": true,
           "color": null,
           "opacity": 1,
-          "description": "A retail investor. Your cash starts in your bank. <b>deposit</b> moves $100 into your Kraken account; <b>buy stock</b> buys one AAPLx there. (Amounts simplified: each $100 chip stands for one share's worth.)",
+          "description": "A retail investor. Your cash starts in your bank. (Amounts simplified: each $100 chip stands for one share's worth.)",
           "showDescription": true
         },
         "bubbles": [
@@ -703,7 +703,7 @@
           "grid": true,
           "color": null,
           "opacity": 1,
-          "description": "A professional firm. Firms like this mint, and reportedly redeem, xStocks directly with the issuer (reportedly only vetted firms) and sell them on exchanges. <b>subscribe</b> pays Backed for one new AAPLx. (Amounts simplified: each $100 chip stands for one share's worth.)",
+          "description": "A professional firm. Firms like this mint, and reportedly redeem, xStocks directly with the issuer (reportedly only vetted firms) and sell them on exchanges. (Amounts simplified: each $100 chip stands for one share's worth.)",
           "showDescription": true
         },
         "bubbles": [

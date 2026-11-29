@@ -137,6 +137,7 @@ test('the cast introduces itself, one party per slide', () => {
   for (const v of vs.slice(0, -1)) {
     assert.equal(v.scene.stage.showDescription, true, v.id);
     assert.ok(v.scene.stage.description, v.id);
+    assert.ok(!v.scene.stage.description.includes('<b>'), `${v.id} names no button: the cast deck has none`);
   }
   assert.deepEqual(ids(vs.at(-1)).sort(), CAST.bubbles.map((b) => b.id).sort());
 });

@@ -190,7 +190,9 @@ const parties = [
   ['v-solana', 'Solana: where tokens live', 'el-solana', withSatellites('bb-solana'), 1],
   ['v-ethereum', 'Ethereum', 'el-ethereum', ['bb-ethereum']],
 ];
-const said = (id) => CAST.elements.find((e) => e.id === id).description.replace(` ${SOURCES}`, '');
+// Cast notes drop SOURCES and any sentence naming a <b>button</b>: the cast deck has no buttons.
+const said = (id) => CAST.elements.find((e) => e.id === id).description.replace(` ${SOURCES}`, '')
+  .split(/(?<=[.)])\s+/).filter((t) => !t.includes('<b>')).join(' ');
 const castViews = parties.map(([id, name, el, bubbles, zoom], i) => [id, name, parties.slice(0, i + 1).flatMap((p) => p[3]), on(bubbles[0], zoom), [], said(el)]);
 
 const DECKS = {
