@@ -79,3 +79,12 @@ test('element and bubble settings carry too', () => {
   assert.equal(r.views[3].scene.bubbles[0].hue, 'green');
   assert.equal(r.views[3].scene.elements.find((e) => e.id === 'e1').icon, null);
 });
+test('a field set to its default where it was absent is no change, so later slides keep their own value', () => {
+  const views = deck3();
+  views[2] = view('v3', withEl(scene(), 'e1', { description: '<b>my notes</b>', textHue: 'rose', fill: true }));
+  const before = views[1].scene;
+  const after = withEl(before, 'e1', { description: '', textHue: null, showDescription: false, fill: false });
+  const r = carryForward(views, 1, before, withLink(after, { opacity: 1 }));
+  assert.equal(r.changed, 0);
+  assert.equal(r.views[2].scene.elements.find((e) => e.id === 'e1').description, '<b>my notes</b>');
+});
